@@ -207,6 +207,8 @@ while True:
     ready, _, _ = select.select([sys.stdin], [], [], IDLE_SECONDS)
     if not ready:                 # you're quiet -> it thinks
         daydream()
+        study(50)                 # ...and learns a little (replay + dreams)
+        save()
         continue
     line = sys.stdin.readline()
     if line == "":                # input closed
