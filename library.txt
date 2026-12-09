@@ -1,4 +1,6 @@
 the brain is a small mouse in the corner.
 the brain needs knowledge to learn more about how to grow.
-the brain learns by making a guess, checking the error, and fixing itsself
-a neuron is a small switch, many nerons mak a brain
+the brain learns by making a guess, checking the error, and fixing itself.
+a neuron is a small switch. many neurons make a brain.
+the brain reads one letter at a time and guesses the next letter.
+when the guess is wrong, the brain learns. when the guess is right, the brain remembers.

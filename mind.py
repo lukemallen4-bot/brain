@@ -1,10 +1,15 @@
 import os
+import re
+import sys
+import select
 import string
 import numpy as np
 
 BRAIN_FILE   = "brain.npz"     # what it KNOWS (weights)
 LIBRARY_FILE = "library.txt"   # everything it has EVER read (long-term memory)
 TEACH_FILE   = "teach.txt"     # inbox: new reading material
+THOUGHTS_FILE = "thoughts.txt" # ideas it came up with on its own
+IDLE_SECONDS = 15              # how long you must be quiet before it starts thinking
 
 chars = list(string.ascii_lowercase + string.digits + " .,!?'-:;()\n")
 V = len(chars)
@@ -76,7 +81,9 @@ def speak(seed, max_len=150):
         _, probs = think(x)
         ch = to_ch[rng.choice(V, p=probs[0])]
         if ch == "\n":
-            break
+            if reply.strip():
+                break        # finished a thought
+            continue         # don't allow an empty answer
         out += ch
         reply += ch
     return reply.strip()
@@ -107,26 +114,65 @@ def study(steps=300, batch=256, lr=0.5):
         age += 1
     return loss
 
+# ---------- INNER LIFE ----------
+def known_words():
+    return set(re.findall(r"[a-z']+", load_library()))
+
+def judge(thought):
+    """Its own filter: is this thought worth keeping?"""
+    words = re.findall(r"[a-z']+", thought)
+    if len(words) < 4:
+        return False, "too short"
+    if thought in load_library():
+        return False, "just a memory, nothing new"
+    vocab = known_words()
+    real = sum(w in vocab for w in words) / len(words)
+    if real < 0.9:
+        return False, f"only {real:.0%} real words"
+    return True, "new idea"
+
+def daydream():
+    """Recall a random memory, let it run somewhere new, then decide if it's worth keeping."""
+    lines = [l for l in load_library().splitlines() if len(l) > CONTEXT + 2]
+    if not lines:
+        return
+    memory = lines[rng.integers(len(lines))]
+    cut = rng.integers(CONTEXT, min(len(memory), 20) + 1)
+    spark = memory[:cut]                    # start of a memory...
+    thought = spark + speak(spark)          # ...where does my mind take it?
+    keep, reason = judge(thought)
+    if keep:
+        with open(THOUGHTS_FILE, "a", encoding="utf-8") as f:
+            f.write(thought + "\n")
+        print(f"\n  (thinking) {thought}\n  (kept it: {reason})")
+    else:
+        print(f"\n  (thinking) {thought}\n  (let it go: {reason})")
+
 # ---------- CONVERSATION ----------
 loss = study(1000)
 save()
 if loss is not None:
     print(f"Warmed up. Error {loss:.3f}. Age {age}.")
-print("Talk to me. Everything you say, I keep. (type 'quit' to stop)\n")
+print(f"Talk to me. If you go quiet for {IDLE_SECONDS}s, I'll think on my own. (type 'quit' to stop)\n")
 
 while True:
-    try:
-        you = input("you> ").strip()
-    except EOFError:
+    print("you> ", end="", flush=True)
+    ready, _, _ = select.select([sys.stdin], [], [], IDLE_SECONDS)
+    if not ready:                 # you're quiet -> it thinks
+        daydream()
+        continue
+    line = sys.stdin.readline()
+    if line == "":                # input closed
         break
+    you = line.strip()
     if you.lower() == "quit":
         break
     if not you:
         continue
-    remember(you)                  # 1. store it forever
-    loss = study(300)              # 2. learn from it (and replay the old)
-    save()                         # 3. sleep-proof it
+    remember(you)                 # 1. store it forever
+    loss = study(300)             # 2. learn from it (and replay the old)
+    save()                        # 3. sleep-proof it
     print("brain>", speak(you + "\n"), f"   [error {loss:.3f}, age {age}]")
 
 save()
-print("Saved. Goodnight.")
+print("\nSaved. Goodnight.")
