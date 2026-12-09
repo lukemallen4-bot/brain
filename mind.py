@@ -10,6 +10,7 @@ LIBRARY_FILE = "library.txt"   # everything it has EVER read (long-term memory)
 TEACH_FILE   = "teach.txt"     # inbox: new reading material
 THOUGHTS_FILE = "thoughts.txt" # ideas it came up with on its own
 IDLE_SECONDS = 15              # how long you must be quiet before it starts thinking
+DREAM_SHARE  = 0.2             # 20% of each study batch comes from its own thoughts
 
 chars = list(string.ascii_lowercase + string.digits + " .,!?'-:;()\n")
 V = len(chars)
@@ -43,8 +44,16 @@ def clean(s):
 # ---------- LONG-TERM MEMORY ----------
 def remember(new_text):
     """Add text to the library. It is never deleted."""
+        text = clean(new_text).strip()
+    if not text:
+        return
+    lead = ""
+    if os.path.exists(LIBRARY_FILE):
+        old = open(LIBRARY_FILE, encoding="utf-8").read()
+        if old and not old.endswith("\n"):
+            lead = "\n"              # don't glue onto the last line
     with open(LIBRARY_FILE, "a", encoding="utf-8") as f:
-        f.write(clean(new_text).strip() + "\n")
+        f.write(lead + text + "\n")
 
 # Empty the inbox into the library
 if os.path.exists(TEACH_FILE):
@@ -89,19 +98,36 @@ def speak(seed, max_len=150):
     return reply.strip()
 
 # ---------- STUDY (with replay) ----------
+# ---------- STUDY (with replay + dreaming) ----------
+def to_ids(text):
+    return np.array([to_id[ch] for ch in text])
+
+def load_thoughts():
+    if not os.path.exists(THOUGHTS_FILE):
+        return ""
+    return open(THOUGHTS_FILE, encoding="utf-8").read()
+
 def study(steps=300, batch=256, lr=0.5):
-    """Each step: grab a random handful of lessons from the WHOLE library.
-    Old memories keep getting replayed, so they don't fade."""
+    """Each step: a random handful of lessons from the WHOLE library (replay),
+    plus a smaller share from its own kept thoughts (dreaming)."""
     global W1, b1, W2, b2, age
-    text = load_library()
-    if len(text) <= CONTEXT:
+    lib = to_ids(load_library())
+    dreams = to_ids(load_thoughts())
+    if len(lib) <= CONTEXT:
         return None
-    ids = np.array([to_id[ch] for ch in text])
-    starts = np.arange(len(ids) - CONTEXT)
+    lib_starts = np.arange(len(lib) - CONTEXT)
+    dream_starts = np.arange(max(len(dreams) - CONTEXT, 0))
+    n_dream = int(batch * DREAM_SHARE) if len(dream_starts) else 0
+    n_lib = min(batch - n_dream, len(lib_starts))
     for _ in range(steps):
-        pick = rng.choice(starts, size=min(batch, len(starts)), replace=False)
-        X = np.stack([ids[p:p + CONTEXT] for p in pick])
-        Y = ids[pick + CONTEXT]
+        p = rng.choice(lib_starts, size=n_lib, replace=False)
+        X = [lib[i:i + CONTEXT] for i in p]
+        Y = list(lib[p + CONTEXT])
+        if n_dream:
+            q = rng.choice(dream_starts, size=min(n_dream, len(dream_starts)), replace=False)
+            X += [dreams[i:i + CONTEXT] for i in q]
+            Y += list(dreams[q + CONTEXT])
+        X, Y = np.stack(X), np.array(Y)
         Xh = one_hot(X)
         h, probs = think(Xh)
         loss = -np.log(probs[np.arange(len(Y)), Y]).mean()
@@ -118,18 +144,38 @@ def study(steps=300, batch=256, lr=0.5):
 def known_words():
     return set(re.findall(r"[a-z']+", load_library()))
 
-def judge(thought):
+def judge(thought, check_thoughts=True):
     """Its own filter: is this thought worth keeping?"""
     words = re.findall(r"[a-z']+", thought)
     if len(words) < 4:
         return False, "too short"
-    if thought in load_library():
+    library = load_library()
+    if thought in library:
         return False, "just a memory, nothing new"
-    vocab = known_words()
-    real = sum(w in vocab for w in words) / len(words)
-    if real < 0.9:
-        return False, f"only {real:.0%} real words"
+    if check_thoughts and thought in load_thoughts().splitlines():
+        return False, "already thought that"
+    vocab = set(re.findall(r"[a-z']+", library))
+    bad = [w for w in words if w not in vocab]
+    if bad:
+        return False, f"not a real word: {bad[0]}"
+    triples = [tuple(words[i:i + 3]) for i in range(len(words) - 2)]
+    if len(triples) != len(set(triples)):
+        return False, "stuck in a loop"
     return True, "new idea"
+
+def reconsider():
+    """On waking, re-judge old thoughts with today's standards. Drop the ones that fail."""
+    old = [t for t in load_thoughts().splitlines() if t.strip()]
+    if not old:
+        return
+    keep = []
+    for t in old:
+        ok, _ = judge(t, check_thoughts=False)
+        if ok and t not in keep:
+            keep.append(t)
+    with open(THOUGHTS_FILE, "w", encoding="utf-8") as f:
+        f.write("".join(t + "\n" for t in keep))
+    print(f"Reconsidered my old thoughts: kept {len(keep)} of {len(old)}.")
 
 def daydream():
     """Recall a random memory, let it run somewhere new, then decide if it's worth keeping."""
@@ -149,6 +195,7 @@ def daydream():
         print(f"\n  (thinking) {thought}\n  (let it go: {reason})")
 
 # ---------- CONVERSATION ----------
+reconsider()
 loss = study(1000)
 save()
 if loss is not None:
