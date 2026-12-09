@@ -44,7 +44,7 @@ def clean(s):
 # ---------- LONG-TERM MEMORY ----------
 def remember(new_text):
     """Add text to the library. It is never deleted."""
-        text = clean(new_text).strip()
+    text = clean(new_text).strip()
     if not text:
         return
     lead = ""
