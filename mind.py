@@ -13,7 +13,8 @@ BOOKS_DIR     = "books"            # whole books it reads (.txt files)
 IDLE_SECONDS  = 15
 DREAM_SHARE   = 0.15   # was 0.2
 BOOK_SHARE    = 0.65   # was 0.5  -> library drops from 30% to 20%
-MIN_COUNT     = 0.5                  # a book word must show up this many times to earn a slot
+MIN_COUNT     = 3                  # a book word must show up this many times to earn a slot
+RECALL_SURE   = 0.5                # how close a memory must be before it says "that reminds me"
 
 CONTEXT = 6       # how many WORDS it looks back at
 DIM     = 32      # size of each word's meaning vector (embedding)
@@ -142,9 +143,8 @@ def read_books():
     return sentences
 
 BOOK_LINES = read_books()
-counts = {}
+counts = {}                    # how often each word shows up in the books (recall uses this too)
 if BOOK_LINES:
-    
     for w in tokenize("\n".join(BOOK_LINES)):
         counts[w] = counts.get(w, 0) + 1
     grow([w for w, c in counts.items() if c >= MIN_COUNT])   # common words only
@@ -185,6 +185,13 @@ def similar(word, n=6):
     order = np.argsort(-sims)
     return [vocab[i] for i in order if vocab[i] != word and vocab[i][0].isalnum()][:n]
 
+QUESTION_WORDS = ("what", "who", "where", "when", "why", "how", "is", "are", "do", "does", "can")
+
+def is_question(text):
+    """Questions are for asking, not for filing in the library."""
+    words = tokenize(text)
+    return text.strip().endswith("?") or (len(words) > 0 and words[0] in QUESTION_WORDS)
+
 # ---------- RECALL ----------
 def recall(said):
     """Which library memory is closest to what you just said? Returns (memory, how sure 0-1)."""
@@ -195,6 +202,8 @@ def recall(said):
     weight = np.array([1 / np.log(2 + counts.get(w, 0)) for w in asked])  # rare words count more than "the"
     best, best_score = None, 0.0
     for memory in load(LIBRARY_FILE).splitlines():
+        if memory.strip() == said.strip().lower():   # that's just you, repeating yourself
+            continue
         words = [w for w in tokenize(memory)[:-1] if w in word_id]
         if not words:
             continue
@@ -377,9 +386,12 @@ while True:
         w = you.split()[1].lower()
         print("brain>", ", ".join(similar(w)) or "I don't know that word yet.")
         continue
-        memory, sure = recall(you)                # look BEFORE filing it, or it just finds what you said
-    remember(you)
-    loss = study(300)
+    memory, sure = recall(you)                # look BEFORE filing it, or it just finds what you said
+    if is_question(you):
+        loss = study(50)                      # think it over a little, but don't file it
+    else:
+        remember(you)
+        loss = study(300)
     save()
     if memory and sure >= RECALL_SURE:
         print(f"brain> (that reminds me: {memory})   [sure {sure:.2f}]")
