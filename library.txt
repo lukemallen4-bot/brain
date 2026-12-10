@@ -18,4 +18,26 @@ the brain asks itself a question and tries to find the answer.
 when the sun comes up, the brain wakes up and remembers.
 the sky is blue
 phoebe is a dog
-phoebe is a dog
+nfpa 79 is the electrical standard for industrial machinery.
+nfpa 79 tells the panel builder how to wire a machine so it is safe.
+every machine needs a main disconnect that can be locked in the off position.
+the disconnect handle must be easy to reach from outside the panel.
+black wire is used for ungrounded ac and dc power.
+red wire is used for ac control circuits.
+blue wire is used for dc control circuits.
+orange wire is used for circuits that stay live when the disconnect is off.
+white or gray wire is used for the grounded ac conductor.
+white wire with a blue stripe is used for the grounded dc conductor.
+green or green with a yellow stripe is used only for the equipment ground.
+the equipment ground must never carry current in normal use.
+every wire must be marked with its number at each end.
+the wire number on the drawing must match the wire number in the panel.
+a control transformer keeps the control voltage low and safe.
+every circuit needs overcurrent protection sized for its wire.
+the emergency stop button is red on a yellow background.
+when the emergency stop is pressed, the machine must stop and stay stopped.
+the machine must not start again until someone resets it on purpose.
+the panel must be marked with its short circuit current rating.
+a good panel builder follows the drawing and checks every wire before power is turned on.
+safe wiring protects the machine and the person who works on it.
+
