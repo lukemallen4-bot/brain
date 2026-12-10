@@ -14,6 +14,8 @@ IDLE_SECONDS  = 15
 DREAM_SHARE   = 0.15   # was 0.2
 BOOK_SHARE    = 0.65   # was 0.5  -> library drops from 30% to 20%
 MIN_COUNT     = 3                  # a book word must show up this many times to earn a slot
+FEEDBACK_STEPS = 20                # how hard one 'good' or 'bad' pushes
+FEEDBACK_LR   = 0.05
 RECALL_SURE   = 0.5                # how close a memory must be before it says "that reminds me"
 
 CONTEXT = 6       # how many WORDS it looks back at
@@ -250,20 +252,68 @@ def study(steps=300, batch=128, lr=0.1):
         if n_dream:
             ddx, ddy = pick(DX, DY, n_dream)
             X, Y = np.vstack([X, ddx]), np.concatenate([Y, ddy])
-        x, h, probs = think(X)
-        loss = -np.log(probs[np.arange(len(Y)), Y] + 1e-12).mean()
-        d = probs.copy(); d[np.arange(len(Y)), Y] -= 1; d /= len(Y)
-        dW2 = h.T @ d; db2 = d.sum(axis=0)
-        dh = (d @ W2.T) * (1 - h ** 2)
-        dW1 = x.T @ dh; db1 = dh.sum(axis=0)
-        dx = (dh @ W1.T).reshape(len(X), CONTEXT, DIM)
-        dE = np.zeros_like(E)
-        np.add.at(dE, X, dx)                  # blame flows all the way back into word meanings
-        W1 -= lr * dW1; b1 -= lr * db1
-        W2 -= lr * dW2; b2 -= lr * db2
-        E  -= lr * dE
-        age += 1
+        loss = learn(X, Y, lr)
     return loss
+
+def learn(X, Y, lr, unlearn=False):
+    """One step of backprop. unlearn=True runs it backwards: make these words LESS likely."""
+    global E, W1, b1, W2, b2, age
+    x, h, probs = think(X)
+    rows = np.arange(len(Y))
+    p = probs[rows, Y]                        # how likely it thought each right answer was
+    loss = -np.log(p + 1e-12).mean()
+    d = probs.copy(); d[rows, Y] -= 1
+    if unlearn:
+        d *= -np.minimum(p / (1 - p + 1e-9), 5)[:, None]   # flip the push; ease off once the word is unlikely
+    d /= len(Y)
+    dW2 = h.T @ d; db2 = d.sum(axis=0)
+    dh = (d @ W2.T) * (1 - h ** 2)
+    dW1 = x.T @ dh; db1 = dh.sum(axis=0)
+    dx = (dh @ W1.T).reshape(len(X), CONTEXT, DIM)
+    dE = np.zeros_like(E)
+    np.add.at(dE, X, dx)                      # blame flows all the way back into word meanings
+    W1 -= lr * dW1; b1 -= lr * db1
+    W2 -= lr * dW2; b2 -= lr * db2
+    E  -= lr * dE
+    age += 1
+    return loss
+
+# ---------- FEEDBACK (you grade it) ----------
+last = None    # the last thing it said: (seed words, the words it chose, the line as printed)
+
+def reply_lessons(seed, words):
+    """Rebuild the exact choices it made: each row = the 6 words it was looking at, Y = the word it picked."""
+    ids = [word_id[NL]] * CONTEXT + [word_id[w] for w in seed + words if w in word_id]
+    first = len(ids) - len([w for w in words if w in word_id])
+    X = np.array([ids[i - CONTEXT:i] for i in range(first, len(ids))])
+    Y = np.array(ids[first:])
+    return X, Y
+
+def chance(X, Y):
+    """Average chance it gives each word of that reply, as a percent."""
+    _, _, probs = think(X)
+    return 100 * np.exp(np.log(probs[np.arange(len(Y)), Y] + 1e-12).mean())
+
+def grade(good):
+    if last is None:
+        print("brain> I haven't said anything yet.")
+        return
+    seed, words, line = last
+    X, Y = reply_lessons(seed, words)
+    if len(Y) == 0:
+        return
+    before = chance(X, Y)
+    for _ in range(FEEDBACK_STEPS):
+        learn(X, Y, FEEDBACK_LR, unlearn=not good)
+    after = chance(X, Y)
+    if not good:                              # a bad thought doesn't get to stay in the notebook
+        old = load(THOUGHTS_FILE).splitlines()
+        if line in old:
+            with open(THOUGHTS_FILE, "w", encoding="utf-8") as f:
+                f.write("".join(t + "\n" for t in old if t != line))
+            print("  (crossed it out of my thoughts)")
+    print(f"brain> {'thanks, I will say more like that' if good else 'ok, I will say less like that'}"
+          f"   [each word {before:.1f}% -> {after:.1f}% likely]")
 
 # ---------- INNER LIFE ----------
 BOOK_SET = set(detokenize(tokenize(s)[:-1]) for s in BOOK_LINES)
@@ -311,9 +361,12 @@ def daydream():
         return
     memory = lines[rng.integers(len(lines))]
     spark = memory[:rng.integers(1, min(4, len(memory)) + 1)]   # first 1-4 words of a memory
-    words = spark + speak(spark)
+    global last
+    said = speak(spark)
+    words = spark + said
     keep, reason = judge(words)
     line = detokenize(words)
+    last = (spark, said, line)
     if keep:
         with open(THOUGHTS_FILE, "a", encoding="utf-8") as f:
             f.write(line + "\n")
@@ -357,7 +410,7 @@ loss = study(10000 if first else 500)
 save()
 print(f"Warmed up. Error {loss:.3f}. Age {age}. I know {len(vocab):,} words, "
       f"and I've read {len(BOOK_LINES):,} book sentences.")
-print(f"Talk to me. Commands: 'similar <word>', 'study <steps>'. "
+print(f"Talk to me. Commands: 'similar <word>', 'study <steps>', 'good' / 'bad' to grade my last line. "
       f"Quiet {IDLE_SECONDS}s and I'll think. ('quit' to stop)\n")
 
 while True:
@@ -382,6 +435,10 @@ while True:
             save()
             print(f"  studied {min(done + 1000, total):,}/{total:,}   error {loss:.3f}   age {age:,}")
         continue
+    if you.lower().strip(".!") in ("good", "bad"):
+        grade(you.lower().strip(".!") == "good")
+        save()
+        continue
     if you.lower().startswith("similar "):
         w = you.split()[1].lower()
         print("brain>", ", ".join(similar(w)) or "I don't know that word yet.")
@@ -396,8 +453,13 @@ while True:
     if memory and sure >= RECALL_SURE:
         print(f"brain> (that reminds me: {memory})   [sure {sure:.2f}]")
         seed = tokenize(memory)[:2]            # start talking from the memory, not from scratch
-        print("brain>", detokenize(seed + speak(seed)), f"   [error {loss:.3f}, age {age}]")
+        said = speak(seed)
+        line = detokenize(seed + said)
     else:
-        print("brain>", detokenize(speak(tokenize(you)[:-1] + [NL])), f"   [error {loss:.3f}, age {age}]")
+        seed = tokenize(you)[:-1] + [NL]
+        said = speak(seed)
+        line = detokenize(said)
+    last = (seed, said, line)                 # so you can grade it: type 'good' or 'bad'
+    print("brain>", line, f"   [error {loss:.3f}, age {age}]")
 save()
 print("\nSaved. Goodnight.")
