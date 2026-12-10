@@ -41,3 +41,4 @@ the panel must be marked with its short circuit current rating.
 a good panel builder follows the drawing and checks every wire before power is turned on.
 safe wiring protects the machine and the person who works on it.
 
+simlar red
