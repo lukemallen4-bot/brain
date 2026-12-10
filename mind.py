@@ -10,10 +10,12 @@ LIBRARY_FILE  = "library.txt"      # everything YOU have told it
 TEACH_FILE    = "teach.txt"        # inbox
 THOUGHTS_FILE = "thoughts.txt"     # its own kept ideas
 BOOKS_DIR     = "books"            # whole books it reads (.txt files)
+ASKED_FILE    = "questions.txt"    # words it has already asked you about
 IDLE_SECONDS  = 15
 DREAM_SHARE   = 0.15   # was 0.2
 BOOK_SHARE    = 0.65   # was 0.5  -> library drops from 30% to 20%
 MIN_COUNT     = 3                  # a book word must show up this many times to earn a slot
+CURIOUS_SHARE = 0.3                # when it's quiet: 30% of the time it asks, 70% it daydreams
 FEEDBACK_STEPS = 20                # how hard one 'good' or 'bad' pushes
 FEEDBACK_LR   = 0.05
 RECALL_SURE   = 0.5                # how close a memory must be before it says "that reminds me"
@@ -315,6 +317,55 @@ def grade(good):
     print(f"brain> {'thanks, I will say more like that' if good else 'ok, I will say less like that'}"
           f"   [each word {before:.1f}% -> {after:.1f}% likely]")
 
+# ---------- CURIOSITY (it asks you) ----------
+pending = None   # the word it's waiting for you to explain
+
+def puzzlement(word, most=300):
+    """When this word comes next in a book, how often does it guess it? Returns N for '1 in N'."""
+    BX, BY = BOOK_LESSONS
+    if BX is None or word not in word_id:
+        return None
+    rows = np.flatnonzero(BY == word_id[word])[:most]
+    if len(rows) == 0:
+        return None
+    _, _, probs = think(BX[rows])
+    return float(np.exp(-np.log(probs[np.arange(len(rows)), BY[rows]] + 1e-12).mean()))
+
+def most_puzzling(sample=5000):
+    """Read 5,000 random spots in the books and find the words it's worst at guessing."""
+    BX, BY = BOOK_LESSONS
+    if BX is None:
+        return []
+    i = rng.integers(len(BX), size=min(sample, len(BX)))
+    X, Y = BX[i], BY[i]
+    total = np.zeros(len(vocab)); seen = np.zeros(len(vocab))
+    for s in range(0, len(Y), 5000):                  # 5,000 at a time so memory stays small
+        _, _, probs = think(X[s:s + 5000])
+        y = Y[s:s + 5000]
+        np.add.at(total, y, -np.log(probs[np.arange(len(y)), y] + 1e-12))   # surprise, added up per word
+        np.add.at(seen, y, 1)
+    already = set(tokenize(load(LIBRARY_FILE))) | set(load(ASKED_FILE).split())
+    found = [(total[k] / seen[k], vocab[k]) for k in np.flatnonzero(seen >= 2)
+             if vocab[k].isalpha() and len(vocab[k]) >= 4 and vocab[k] not in already]
+    return sorted(found, reverse=True)
+
+def ask(word):
+    """Remember that it asked, so it never asks the same word twice."""
+    global pending
+    pending = word
+    with open(ASKED_FILE, "a", encoding="utf-8") as f:
+        f.write(word + "\n")
+
+def wonder():
+    puzzles = most_puzzling()
+    if not puzzles:
+        return False
+    surprise, word = puzzles[rng.integers(min(10, len(puzzles)))]   # one of its 10 worst
+    ask(word)
+    print(f"\n  (wondering) I keep reading '{word}' and I only guess it 1 in {np.exp(surprise):,.0f} times."
+          f"\n  What is '{word}'? (answer me, or say 'skip')")
+    return True
+
 # ---------- INNER LIFE ----------
 BOOK_SET = set(detokenize(tokenize(s)[:-1]) for s in BOOK_LINES)
 def borrowed(words, n=6):
@@ -411,13 +462,15 @@ save()
 print(f"Warmed up. Error {loss:.3f}. Age {age}. I know {len(vocab):,} words, "
       f"and I've read {len(BOOK_LINES):,} book sentences.")
 print(f"Talk to me. Commands: 'similar <word>', 'study <steps>', 'good' / 'bad' to grade my last line. "
+      f"I'll ask about words I don't get; answer or 'skip'. "
       f"Quiet {IDLE_SECONDS}s and I'll think. ('quit' to stop)\n")
 
 while True:
     print("you> ", end="", flush=True)
     line = wait_for_line(IDLE_SECONDS)
     if line is None:
-        daydream()
+        if pending or rng.random() >= CURIOUS_SHARE or not wonder():
+            daydream()
         study(50)
         save()
         continue
@@ -435,6 +488,21 @@ while True:
             save()
             print(f"  studied {min(done + 1000, total):,}/{total:,}   error {loss:.3f}   age {age:,}")
         continue
+    if pending:                               # you're answering its question
+        word, pending = pending, None
+        if you.lower() == "skip":
+            print("brain> ok, never mind.")
+            continue
+        if word not in tokenize(you):
+            you = f"{word}: {you}"             # file the answer under the word it asked about
+        before = puzzlement(word)
+        remember(you)
+        loss = study(300)
+        save()
+        after = puzzlement(word)
+        change = f"   [guessing '{word}' in books: 1 in {before:,.0f} -> 1 in {after:,.0f}]" if before else ""
+        print(f"brain> got it. {you.lower()}{change}")
+        continue
     if you.lower().strip(".!") in ("good", "bad"):
         grade(you.lower().strip(".!") == "good")
         save()
@@ -444,6 +512,11 @@ while True:
         print("brain>", ", ".join(similar(w)) or "I don't know that word yet.")
         continue
     memory, sure = recall(you)                # look BEFORE filing it, or it just finds what you said
+    new = [w for w in tokenize(you)[:-1] if w[0].isalnum() and w not in word_id]
+    if is_question(you) and new:              # you asked about a word it has never seen
+        ask(new[0])
+        print(f"brain> I don't know '{new[0]}' yet. What is it?")
+        continue
     if is_question(you):
         loss = study(50)                      # think it over a little, but don't file it
     else:
