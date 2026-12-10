@@ -1,6 +1,7 @@
 import os
 import re
 import sys
+import time
 import select
 import numpy as np
 
@@ -37,10 +38,10 @@ def detokenize(words):
 
 # ---------- WAKE UP ----------
 if os.path.exists(BRAIN_FILE):
-    saved = np.load(BRAIN_FILE)
-    vocab = list(saved["vocab"])
-    E, W1, b1, W2, b2 = saved["E"], saved["W1"], saved["b1"], saved["W2"], saved["b2"]
-    age = int(saved["age"])
+    with np.load(BRAIN_FILE) as saved:       # "with" closes the file as soon as we're done
+     vocab = list(saved["vocab"])
+     E, W1, b1, W2, b2 = (saved[k] for k in ("E", "W1", "b1", "W2", "b2"))
+     age = int(saved["age"])
     print(f"Woke up. I know {len(vocab)} words and remember {age} steps of learning.")
 else:
     vocab = [NL]
@@ -71,7 +72,18 @@ def grow(words):
 grow([UNK])
 
 def save():
-    np.savez(BRAIN_FILE, vocab=np.array(vocab), E=E, W1=W1, b1=b1, W2=W2, b2=b2, age=age)
+    """Write to a spare file first, then swap it in. A failed save can never wreck the real brain."""
+    tmp = BRAIN_FILE.replace(".npz", ".tmp.npz")
+    error = None
+    for attempt in range(5):
+        try:
+            np.savez(tmp, vocab=np.array(vocab), E=E, W1=W1, b1=b1, W2=W2, b2=b2, age=age)
+            os.replace(tmp, BRAIN_FILE)      # the swap is instant: old brain or new, never half
+            return
+        except OSError as err:
+            error = err
+            time.sleep(0.5)                  # something else had the file open; wait and retry
+    print(f"  (couldn't save just now: {error}. I'll try again next cycle.)")
 
 # ---------- MEMORY ----------
 def load(path):
@@ -271,6 +283,35 @@ def daydream():
     else:
         print(f"\n  (thinking) {line}\n  (let it go: {reason})")
 
+def wait_for_line(timeout):
+    """Wait up to `timeout` seconds for you to type a line. Returns None if you stayed quiet."""
+    if os.name != "nt":                                    # Linux / Mac / Codespaces
+        ready, _, _ = select.select([sys.stdin], [], [], timeout)
+        return sys.stdin.readline() if ready else None
+    import msvcrt                                          # Windows: watch the keyboard directly
+    typed = ""
+    deadline = time.time() + timeout
+    while True:
+        if msvcrt.kbhit():
+            ch = msvcrt.getwch()
+            if ch in ("\x00", "\xe0"):                     # arrow/function keys: ignore
+                msvcrt.getwch()
+            elif ch == "\x03":                             # Ctrl+C
+                raise KeyboardInterrupt
+            elif ch in "\r\n":                             # Enter: done
+                print()
+                return typed + "\n"
+            elif ch == "\b":                               # Backspace
+                if typed:
+                    typed = typed[:-1]
+                    print("\b \b", end="", flush=True)
+            else:
+                typed += ch
+                print(ch, end="", flush=True)
+        elif not typed and time.time() > deadline:         # quiet the whole time -> think
+            return None
+        else:
+            time.sleep(0.02)
 # ---------- CONVERSATION ----------
 reconsider()
 first = age == 0
@@ -283,13 +324,12 @@ print(f"Talk to me. Commands: 'similar <word>', 'study <steps>'. "
 
 while True:
     print("you> ", end="", flush=True)
-    ready, _, _ = select.select([sys.stdin], [], [], IDLE_SECONDS)
-    if not ready:
+    line = wait_for_line(IDLE_SECONDS)
+    if line is None:
         daydream()
         study(50)
         save()
         continue
-    line = sys.stdin.readline()
     if line == "":
         break
     you = line.strip()
