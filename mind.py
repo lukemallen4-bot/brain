@@ -11,8 +11,8 @@ TEACH_FILE    = "teach.txt"        # inbox
 THOUGHTS_FILE = "thoughts.txt"     # its own kept ideas
 BOOKS_DIR     = "books"            # whole books it reads (.txt files)
 IDLE_SECONDS  = 15
-DREAM_SHARE   = 0.2                # share of each study batch from its own thoughts
-BOOK_SHARE    = 0.5                # share from books (the rest comes from the library)
+DREAM_SHARE   = 0.15   # was 0.2
+BOOK_SHARE    = 0.65   # was 0.5  -> library drops from 30% to 20%
 MIN_COUNT     = 3                  # a book word must show up this many times to earn a slot
 
 CONTEXT = 6       # how many WORDS it looks back at
@@ -124,7 +124,9 @@ def book_sentences(text):
     for para in re.split(r"\n\s*\n", text):
         para = " ".join(para.split())
         for s in re.split(r"(?<=[.!?])\s+", para):
-            if len(s.split()) >= 4:
+            words = s.split()
+            numbery = sum(any(c.isdigit() for c in w) for w in words)
+            if len(words) >= 4 and numbery <= len(words) // 3 and "copyright" not in s.lower():
                 sentences.append(s)
     return sentences
 
@@ -236,6 +238,11 @@ def study(steps=300, batch=128, lr=0.1):
 
 # ---------- INNER LIFE ----------
 BOOK_SET = set(detokenize(tokenize(s)[:-1]) for s in BOOK_LINES)
+def borrowed(words, n=6):
+    """True if the thought lifts a run of n words straight out of the library."""
+    lib = tokenize(load(LIBRARY_FILE))
+    runs = {tuple(lib[i:i + n]) for i in range(len(lib) - n + 1)}
+    return any(tuple(words[i:i + n]) in runs for i in range(len(words) - n + 1))
 
 def judge(words, check_thoughts=True):
     if len(words) < 4:
@@ -243,6 +250,8 @@ def judge(words, check_thoughts=True):
     line = detokenize(words)
     if line in load(LIBRARY_FILE).splitlines() or line in BOOK_SET:
         return False, "just a memory, nothing new"
+    if borrowed(words):
+        return False, "just parroting the library"
     if check_thoughts and line in load(THOUGHTS_FILE).splitlines():
         return False, "already thought that"
     triples = [tuple(words[i:i + 3]) for i in range(len(words) - 2)]
