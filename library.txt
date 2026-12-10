@@ -42,3 +42,4 @@ a good panel builder follows the drawing and checks every wire before power is t
 safe wiring protects the machine and the person who works on it.
 
 simlar red
+what does the e stop do

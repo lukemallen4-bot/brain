@@ -13,7 +13,7 @@ BOOKS_DIR     = "books"            # whole books it reads (.txt files)
 IDLE_SECONDS  = 15
 DREAM_SHARE   = 0.15   # was 0.2
 BOOK_SHARE    = 0.65   # was 0.5  -> library drops from 30% to 20%
-MIN_COUNT     = 3                  # a book word must show up this many times to earn a slot
+MIN_COUNT     = 0.5                  # a book word must show up this many times to earn a slot
 
 CONTEXT = 6       # how many WORDS it looks back at
 DIM     = 32      # size of each word's meaning vector (embedding)
@@ -142,8 +142,9 @@ def read_books():
     return sentences
 
 BOOK_LINES = read_books()
+counts = {}
 if BOOK_LINES:
-    counts = {}
+    
     for w in tokenize("\n".join(BOOK_LINES)):
         counts[w] = counts.get(w, 0) + 1
     grow([w for w, c in counts.items() if c >= MIN_COUNT])   # common words only
@@ -183,6 +184,25 @@ def similar(word, n=6):
     sims = (M @ v) / (np.linalg.norm(M, axis=1) * np.linalg.norm(v) + 1e-9)
     order = np.argsort(-sims)
     return [vocab[i] for i in order if vocab[i] != word and vocab[i][0].isalnum()][:n]
+
+# ---------- RECALL ----------
+def recall(said):
+    """Which library memory is closest to what you just said? Returns (memory, how sure 0-1)."""
+    unit = W2.T / (np.linalg.norm(W2.T, axis=1, keepdims=True) + 1e-9)    # each word's "meaning", length 1
+    asked = [w for w in tokenize(said)[:-1] if w in word_id and w[0].isalnum()]
+    if not asked:
+        return None, 0.0
+    weight = np.array([1 / np.log(2 + counts.get(w, 0)) for w in asked])  # rare words count more than "the"
+    best, best_score = None, 0.0
+    for memory in load(LIBRARY_FILE).splitlines():
+        words = [w for w in tokenize(memory)[:-1] if w in word_id]
+        if not words:
+            continue
+        sims = unit[[word_id[w] for w in asked]] @ unit[[word_id[w] for w in words]].T
+        score = (weight * sims.max(axis=1)).sum() / weight.sum()            # each of your words finds its best partner
+        if score > best_score:
+            best, best_score = memory, score
+    return best, best_score
 
 # ---------- STUDY (library + books + dreams) ----------
 def lessons(text):
@@ -357,10 +377,15 @@ while True:
         w = you.split()[1].lower()
         print("brain>", ", ".join(similar(w)) or "I don't know that word yet.")
         continue
+        memory, sure = recall(you)                # look BEFORE filing it, or it just finds what you said
     remember(you)
     loss = study(300)
     save()
-    print("brain>", detokenize(speak(tokenize(you)[:-1] + [NL])), f"   [error {loss:.3f}, age {age}]")
-
+    if memory and sure >= RECALL_SURE:
+        print(f"brain> (that reminds me: {memory})   [sure {sure:.2f}]")
+        seed = tokenize(memory)[:2]            # start talking from the memory, not from scratch
+        print("brain>", detokenize(seed + speak(seed)), f"   [error {loss:.3f}, age {age}]")
+    else:
+        print("brain>", detokenize(speak(tokenize(you)[:-1] + [NL])), f"   [error {loss:.3f}, age {age}]")
 save()
 print("\nSaved. Goodnight.")
