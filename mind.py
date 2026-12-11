@@ -24,6 +24,8 @@ MIN_COUNT     = 3                  # a book word must show up this many times to
 CURIOUS_SHARE = 0.3                # when it's quiet: 30% of the time it asks, 70% it daydreams
 FEEDBACK_STEPS = 20                # how hard one 'good' or 'bad' pushes
 FEEDBACK_LR   = 0.05
+REFLECT_SHARE = 0.2                # when it's quiet: 20% of daydream time goes to rereading graded lines
+REFLECT_STEPS = 2                  # much gentler than a live grade (20): it comes back to each line many times
 RECALL_SURE   = 0.5                # how close a memory must be before it says "that reminds me"
 
 CONTEXT = 6       # how many WORDS it looks back at
@@ -346,6 +348,34 @@ def grade(good):
     print(f"brain> {'thanks, I will say more like that' if good else 'ok, I will say less like that'}"
           f"   [each word {before:.1f}% -> {after:.1f}% likely]")
 
+# ---------- REFLECTION (it rereads its own history) ----------
+def graded_lines():
+    """Read conversations.txt and return {line: True for good / False for bad}. The latest grade wins."""
+    verdict = {}
+    for row in load(CONVO_FILE).splitlines():
+        parts = row.split("\t", 2)
+        if len(parts) == 3 and parts[1] in ("good", "bad"):
+            verdict[parts[2]] = parts[1] == "good"
+    return verdict
+
+def reflect():
+    """Pick one line you graded and nudge it again: more like the good ones, less like the bad ones."""
+    verdict = graded_lines()
+    if not verdict:
+        return False
+    line = list(verdict)[rng.integers(len(verdict))]
+    good = verdict[line]
+    X, Y = lessons(line)
+    if Y is None:
+        return False
+    before = chance(X, Y)
+    for _ in range(REFLECT_STEPS):
+        learn(X, Y, FEEDBACK_LR, unlearn=not good)
+    after = chance(X, Y)
+    print(f"\n  (remembering) you said '{'good' if good else 'bad'}' to: {line}"
+          f"\n  (each word {before:.1f}% -> {after:.1f}% likely)")
+    return True
+
 # ---------- CURIOSITY (it asks you) ----------
 pending = None   # the word it's waiting for you to explain
 
@@ -537,7 +567,7 @@ loss = study(10000 if first else 500)
 save()
 print(f"Warmed up. Error {loss:.3f}. Age {age}. I know {len(vocab):,} words, "
       f"and I've read {len(BOOK_LINES):,} book sentences.")
-print(f"Talk to me. Commands: 'similar <word>', 'study <steps>', 'stats', 'questions', 'good' / 'bad' to grade my last line. "
+print(f"Talk to me. Commands: 'similar <word>', 'study <steps>', 'stats', 'questions', 'reflect', 'good' / 'bad' to grade my last line. "
       f"I'll ask about words I don't get; answer or 'skip'. "
       f"Quiet {IDLE_SECONDS}s and I'll think. ('quit' to stop)\n")
 if waiting:
@@ -548,7 +578,8 @@ while True:
     line = wait_for_line(IDLE_SECONDS)
     if line is None:
         if pending or len(waiting) >= MAX_WAITING or rng.random() >= CURIOUS_SHARE or not wonder():
-            daydream()
+            if rng.random() >= REFLECT_SHARE or not reflect():
+                daydream()
         study(50)
         save()
         continue
@@ -568,6 +599,12 @@ while True:
         continue
     if you.lower() == "stats":
         stats()
+        continue
+    if you.lower() == "reflect":
+        if not reflect():
+            print("brain> nothing graded yet to look back on.")
+        else:
+            save()
         continue
     if you.lower() == "questions":
         next_question()
