@@ -3,6 +3,7 @@ import re
 import sys
 import time
 import select
+import shutil
 import numpy as np
 
 BRAIN_FILE    = "brain_words.npz"  # the word-brain (old brain.npz is kept as an archive)
@@ -11,6 +12,10 @@ TEACH_FILE    = "teach.txt"        # inbox
 THOUGHTS_FILE = "thoughts.txt"     # its own kept ideas
 BOOKS_DIR     = "books"            # whole books it reads (.txt files)
 ASKED_FILE    = "questions.txt"    # words it has already asked you about
+BACKUP_DIR    = "backups"          # dated copies of the brain, one per day
+KEEP_BACKUPS  = 7                  # how many days of backups to keep
+WAITING_FILE  = "waiting.txt"      # questions it saved up while you were away
+MAX_WAITING   = 10                 # stop asking once this many are waiting
 IDLE_SECONDS  = 15
 DREAM_SHARE   = 0.15   # was 0.2
 BOOK_SHARE    = 0.65   # was 0.5  -> library drops from 30% to 20%
@@ -76,8 +81,24 @@ def grow(words):
 
 grow([UNK])
 
+def backup():
+    """Once a day, copy the brain into backups/ before it gets overwritten. Keep the last week."""
+    if not os.path.exists(BRAIN_FILE):
+        return                                   # nothing to back up yet
+    os.makedirs(BACKUP_DIR, exist_ok=True)
+    today = time.strftime("%Y-%m-%d")
+    copy = os.path.join(BACKUP_DIR, f"brain_words_{today}.npz")
+    if os.path.exists(copy):
+        return                                   # already backed up today
+    shutil.copy2(BRAIN_FILE, copy)
+    print(f"  (backed up the brain to {copy})")
+    old = sorted(f for f in os.listdir(BACKUP_DIR) if f.startswith("brain_words_"))
+    for name in old[:-KEEP_BACKUPS]:             # dates sort as text, so this is everything but the newest 7
+        os.remove(os.path.join(BACKUP_DIR, name))
+
 def save():
     """Write to a spare file first, then swap it in. A failed save can never wreck the real brain."""
+    backup()
     tmp = BRAIN_FILE.replace(".npz", ".tmp.npz")
     error = None
     for attempt in range(5):
@@ -356,15 +377,38 @@ def ask(word):
     with open(ASKED_FILE, "a", encoding="utf-8") as f:
         f.write(word + "\n")
 
+waiting  = load(WAITING_FILE).split()    # questions saved from last time
+quizzing = False                         # True while you're going through the list
+
+def save_waiting():
+    with open(WAITING_FILE, "w", encoding="utf-8") as f:
+        f.write("\n".join(waiting))
+
 def wonder():
+    """Find a word it's bad at and save the question for later instead of interrupting you."""
     puzzles = most_puzzling()
     if not puzzles:
         return False
     surprise, word = puzzles[rng.integers(min(10, len(puzzles)))]   # one of its 10 worst
-    ask(word)
+    with open(ASKED_FILE, "a", encoding="utf-8") as f:
+        f.write(word + "\n")                                         # never pick it twice
+    waiting.append(word)
+    save_waiting()
     print(f"\n  (wondering) I keep reading '{word}' and I only guess it 1 in {np.exp(surprise):,.0f} times."
-          f"\n  What is '{word}'? (answer me, or say 'skip')")
+          f"\n  Saved it for later - {len(waiting)} question(s) waiting.")
     return True
+
+def next_question():
+    """Take the next saved question off the list and ask it."""
+    global pending, quizzing
+    if not waiting:
+        quizzing = False
+        print("brain> that's all my questions. thanks!")
+        return
+    quizzing = True
+    pending = waiting.pop(0)
+    save_waiting()
+    print(f"brain> What is '{pending}'? ({len(waiting)} more after this. 'skip' to pass, 'stop' to pause)")
 
 # ---------- INNER LIFE ----------
 BOOK_SET = set(detokenize(tokenize(s)[:-1]) for s in BOOK_LINES)
@@ -464,12 +508,14 @@ print(f"Warmed up. Error {loss:.3f}. Age {age}. I know {len(vocab):,} words, "
 print(f"Talk to me. Commands: 'similar <word>', 'study <steps>', 'good' / 'bad' to grade my last line. "
       f"I'll ask about words I don't get; answer or 'skip'. "
       f"Quiet {IDLE_SECONDS}s and I'll think. ('quit' to stop)\n")
+if waiting:
+    print(f"I saved {len(waiting)} question(s) for you. Type 'questions' when you're ready.\n")
 
 while True:
     print("you> ", end="", flush=True)
     line = wait_for_line(IDLE_SECONDS)
     if line is None:
-        if pending or rng.random() >= CURIOUS_SHARE or not wonder():
+        if pending or len(waiting) >= MAX_WAITING or rng.random() >= CURIOUS_SHARE or not wonder():
             daydream()
         study(50)
         save()
@@ -488,10 +534,21 @@ while True:
             save()
             print(f"  studied {min(done + 1000, total):,}/{total:,}   error {loss:.3f}   age {age:,}")
         continue
+    if you.lower() == "questions":
+        next_question()
+        continue
     if pending:                               # you're answering its question
         word, pending = pending, None
+        if you.lower() == "stop":
+            waiting.insert(0, word)           # put it back at the front
+            save_waiting()
+            quizzing = False
+            print(f"brain> ok, paused. {len(waiting)} still waiting - type 'questions' when you're ready.")
+            continue
         if you.lower() == "skip":
             print("brain> ok, never mind.")
+            if quizzing:
+                next_question()
             continue
         if word not in tokenize(you):
             you = f"{word}: {you}"             # file the answer under the word it asked about
@@ -502,6 +559,8 @@ while True:
         after = puzzlement(word)
         change = f"   [guessing '{word}' in books: 1 in {before:,.0f} -> 1 in {after:,.0f}]" if before else ""
         print(f"brain> got it. {you.lower()}{change}")
+        if quizzing:
+            next_question()
         continue
     if you.lower().strip(".!") in ("good", "bad"):
         grade(you.lower().strip(".!") == "good")

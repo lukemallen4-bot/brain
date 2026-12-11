@@ -35,6 +35,8 @@ Treat runtime data as stateful:
 - `thoughts.txt` stores generated thoughts and may be appended to or filtered.
 - `brain.npz` stores the NumPy weights and training age.
 - `questions.txt` lists words `mind.py` has asked about, so it never asks twice.
+- `waiting.txt` holds questions `mind.py` saved while idle; the `questions` command works through them.
+- `backups/` keeps one dated copy of `brain_words.npz` per day (last 7); it is not committed.
 
 Do not run `mind.py` for a routine validation unless persistent-state changes are intended. Before testing stateful behavior, preserve or isolate `library.txt`, `teach.txt`, `thoughts.txt`, and `brain.npz`. Never reset or regenerate these files merely to make validation pass.
 
