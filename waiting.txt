@@ -1,3 +1,7 @@
 thou
 daylight
 lions
+permanent
+hold
+released
+part

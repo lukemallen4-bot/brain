@@ -27,7 +27,7 @@ FEEDBACK_LR   = 0.05
 REFLECT_SHARE = 0.2                # when it's quiet: 20% of daydream time goes to rereading graded lines
 REFLECT_STEPS = 2                  # much gentler than a live grade (20): it comes back to each line many times
 RECALL_SURE   = 0.5                # how close a memory must be before it says "that reminds me"
-
+RUT_WORDS     = 4                  # a new thought can't share a run this long with a thought it already kept
 CONTEXT = 6       # how many WORDS it looks back at
 DIM     = 32      # size of each word's meaning vector (embedding)
 HIDDEN  = 128
@@ -450,11 +450,18 @@ def next_question():
 
 # ---------- INNER LIFE ----------
 BOOK_SET = set(detokenize(tokenize(s)[:-1]) for s in BOOK_LINES)
+def runs(words, n):
+    """Every stretch of n words in a row: ['a','b','c'] with n=2 -> {('a','b'), ('b','c')}"""
+    return {tuple(words[i:i + n]) for i in range(len(words) - n + 1)}
+
 def borrowed(words, n=6):
     """True if the thought lifts a run of n words straight out of the library."""
-    lib = tokenize(load(LIBRARY_FILE))
-    runs = {tuple(lib[i:i + n]) for i in range(len(lib) - n + 1)}
-    return any(tuple(words[i:i + n]) in runs for i in range(len(words) - n + 1))
+    return bool(runs(words, n) & runs(tokenize(load(LIBRARY_FILE)), n))
+
+def in_a_rut(words):
+    """True if the thought repeats a RUT_WORDS-long run from one it already kept.
+    Kept thoughts get studied again, so letting near-copies in makes the same phrase win more and more."""
+    return bool(runs(words, RUT_WORDS) & runs(tokenize(load(THOUGHTS_FILE)), RUT_WORDS))
 
 def judge(words, check_thoughts=True):
     if len(words) < 4:
@@ -466,6 +473,8 @@ def judge(words, check_thoughts=True):
         return False, "just parroting the library"
     if check_thoughts and line in load(THOUGHTS_FILE).splitlines():
         return False, "already thought that"
+    if check_thoughts and in_a_rut(words):
+        return False, "same old rut"
     triples = [tuple(words[i:i + 3]) for i in range(len(words) - 2)]
     if len(triples) != len(set(triples)):
         return False, "stuck in a loop"
@@ -473,11 +482,14 @@ def judge(words, check_thoughts=True):
 
 def reconsider():
     old = [t for t in load(THOUGHTS_FILE).splitlines() if t.strip()]
-    keep = []
+    keep, seen = [], set()
     for t in old:
-        ok, _ = judge(tokenize(t)[:-1], check_thoughts=False)
-        if ok and t not in keep:
+        words = tokenize(t)[:-1]
+        ok, _ = judge(words, check_thoughts=False)
+        mine = runs(words, RUT_WORDS)
+        if ok and not (mine & seen):          # first of each rut stays, the copies go
             keep.append(t)
+            seen |= mine
     with open(THOUGHTS_FILE, "w", encoding="utf-8") as f:
         f.write("".join(t + "\n" for t in keep))
     if old:
@@ -621,6 +633,13 @@ while True:
             print("brain> ok, never mind.")
             if quizzing:
                 next_question()
+            continue
+        if len(you.split()) == 1:             # 'good', 'qquestions'... a slip, not a definition
+            pending = word                    # keep waiting for a real answer
+            if you.lower().strip(".!") in ("good", "bad"):
+                grade(you.lower().strip(".!") == "good")
+                save()
+            print(f"brain> I'm still wondering what '{word}' means - tell me in a few words, or 'skip'.")
             continue
         if word not in tokenize(you):
             you = f"{word}: {you}"             # file the answer under the word it asked about
