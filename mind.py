@@ -16,6 +16,7 @@ BACKUP_DIR    = "backups"          # dated copies of the brain, one per day
 KEEP_BACKUPS  = 7                  # how many days of backups to keep
 WAITING_FILE  = "waiting.txt"      # questions it saved up while you were away
 MAX_WAITING   = 10                 # stop asking once this many are waiting
+CONVO_FILE    = "conversations.txt"  # every exchange and every good/bad grade, with a timestamp
 IDLE_SECONDS  = 15
 DREAM_SHARE   = 0.15   # was 0.2
 BOOK_SHARE    = 0.65   # was 0.5  -> library drops from 30% to 20%
@@ -114,6 +115,12 @@ def save():
 # ---------- MEMORY ----------
 def load(path):
     return open(path, encoding="utf-8", errors="ignore").read() if os.path.exists(path) else ""
+
+def log(who, text):
+    """One line per event: time <tab> who <tab> what. who is 'you', 'brain', 'good' or 'bad'.
+    Tabs make it easy for the brain to read its own history back later."""
+    with open(CONVO_FILE, "a", encoding="utf-8") as f:
+        f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')}\t{who}\t{text}\n")
 
 def remember(new_text):
     text = new_text.strip()
@@ -335,6 +342,7 @@ def grade(good):
             with open(THOUGHTS_FILE, "w", encoding="utf-8") as f:
                 f.write("".join(t + "\n" for t in old if t != line))
             print("  (crossed it out of my thoughts)")
+    log("good" if good else "bad", line)      # the graded line goes with the grade, even if it was a daydream
     print(f"brain> {'thanks, I will say more like that' if good else 'ok, I will say less like that'}"
           f"   [each word {before:.1f}% -> {after:.1f}% likely]")
 
@@ -514,6 +522,11 @@ def stats():
     print(f"  things you said  {count_lines(LIBRARY_FILE):>9,}")
     print(f"  thoughts kept    {count_lines(THOUGHTS_FILE):>9,}")
     print(f"  words asked      {count_lines(ASKED_FILE):>9,}   ({len(waiting)} waiting)")
+    convo = load(CONVO_FILE).splitlines()
+    kinds = [l.split("\t")[1] for l in convo if l.count("\t") >= 2]
+    graded = [k for k in kinds if k in ("good", "bad")]
+    print(f"  conversations    {kinds.count('you'):>9,}   "
+          f"(graded {graded.count('good')} good / {graded.count('bad')} bad)")
     print(f"  backups          {len(backups):>9}   " + (f"(newest {backups[-1]})" if backups else ""))
 
 # ---------- CONVERSATION ----------
@@ -592,11 +605,13 @@ while True:
         w = you.split()[1].lower()
         print("brain>", ", ".join(similar(w)) or "I don't know that word yet.")
         continue
+    log("you", you)
     memory, sure = recall(you)                # look BEFORE filing it, or it just finds what you said
     new = [w for w in tokenize(you)[:-1] if w[0].isalnum() and w not in word_id]
     if is_question(you) and new:              # you asked about a word it has never seen
         ask(new[0])
         print(f"brain> I don't know '{new[0]}' yet. What is it?")
+        log("brain", f"I don't know '{new[0]}' yet. What is it?")
         continue
     if is_question(you):
         loss = study(50)                      # think it over a little, but don't file it
@@ -615,5 +630,6 @@ while True:
         line = detokenize(said)
     last = (seed, said, line)                 # so you can grade it: type 'good' or 'bad'
     print("brain>", line, f"   [error {loss:.3f}, age {age}]")
+    log("brain", line)
 save()
 print("\nSaved. Goodnight.")
