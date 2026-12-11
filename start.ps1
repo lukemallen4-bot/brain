@@ -7,7 +7,7 @@ Write-Host "`n=== Leftover changes ===" -ForegroundColor Cyan
 git status --short
 
 Write-Host "`n=== Last 5 commits ===" -ForegroundColor Cyan
-git log --oneline -5
+git --no-pager log --oneline -5
 
 Write-Host "`n=== Today's goal ===" -ForegroundColor Cyan
 $goal = Read-Host "What's the one thing the brain learns today?"
