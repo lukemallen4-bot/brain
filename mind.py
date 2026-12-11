@@ -498,14 +498,33 @@ def wait_for_line(timeout):
             return None
         else:
             time.sleep(0.02)
+# ---------- STATS ----------
+def count_lines(path):
+    return sum(1 for l in load(path).splitlines() if l.strip())
+
+def stats():
+    """A quick report card: how big it is, how much it has learned, and how much since it woke up."""
+    words0, age0, t0 = woke
+    hours = (time.time() - t0) / 3600
+    backups = sorted(os.listdir(BACKUP_DIR)) if os.path.isdir(BACKUP_DIR) else []
+    print(f"  words known      {len(vocab):>9,}   (+{len(vocab) - words0:,} this session)")
+    print(f"  age (steps)      {age:>9,}   (+{age - age0:,} in {hours:.1f} h)")
+    print(f"  last error       {loss:>9.3f}")
+    print(f"  book sentences   {len(BOOK_LINES):>9,}")
+    print(f"  things you said  {count_lines(LIBRARY_FILE):>9,}")
+    print(f"  thoughts kept    {count_lines(THOUGHTS_FILE):>9,}")
+    print(f"  words asked      {count_lines(ASKED_FILE):>9,}   ({len(waiting)} waiting)")
+    print(f"  backups          {len(backups):>9}   " + (f"(newest {backups[-1]})" if backups else ""))
+
 # ---------- CONVERSATION ----------
+woke = (len(vocab), age, time.time())     # where it started this session, for 'stats'
 reconsider()
 first = age == 0
 loss = study(10000 if first else 500)
 save()
 print(f"Warmed up. Error {loss:.3f}. Age {age}. I know {len(vocab):,} words, "
       f"and I've read {len(BOOK_LINES):,} book sentences.")
-print(f"Talk to me. Commands: 'similar <word>', 'study <steps>', 'good' / 'bad' to grade my last line. "
+print(f"Talk to me. Commands: 'similar <word>', 'study <steps>', 'stats', 'questions', 'good' / 'bad' to grade my last line. "
       f"I'll ask about words I don't get; answer or 'skip'. "
       f"Quiet {IDLE_SECONDS}s and I'll think. ('quit' to stop)\n")
 if waiting:
@@ -533,6 +552,9 @@ while True:
             loss = study(min(1000, total - done))
             save()
             print(f"  studied {min(done + 1000, total):,}/{total:,}   error {loss:.3f}   age {age:,}")
+        continue
+    if you.lower() == "stats":
+        stats()
         continue
     if you.lower() == "questions":
         next_question()
