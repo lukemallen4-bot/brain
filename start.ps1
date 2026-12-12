@@ -10,8 +10,19 @@ Write-Host "`n=== Last 5 commits ===" -ForegroundColor Cyan
 git --no-pager log --oneline -5
 
 Write-Host "`n=== Today's goal ===" -ForegroundColor Cyan
-$goal = Read-Host "What's the one thing the brain learns today?"
-Add-Content -Path "goals.txt" -Value "$(Get-Date -Format 'yyyy-MM-dd'): $goal"
+$today = Get-Date -Format 'yyyy-MM-dd'
+$goal  = Get-Content goals.txt -ErrorAction SilentlyContinue |
+         Where-Object { $_ -match "^${today}:\s*\S" } |
+         Select-Object -Last 1
+
+if ($goal) {
+    Write-Host "Still on it: $($goal.Substring(12))"      # drop the 'yyyy-MM-dd: ' part
+} else {
+    do {
+        $goal = (Read-Host "What's the one thing the brain learns today?").Trim()
+    } while (-not $goal)                                  # Enter alone asks again
+    Add-Content -Path "goals.txt" -Value "${today}: $goal"
+}
 
 Write-Host "`n=== Starting the brain ===" -ForegroundColor Cyan
 python mind.py

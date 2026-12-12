@@ -475,6 +475,8 @@ def judge(words, check_thoughts=True):
         return False, "already thought that"
     if check_thoughts and in_a_rut(words):
         return False, "same old rut"
+    if any(a == b and a[0].isalnum() for a, b in zip(words, words[1:])):
+        return False, "stuttered"            # 'brain brain', 'to to': a slip, not an idea
     triples = [tuple(words[i:i + 3]) for i in range(len(words) - 2)]
     if len(triples) != len(set(triples)):
         return False, "stuck in a loop"
