@@ -9,6 +9,7 @@ This repository is an educational, small-scale Python neural-network walkthrough
 - `step3.py`: adds a hidden layer and manual backpropagation for XOR.
 - `step4.py`: builds a NumPy character-level next-character predictor.
 - `mind.py`: combines character prediction with persistent memory, replay, dreaming, and interactive chat.
+- `attend.py`: Step 11, an attention brain built in parts (11a: source tags + position vectors). Saves to its own `brain_attn.npz` and never touches `mind.py`'s brain.
 
 ## Working in the repository
 

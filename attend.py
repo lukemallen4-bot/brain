@@ -1,0 +1,159 @@
+# attend.py - Step 11: a brain that can look back over the whole line (attention)
+# 11a: tags + positions. Nothing learns yet. This builds what the attention head will look at.
+#
+# The old brain (mind.py) glues the last 6 words together, so it forgets how a line began.
+# This one keeps up to CONTEXT words, and every line starts with a tag saying where it came from,
+# so even the last word of a long line can still "see" whether it's in Alice, Grimm, or OSHA.
+import os
+import re
+import numpy as np
+
+ATTN_FILE     = "brain_attn.npz"     # the new brain's own file. mind.py's brain_words.npz is never touched
+LIBRARY_FILE  = "library.txt"
+THOUGHTS_FILE = "thoughts.txt"
+BOOKS_DIR     = "books"
+MIN_COUNT     = 3                    # a book word must show up this many times to earn a slot
+
+# which tag each book gets. a book not listed here gets <book>
+BOOK_TAGS = {
+    "alice.txt":           "<alice>",
+    "grimm.txt":           "<grimm>",
+    "book.txt":            "<nfpa>",
+    "osha_electrical.txt": "<osha>",
+    "osha_loto.txt":       "<osha>",
+}
+YOU_TAG  = "<you>"     # what you told it (library.txt)
+MINE_TAG = "<mine>"    # its own kept thoughts (thoughts.txt)
+
+CONTEXT = 24      # how many words it can look back at (the old brain: 6)
+DIM     = 32      # size of each word's meaning vector, same as the old brain
+NL      = "<n>"   # end of line
+UNK     = "<?>"   # rare word it hasn't earned yet
+PAD     = "<_>"   # filler for short contexts. 11b will teach attention to never look at it
+rng = np.random.default_rng()
+
+# ---------- READING (same rules as mind.py) ----------
+def load(path):
+    return open(path, encoding="utf-8", errors="ignore").read() if os.path.exists(path) else ""
+
+def tokenize(text):
+    """'The motor stops.' -> ['the', 'motor', 'stops', '.']   (one line only, no <n>)"""
+    return re.findall(r"[a-z0-9']+|[.,!?]", text.lower())
+
+def strip_gutenberg(text):
+    start = text.find("*** START OF")
+    if start != -1:
+        text = text[text.find("\n", start) + 1:]
+    end = text.find("*** END OF")
+    if end != -1:
+        text = text[:end]
+    return text
+
+def book_sentences(text):
+    sentences = []
+    for para in re.split(r"\n\s*\n", text):
+        para = " ".join(para.split())
+        for s in re.split(r"(?<=[.!?])\s+", para):
+            words = s.split()
+            numbery = sum(any(c.isdigit() for c in w) for w in words)
+            if len(words) >= 4 and numbery <= len(words) // 3 and "copyright" not in s.lower():
+                sentences.append(s)
+    return sentences
+
+def read_all():
+    """Every line it will study, as (tag, words)."""
+    lines = []
+    for name in sorted(os.listdir(BOOKS_DIR)) if os.path.isdir(BOOKS_DIR) else []:
+        if name.endswith(".txt"):
+            tag = BOOK_TAGS.get(name, "<book>")
+            got = [(tag, tokenize(s)) for s in book_sentences(strip_gutenberg(load(os.path.join(BOOKS_DIR, name))))]
+            lines += got
+            print(f"  read {name:<20} as {tag:<8} {len(got):>6,} lines")
+    for path, tag in ((LIBRARY_FILE, YOU_TAG), (THOUGHTS_FILE, MINE_TAG)):
+        got = [(tag, tokenize(l)) for l in load(path).splitlines() if tokenize(l)]
+        lines += got
+        print(f"  read {path:<20} as {tag:<8} {len(got):>6,} lines")
+    return lines
+
+LINES = read_all()
+TAGS  = sorted({tag for tag, _ in LINES})
+
+# ---------- WORDS ----------
+counts = {}
+for tag, words in LINES:
+    for w in words:
+        counts[w] = counts.get(w, 0) + 1
+yours = {w for tag, words in LINES if tag in (YOU_TAG, MINE_TAG) for w in words}   # your words always count
+vocab = [PAD, NL, UNK] + TAGS + sorted(w for w, c in counts.items() if c >= MIN_COUNT or w in yours)
+word_id = {w: i for i, w in enumerate(vocab)}
+
+# each line becomes ids: tag first, then the words, then <n>.  "<grimm> the king said . <n>"
+unk = word_id[UNK]
+LINE_IDS = [np.array([word_id[tag]] + [word_id.get(w, unk) for w in words] + [word_id[NL]])
+            for tag, words in LINES]
+# every (line, position) it could be asked to guess. position 0 is the tag itself, so guessing starts at 1
+SPOTS = np.array([(i, t) for i, ids in enumerate(LINE_IDS) for t in range(1, len(ids))])
+
+# ---------- MEANING + PLACE ----------
+# E: what each word means (same idea as the old brain).
+# P: where it sits. Attention looks at all the words at once, like a pile, not a row.
+#    Without P, "the dog bit the man" and "the man bit the dog" would look identical to it.
+E = rng.normal(0, 0.1, (len(vocab), DIM))
+P = rng.normal(0, 0.1, (CONTEXT, DIM))
+
+def window(ids, t):
+    """The words it gets to see before guessing ids[t]. The tag is pinned to the front,
+    so on a line longer than CONTEXT it drops middle words, never the tag."""
+    seen = ids[:t]
+    if len(seen) > CONTEXT:
+        seen = np.concatenate([seen[:1], seen[-(CONTEXT - 1):]])
+    return seen
+
+def batch(n):
+    """n random guessing spots -> X (n, CONTEXT) word ids padded with PAD, L how many are real, Y the answer."""
+    X = np.full((n, CONTEXT), word_id[PAD])
+    L = np.zeros(n, dtype=int)
+    Y = np.zeros(n, dtype=int)
+    for row, (i, t) in enumerate(SPOTS[rng.integers(len(SPOTS), size=n)]):
+        seen = window(LINE_IDS[i], t)
+        X[row, :len(seen)] = seen
+        L[row] = len(seen)
+        Y[row] = LINE_IDS[i][t]
+    return X, L, Y
+
+def embed(X):
+    """word meaning + place in line. This sum is what attention will look at in 11b."""
+    return E[X] + P[np.arange(CONTEXT)]
+
+def save():
+    np.savez(ATTN_FILE, vocab=np.array(vocab), E=E, P=P, age=0)
+
+# ---------- SHOW WHAT WE BUILT ----------
+if __name__ == "__main__":
+    print(f"\n{len(LINES):,} lines, {len(SPOTS):,} spots to guess, {len(vocab):,} words. Tags: {' '.join(TAGS)}")
+    lengths = np.array([len(ids) for ids in LINE_IDS])
+    print(f"Lines run {lengths.mean():.0f} words on average, longest {lengths.max()}. "
+          f"{(lengths > 6).mean():.0%} are longer than the old brain's 6-word view, "
+          f"{(lengths > CONTEXT).mean():.0%} longer than the new {CONTEXT}.")
+
+    # one example guess, laid out the way the attention head will see it
+    X, L, Y = batch(1)
+    while L[0] < 12:                     # pick one deep enough into a line to be interesting
+        X, L, Y = batch(1)
+    seen = [vocab[k] for k in X[0, :L[0]]]
+    print(f"\nExample: after these {L[0]} words it must guess '{vocab[Y[0]]}':")
+    print("  " + " ".join(f"{p}:{w}" for p, w in enumerate(seen)))
+    print(f"  the old brain would only see: {' '.join(seen[1:][-6:])}")
+
+    x = embed(X)
+    print(f"\nembed() gives shape {x.shape}: {CONTEXT} slots x {DIM} numbers each "
+          f"({L[0]} real, {CONTEXT - L[0]} padding)")
+
+    # proof that place matters: the same word at two spots is now two different vectors
+    w = word_id.get("the", 3)
+    a, b = E[w] + P[1], E[w] + P[10]
+    print(f"'{vocab[w]}' at spot 1 vs spot 10: similarity {a @ b / np.linalg.norm(a) / np.linalg.norm(b):.2f} "
+          f"(1.00 would mean it can't tell where it is)")
+
+    save()
+    print(f"\nSaved a fresh, untrained {ATTN_FILE}. mind.py and its brain weren't touched.")
