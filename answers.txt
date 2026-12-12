@@ -4,3 +4,8 @@ covered:
 everything: 
 dinner: 
 better: 
+poor: 
+doors: 
+carried: 
+hans: 
+rich: 
