@@ -17,3 +17,24 @@
 2026-12-11 11:32:11	brain	ourselves is yellow brain is a ab ab a machine that is e. g., a metallic man, for he should go to her
 2026-12-11 11:32:25	bad	ourselves is yellow brain is a ab ab a machine that is e. g., a metallic man, for he should go to her
 2026-12-11 17:10:10	good	a small mouse is quiet in the corner, but it learns where the food is.
+2026-12-12 08:19:55	you	daylight: the natural light from the sun during the daytime, or the period of time between sunrise and sunset when it is light outside
+2026-12-12 08:19:55	you	lions: large, heavily built social wild cats
+2026-12-12 08:19:55	you	permanent: lasting or intended to last for a long time without major change, or not easily reversed or removed
+2026-12-12 08:19:55	you	hold: to grasp, carry, support, contain, reserve, or wait
+2026-12-12 08:19:55	you	released: set free, let go, made public or available, or relieved from a constraint or obligatio
+2026-12-12 08:19:55	you	part: a piece, portion, or element of a larger whole, or a role someone plays in an activity or performance
+2026-12-12 08:19:55	you	grunted: to make a short, low, gruff sound
+2026-12-12 08:19:55	you	behind: at or toward the back of something, lagging or late in time/progress, supporting a person or idea, or being the cause/reason for something.
+2026-12-12 08:19:55	you	recovered: healed, returned to normal, or found again after being lost
+2026-12-12 09:07:31	good	the brain is a small machine that learns from every mistake.
+2026-12-12 15:01:59	good	wishing the act of wanting, hoping for, or expressing a desire for something to happen
+2026-12-12 15:10:19	you	sent: something was mailed, transmitted, or directed to go somewhere
+2026-12-12 15:10:19	you	kind: having a caring, helpful, and gentle nature
+2026-12-12 15:10:19	you	overload: putting too much weight, demand, or information on or into something
+2026-12-12 15:10:19	you	dead: no longer alive or no longer working
+2026-12-12 15:10:19	you	strike: to hit or collide with something forcefully, or to stop working as a protest
+2026-12-12 15:10:19	you	remained: to stay in the same place or condition, continue to exist, or be left behind
+2026-12-12 15:10:19	you	material: a physical substance used to make things, or something important and relevant depending on context
+2026-12-12 15:10:19	you	stupid: lacking intelligence, common sense, or good judgment
+2026-12-12 15:10:19	you	tests: procedures, checks, or situations used to measure knowledge, check how something works, or reveal qualities and endurance
+2026-12-12 15:10:19	you	whatever: nything at all, no matter what

@@ -1,3 +1,4 @@
 2026-12-11: today it learns to save memory to a file
 2026-12-11: today it learns to save memory to a file.
 2026-12-11: today it learns to save memory to a file
+2026-12-12: today it learns what its questions mean

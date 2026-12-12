@@ -1,10 +1,6 @@
 # write what each word means after its colon, then save. I learn them when I start, or type 'answers'.
-daylight: 
-lions: 
-permanent: 
-hold: 
-released: 
-part: 
-grunted: 
-behind: 
-recovered: 
+rose: 
+covered: 
+everything: 
+dinner: 
+better: 
