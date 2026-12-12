@@ -36,6 +36,7 @@ Treat runtime data as stateful:
 - `brain.npz` stores the NumPy weights and training age.
 - `questions.txt` lists words `mind.py` has asked about, so it never asks twice.
 - `waiting.txt` holds questions `mind.py` saved while idle; the `questions` command works through them.
+- `answers.txt` mirrors `waiting.txt` as `word: ` lines; filled-in lines (2+ words) are filed in `library.txt` at startup or on the `answers` command, then cleared.
 - `conversations.txt` logs each exchange and each good/bad grade as `time<TAB>who<TAB>text` (append-only).
 - `backups/` keeps one dated copy of `brain_words.npz` per day (last 7); it is not committed.
 

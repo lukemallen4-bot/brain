@@ -15,6 +15,7 @@ ASKED_FILE    = "questions.txt"    # words it has already asked you about
 BACKUP_DIR    = "backups"          # dated copies of the brain, one per day
 KEEP_BACKUPS  = 7                  # how many days of backups to keep
 WAITING_FILE  = "waiting.txt"      # questions it saved up while you were away
+ANSWERS_FILE  = "answers.txt"      # fill-in-the-blank sheet of those questions, for you to answer any time
 MAX_WAITING   = 10                 # stop asking once this many are waiting
 CONVO_FILE    = "conversations.txt"  # every exchange and every good/bad grade, with a timestamp
 IDLE_SECONDS  = 15
@@ -418,9 +419,39 @@ def ask(word):
 waiting  = load(WAITING_FILE).split()    # questions saved from last time
 quizzing = False                         # True while you're going through the list
 
+ANSWERS_HEADER = "# write what each word means after its colon, then save. I learn them when I start, or type 'answers'."
+
+def write_answers(keep_filled=True):
+    """One 'word: ' line per waiting question. Lines you've filled in stay until I've learned them."""
+    lines = [l for l in load(ANSWERS_FILE).splitlines()
+             if keep_filled and not l.startswith("#") and l.partition(":")[2].strip()]
+    have = {l.partition(":")[0].strip().lower() for l in lines}
+    lines += [f"{w}: " for w in waiting if w not in have]
+    with open(ANSWERS_FILE, "w", encoding="utf-8") as f:
+        f.write("\n".join([ANSWERS_HEADER] + lines) + "\n")
+
 def save_waiting():
     with open(WAITING_FILE, "w", encoding="utf-8") as f:
         f.write("\n".join(waiting))
+    write_answers()
+
+def read_answers():
+    """File every filled-in answer like a chat answer, then clear the sheet down to what's still waiting."""
+    learned = []
+    for line in load(ANSWERS_FILE).splitlines():
+        word, _, meaning = line.partition(":")
+        word, meaning = word.strip().lower(), meaning.strip()
+        if line.startswith("#") or not word or len(meaning.split()) < 2:   # blank, or one word = a slip
+            continue
+        remember(f"{word}: {meaning}")
+        log("you", f"{word}: {meaning}")
+        learned.append(word)
+        if word in waiting:
+            waiting.remove(word)
+    with open(WAITING_FILE, "w", encoding="utf-8") as f:
+        f.write("\n".join(waiting))
+    write_answers(keep_filled=False)
+    return learned
 
 def wonder():
     """Find a word it's bad at and save the question for later instead of interrupting you."""
@@ -576,12 +607,15 @@ def stats():
 # ---------- CONVERSATION ----------
 woke = (len(vocab), age, time.time())     # where it started this session, for 'stats'
 reconsider()
+learned = read_answers()                  # before warming up, so the warm-up studies them
+if learned:
+    print(f"Read answers.txt and learned: {', '.join(learned)}.")
 first = age == 0
 loss = study(10000 if first else 500)
 save()
 print(f"Warmed up. Error {loss:.3f}. Age {age}. I know {len(vocab):,} words, "
       f"and I've read {len(BOOK_LINES):,} book sentences.")
-print(f"Talk to me. Commands: 'similar <word>', 'study <steps>', 'stats', 'questions', 'reflect', 'good' / 'bad' to grade my last line. "
+print(f"Talk to me. Commands: 'similar <word>', 'study <steps>', 'stats', 'questions', 'answers', 'reflect', 'good' / 'bad' to grade my last line. "
       f"I'll ask about words I don't get; answer or 'skip'. "
       f"Quiet {IDLE_SECONDS}s and I'll think. ('quit' to stop)\n")
 if waiting:
@@ -622,6 +656,14 @@ while True:
         continue
     if you.lower() == "questions":
         next_question()
+        continue
+    if you.lower() == "answers":
+        learned = read_answers()
+        if learned:
+            loss = study(300)
+            save()
+        print(f"brain> learned {', '.join(learned)}. {len(waiting)} still waiting." if learned
+              else "brain> nothing filled in yet in answers.txt.")
         continue
     if pending:                               # you're answering its question
         word, pending = pending, None
