@@ -112,3 +112,5 @@ stupid: lacking intelligence, common sense, or good judgment
 tests: procedures, checks, or situations used to measure knowledge, check how something works, or reveal qualities and endurance
 whatever: nything at all, no matter what
 end
+python attend.py
+part 3
