@@ -6,6 +6,7 @@
 # so even the last word of a long line can still "see" whether it's in Alice, Grimm, or OSHA.
 import os
 import re
+import sys
 import numpy as np
 
 ATTN_FILE     = "brain_attn.npz"     # the new brain's own file. mind.py's brain_words.npz is never touched
@@ -169,11 +170,103 @@ def wrongness(probs, Y):
     """How wrong the guesses were: -log of the chance it gave the right word. 0 = sure and right."""
     return -np.log(probs[np.arange(len(Y)), Y] + 1e-12).mean()
 
+# ---------- LEARNING (11b part 3) ----------
+LR  = 1.0   # bigger than mind.py's 0.1: tested 0.1 / 0.3 / 1.0, and 1.0 learned fastest without blowing up
+age = 0     # how many learning steps it has taken
+
+def learn(X, L, Y, lr):
+    """One step: guess, see how wrong, then send the blame backwards through every weight -
+    including Wq, Wk, Wv, so it learns WHERE to look, not just what to say."""
+    global E, P, Wq, Wk, Wv, W1, b1, W2, b2, age
+    n, rows = len(X), np.arange(len(X))
+    # forward again, keeping every in-between value (backprop needs them)
+    x = embed(X)
+    newest = x[rows, L - 1]
+    q, k, v = newest @ Wq, x @ Wk, x @ Wv
+    s = (k * q[:, None, :]).sum(axis=2) / np.sqrt(HEAD)
+    s[np.arange(CONTEXT)[None, :] >= L[:, None]] = -1e9
+    w = np.exp(s - s.max(axis=1, keepdims=True)); w /= w.sum(axis=1, keepdims=True)
+    blend = (w[:, :, None] * v).sum(axis=1)
+    z = np.concatenate([newest, blend], axis=1)
+    h = np.tanh(z @ W1 + b1)
+    scores = h @ W2 + b2
+    probs = np.exp(scores - scores.max(axis=1, keepdims=True)); probs /= probs.sum(axis=1, keepdims=True)
+    loss = wrongness(probs, Y)
+
+    # backward: same as the old brain up to the hidden layer...
+    d = probs.copy(); d[rows, Y] -= 1; d /= n
+    dW2 = h.T @ d; db2 = d.sum(axis=0)
+    dh = (d @ W2.T) * (1 - h ** 2)
+    dW1 = z.T @ dh; db1 = dh.sum(axis=0)
+    dz = dh @ W1.T
+    dnewest, dblend = dz[:, :DIM], dz[:, DIM:]
+    # ...then new: blame splits between WHAT each word handed over (v) and HOW HARD it was looked at (w)
+    dv = w[:, :, None] * dblend[:, None, :]
+    dw = (v * dblend[:, None, :]).sum(axis=2)
+    ds = w * (dw - (dw * w).sum(axis=1, keepdims=True)) / np.sqrt(HEAD)   # back through softmax
+    dq = (ds[:, :, None] * k).sum(axis=1)
+    dk = ds[:, :, None] * q[:, None, :]
+    flat = x.reshape(-1, DIM)
+    dWq = newest.T @ dq
+    dWk = flat.T @ dk.reshape(-1, HEAD)
+    dWv = flat.T @ dv.reshape(-1, HEAD)
+    dx = dk @ Wk.T + dv @ Wv.T                     # every word was a key and a value
+    dx[rows, L - 1] += dnewest + dq @ Wq.T         # the newest word was also the question, and fed W1 directly
+    dE = np.zeros_like(E); np.add.at(dE, X, dx)    # blame flows into word meanings...
+    dP = dx.sum(axis=0)                            # ...and into the position vectors
+
+    for W, dW in ((E, dE), (P, dP), (Wq, dWq), (Wk, dWk), (Wv, dWv), (W1, dW1), (b1, db1), (W2, dW2), (b2, db2)):
+        W -= lr * dW
+    age += 1
+    return loss
+
+def study(steps, n=128, lr=LR):
+    for _ in range(steps):
+        X, L, Y = batch(n)
+        loss = learn(X, L, Y, lr)
+    return loss
+
+def load_brain():
+    """Pick up where it left off. Words it already knew keep their weights; new words start fresh."""
+    global P, Wq, Wk, Wv, W1, b1, age
+    if not os.path.exists(ATTN_FILE):
+        return
+    d = np.load(ATTN_FILE)
+    if "W2" not in d.files:               # 11a's file: nothing had learned yet
+        return
+    old = {w: i for i, w in enumerate(d["vocab"])}
+    for w, i in word_id.items():          # vocab changes as thoughts.txt grows, so match word by word
+        if w in old:
+            E[i] = d["E"][old[w]]
+            W2[:, i] = d["W2"][:, old[w]]
+            b2[i] = d["b2"][old[w]]
+    P, Wq, Wk, Wv, W1, b1 = (d[k].copy() for k in ("P", "Wq", "Wk", "Wv", "W1", "b1"))
+    age = int(d["age"])
+
 def save():
-    np.savez(ATTN_FILE, vocab=np.array(vocab), E=E, P=P, age=0)
+    np.savez(ATTN_FILE, vocab=np.array(vocab), E=E, P=P, Wq=Wq, Wk=Wk, Wv=Wv,
+             W1=W1, b1=b1, W2=W2, b2=b2, age=age)
+
+load_brain()
 
 # ---------- SHOW WHAT WE BUILT ----------
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
+    total = int(sys.argv[2]) if len(sys.argv) > 2 else 1000
+    CX, CL, CY = batch(2000)              # one fixed set of spots, so the numbers are comparable
+    print(f"\nStudying {total:,} steps from age {age:,}. Wrongness on 2,000 spots: {wrongness(guess(CX, CL)[0], CY):.2f}")
+    for done in range(0, total, 1000):
+        loss = study(min(1000, total - done))
+        save()
+        probs, w = guess(CX, CL)
+        print(f"  studied {min(done + 1000, total):>7,}/{total:,}   wrongness {wrongness(probs, CY):.2f}   "
+              f"sharpest look {w.max(axis=1).mean():.0%}   age {age:,}")
+    i = int(np.argmax(CL >= 12))          # show one long line: where did it look?
+    print(f"\nAfter: {' '.join(vocab[k] for k in CX[i, :CL[i]])}  ->  ?")
+    print("  looked at: " + "  ".join(f"{vocab[CX[i, p]]} {w[i, p]:.0%}" for p in np.argsort(-w[i])[:5]))
+    print("  guessed:   " + "  ".join(f"{vocab[k]} {probs[i, k]:.0%}" for k in np.argsort(-probs[i])[:5])
+          + f"   (answer: {vocab[CY[i]]})")
+
+elif __name__ == "__main__":
     print(f"\n{len(LINES):,} lines, {len(SPOTS):,} spots to guess, {len(vocab):,} words. Tags: {' '.join(TAGS)}")
     lengths = np.array([len(ids) for ids in LINE_IDS])
     print(f"Lines run {lengths.mean():.0f} words on average, longest {lengths.max()}. "
@@ -194,7 +287,7 @@ if __name__ == "__main__":
           f"({L[0]} real, {CONTEXT - L[0]} padding)")
 
     blend, w = attend(X, L)
-    print(f"\nattend() -> blend {blend.shape}. Where it looked (untrained, so close to even):")
+    print(f"\nattend() -> blend {blend.shape}. Where it looked (all even = it hasn't learned where to look yet):")
     for p in np.argsort(-w[0])[:5]:
         print(f"  {p:>2}:{vocab[X[0, p]]:<12} {w[0, p]:6.1%}")
     print(f"  padding got {w[0, L[0]:].sum():.1%}, all real words together {w[0, :L[0]].sum():.1%}")
@@ -214,4 +307,4 @@ if __name__ == "__main__":
           f"(1.00 would mean it can't tell where it is)")
 
     save()
-    print(f"\nSaved a fresh, untrained {ATTN_FILE}. mind.py and its brain weren't touched.")
+    print(f"\nSaved {ATTN_FILE} at age {age:,}. mind.py and its brain weren't touched.")
