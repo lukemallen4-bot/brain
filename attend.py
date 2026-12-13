@@ -147,6 +147,28 @@ def attend(X, L):
     blend = (w[:, :, None] * v).sum(axis=1)          # (n, HEAD)
     return blend, w
 
+# ---------- GUESSING (11b part 2) ----------
+HIDDEN = 128     # same size as the old brain's hidden layer
+W1 = rng.normal(0, 0.1, (DIM + HEAD, HIDDEN))   # newest word + what it noticed -> hidden
+b1 = np.zeros(HIDDEN)
+W2 = rng.normal(0, 0.1, (HIDDEN, len(vocab)))   # hidden -> one score per word it knows
+b2 = np.zeros(len(vocab))
+
+def guess(X, L):
+    """Newest word + what attention noticed -> hidden layer -> a chance for every word in its vocab.
+    Returns probs (n, vocab) and the attention weights (n, CONTEXT)."""
+    blend, w = attend(X, L)
+    newest = embed(X)[np.arange(len(X)), L - 1]
+    h = np.tanh(np.concatenate([newest, blend], axis=1) @ W1 + b1)
+    scores = h @ W2 + b2
+    probs = np.exp(scores - scores.max(axis=1, keepdims=True))   # softmax again: scores -> chances
+    probs /= probs.sum(axis=1, keepdims=True)
+    return probs, w
+
+def wrongness(probs, Y):
+    """How wrong the guesses were: -log of the chance it gave the right word. 0 = sure and right."""
+    return -np.log(probs[np.arange(len(Y)), Y] + 1e-12).mean()
+
 def save():
     np.savez(ATTN_FILE, vocab=np.array(vocab), E=E, P=P, age=0)
 
@@ -176,6 +198,14 @@ if __name__ == "__main__":
     for p in np.argsort(-w[0])[:5]:
         print(f"  {p:>2}:{vocab[X[0, p]]:<12} {w[0, p]:6.1%}")
     print(f"  padding got {w[0, L[0]:].sum():.1%}, all real words together {w[0, :L[0]].sum():.1%}")
+
+    probs, _ = guess(X, L)
+    top = np.argsort(-probs[0])[:5]
+    print(f"\nguess() for the next word (right answer '{vocab[Y[0]]}'):  "
+          + "  ".join(f"{vocab[k]} {probs[0, k]:.2%}" for k in top))
+    BX, BL, BY = batch(512)
+    print(f"wrongness on 512 random spots: {wrongness(guess(BX, BL)[0], BY):.2f}   "
+          f"(pure coin-flip over {len(vocab):,} words would be {np.log(len(vocab)):.2f})")
 
     # proof that place matters: the same word at two spots is now two different vectors
     w = word_id.get("the", 3)
