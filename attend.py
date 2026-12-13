@@ -125,6 +125,28 @@ def embed(X):
     """word meaning + place in line. This sum is what attention will look at in 11b."""
     return E[X] + P[np.arange(CONTEXT)]
 
+# ---------- ATTENTION (11b) ----------
+HEAD = 32   # size of each question / label / message vector
+Wq = rng.normal(0, 0.1, (DIM, HEAD))   # query: turns the newest word into "what am I looking for?"
+Wk = rng.normal(0, 0.1, (DIM, HEAD))   # key:   turns every word into "here's what I am"
+Wv = rng.normal(0, 0.1, (DIM, HEAD))   # value: turns every word into "here's what I'll hand over if you pick me"
+
+def attend(X, L):
+    """The newest word asks a question, every word in view answers how well it matches,
+    and the answers are blended by how well they matched.
+    Returns the blend (n, HEAD) and the weights (n, CONTEXT): how hard it looked at each slot."""
+    x = embed(X)                                     # (n, CONTEXT, DIM)
+    newest = x[np.arange(len(X)), L - 1]             # the last real word in each row, (n, DIM)
+    q = newest @ Wq                                  # (n, HEAD)
+    k = x @ Wk                                       # (n, CONTEXT, HEAD)
+    v = x @ Wv                                       # (n, CONTEXT, HEAD)
+    scores = (k * q[:, None, :]).sum(axis=2) / np.sqrt(HEAD)    # match score per slot, (n, CONTEXT)
+    scores[np.arange(CONTEXT)[None, :] >= L[:, None]] = -1e9    # padding: score so low it gets 0%
+    w = np.exp(scores - scores.max(axis=1, keepdims=True))      # softmax: scores -> percentages
+    w /= w.sum(axis=1, keepdims=True)
+    blend = (w[:, :, None] * v).sum(axis=1)          # (n, HEAD)
+    return blend, w
+
 def save():
     np.savez(ATTN_FILE, vocab=np.array(vocab), E=E, P=P, age=0)
 
@@ -148,6 +170,12 @@ if __name__ == "__main__":
     x = embed(X)
     print(f"\nembed() gives shape {x.shape}: {CONTEXT} slots x {DIM} numbers each "
           f"({L[0]} real, {CONTEXT - L[0]} padding)")
+
+    blend, w = attend(X, L)
+    print(f"\nattend() -> blend {blend.shape}. Where it looked (untrained, so close to even):")
+    for p in np.argsort(-w[0])[:5]:
+        print(f"  {p:>2}:{vocab[X[0, p]]:<12} {w[0, p]:6.1%}")
+    print(f"  padding got {w[0, L[0]:].sum():.1%}, all real words together {w[0, :L[0]].sum():.1%}")
 
     # proof that place matters: the same word at two spots is now two different vectors
     w = word_id.get("the", 3)
