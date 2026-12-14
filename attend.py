@@ -9,6 +9,7 @@
 import os
 import re
 import sys
+import zlib
 import numpy as np
 
 ATTN_FILE     = "brain_attn.npz"     # the new brain's own file. mind.py's brain_words.npz is never touched
@@ -97,8 +98,13 @@ word_id = {w: i for i, w in enumerate(vocab)}
 unk = word_id[UNK]
 LINE_IDS = [np.array([word_id[tag]] + [word_id.get(w, unk) for w in words] + [word_id[NL]])
             for tag, words in LINES]
+# about 1 line in 50 is held back and never studied: a test it can't have memorized.
+# picked by the line's own text (not its place in the file), so it's the same lines every run
+HOLD_OUT = 50
+held = [zlib.crc32(" ".join(words).encode()) % HOLD_OUT == 0 for tag, words in LINES]
 # every (line, position) it could be asked to guess. position 0 is the tag itself, so guessing starts at 1
-SPOTS = np.array([(i, t) for i, ids in enumerate(LINE_IDS) for t in range(1, len(ids))])
+SPOTS      = np.array([(i, t) for i, ids in enumerate(LINE_IDS) if not held[i] for t in range(1, len(ids))])
+HELD_SPOTS = np.array([(i, t) for i, ids in enumerate(LINE_IDS) if held[i] for t in range(1, len(ids))])
 
 # ---------- MEANING + PLACE ----------
 # E: what each word means (same idea as the old brain).
@@ -115,12 +121,14 @@ def window(ids, t):
         seen = np.concatenate([seen[:1], seen[-(CONTEXT - 1):]])
     return seen
 
-def batch(n):
-    """n random guessing spots -> X (n, CONTEXT) word ids padded with PAD, L how many are real, Y the answer."""
+def batch(n, spots=None):
+    """n random guessing spots -> X (n, CONTEXT) word ids padded with PAD, L how many are real, Y the answer.
+    Studies from SPOTS; pass spots=HELD_SPOTS to test on lines it never studies."""
+    spots = SPOTS if spots is None else spots
     X = np.full((n, CONTEXT), word_id[PAD])
     L = np.zeros(n, dtype=int)
     Y = np.zeros(n, dtype=int)
-    for row, (i, t) in enumerate(SPOTS[rng.integers(len(SPOTS), size=n)]):
+    for row, (i, t) in enumerate(spots[rng.integers(len(spots), size=n)]):
         seen = window(LINE_IDS[i], t)
         X[row, :len(seen)] = seen
         L[row] = len(seen)
@@ -176,7 +184,9 @@ def wrongness(probs, Y):
     return -np.log(probs[np.arange(len(Y)), Y] + 1e-12).mean()
 
 # ---------- LEARNING (11b part 3) ----------
-LR  = 0.2   # bigger than mind.py's 0.1: tested 0.1 / 0.3 / 1.0, and 1.0 learned fastest without blowing up
+PATIENCE = 5    # this many 1000-step batches with no gain on unseen lines = stuck at this learning rate
+LR  = 0.2   # 1.0 got stuck bouncing around 2.9 on unseen lines; 0.2 settled to 2.49
+MIN_LR = 0.01   # when stuck, halve the learning rate and keep going - but below this, stop for good
 age = 0     # how many learning steps it has taken
 
 def learn(X, L, Y, lr):
@@ -225,15 +235,19 @@ def learn(X, L, Y, lr):
     age += 1
     return loss
 
-def study(steps, n=128, lr=LR):
+def study(steps, n=128):
     for _ in range(steps):
         X, L, Y = batch(n)
-        loss = learn(X, L, Y, lr)
+        loss = learn(X, L, Y, LR)
     return loss
+
+def healthy(loss):
+    """False if the math blew up: one 'nan' (not a number) spreads through every weight it touches."""
+    return np.isfinite(loss) and all(np.isfinite(W).all() for W in (E, P, Wq, Wk, Wv, W1, W2))
 
 def load_brain():
     """Pick up where it left off. Words it already knew keep their weights; new words start fresh."""
-    global P, Wq, Wk, Wv, W1, b1, age
+    global P, Wq, Wk, Wv, W1, b1, age, LR
     if not os.path.exists(ATTN_FILE):
         return
     d = np.load(ATTN_FILE)
@@ -247,25 +261,67 @@ def load_brain():
             b2[i] = d["b2"][old[w]]
     P, Wq, Wk, Wv, W1, b1 = (d[k].copy() for k in ("P", "Wq", "Wk", "Wv", "W1", "b1"))
     age = int(d["age"])
+    if "lr" in d.files:
+        LR = float(d["lr"])               # if it ever had to slow down, it stays slowed down
 
 def save():
     np.savez(ATTN_FILE, vocab=np.array(vocab), E=E, P=P, Wq=Wq, Wk=Wk, Wv=Wv,
-             W1=W1, b1=b1, W2=W2, b2=b2, age=age)
+             W1=W1, b1=b1, W2=W2, b2=b2, age=age, lr=LR)
 
 load_brain()
 
 # ---------- SHOW WHAT WE BUILT ----------
 if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
     total = int(sys.argv[2]) if len(sys.argv) > 2 else 1000
-    CX, CL, CY = batch(2000)              # one fixed set of spots, so the numbers are comparable
-    print(f"\nStudying {total:,} steps from age {age:,}. Wrongness on 2,000 spots: {wrongness(guess(CX, CL)[0], CY):.2f}")
+    SX, SL, SY = batch(2000)                       # fixed spots it studies, so the numbers are comparable
+    CX, CL, CY = batch(2000, spots=HELD_SPOTS)     # fixed spots it NEVER studies
+    print(f"\nStudying {total:,} steps from age {age:,} at learning rate {LR:g}. "
+          f"{len(HELD_SPOTS):,} spots held back as a test.")
+    last_good = wrongness(guess(SX, SL)[0], SY)
+    print(f"  wrongness: studied lines {last_good:.2f}, unseen lines {wrongness(guess(CX, CL)[0], CY):.2f}")
+    best_unseen = wrongness(guess(CX, CL)[0], CY)   # the number that matters: how it does on lines it never studied
+    stale = 0                                        # how many 1000-step batches since unseen last got better
     for done in range(0, total, 1000):
         loss = study(min(1000, total - done))
-        save()
+        now = wrongness(guess(SX, SL)[0], SY)
+        # blown up = weights went 'nan', or it suddenly got much worse instead of better
+        if not healthy(loss) or not now < last_good + 1.0:     # throw this batch of steps away
+            slower = LR / 2
+            load_brain()                           # back to the last good save
+            if not healthy(0.0):
+                print("  !! the math blew up before there was a good save to go back to. Run it again to start fresh.")
+                break
+            LR = slower
+            save()
+            print(f"  !! the math blew up - went back to the last good save (age {age:,}) and slowed down to {LR:g}")
+            continue
+        last_good = now
         probs, w = guess(CX, CL)
-        print(f"  studied {min(done + 1000, total):>7,}/{total:,}   wrongness {wrongness(probs, CY):.2f}   "
-              f"sharpest look {w.max(axis=1).mean():.0%}   age {age:,}")
-    i = int(np.argmax(CL >= 12))          # show one long line: where did it look?
+        unseen = wrongness(probs, CY)
+        if unseen < best_unseen:                   # better on new lines: this is the brain worth keeping
+            best_unseen, stale = unseen, 0
+            save()
+            mark = "saved"
+        else:                                      # better at its homework, not at new lines: don't save it
+            stale += 1
+            mark = f"not saved ({stale}/{PATIENCE})"
+        print(f"  studied {min(done + 1000, total):>7,}/{total:,}   wrongness: studied {now:.2f}"
+              f"  unseen {unseen:.2f}   sharpest look {w.max(axis=1).mean():.0%}   age {age:,}   {mark}")
+        if stale >= PATIENCE:                      # stuck: smaller steps can still settle into a better spot
+            if LR / 2 < MIN_LR:
+                print(f"  unseen hasn't improved in {PATIENCE} batches, even at learning rate {LR:g}. Stopping.")
+                break
+            slower = LR / 2
+            load_brain()                           # back to the best brain, then carry on more carefully
+            LR = slower
+            save()
+            stale = 0
+            last_good = wrongness(guess(SX, SL)[0], SY)
+            print(f"  stuck - back to the best save (age {age:,}) and slowing down to {LR:g}")
+    load_brain()                                   # finish on the best save, not the last thing it studied
+    print(f"  kept the brain at age {age:,}, unseen wrongness {best_unseen:.2f}")
+    probs, w = guess(CX, CL)
+    i = int(np.argmax(CL >= 12))          # show one long line it never studied: where did it look?
     print(f"\nAfter: {' '.join(vocab[k] for k in CX[i, :CL[i]])}  ->  ?")
     print("  looked at: " + "  ".join(f"{vocab[CX[i, p]]} {w[i, p]:.0%}" for p in np.argsort(-w[i])[:5]))
     print("  guessed:   " + "  ".join(f"{vocab[k]} {probs[i, k]:.0%}" for k in np.argsort(-probs[i])[:5])

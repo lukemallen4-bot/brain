@@ -40,6 +40,7 @@ Treat runtime data as stateful:
 - `waiting.txt` holds questions `mind.py` saved while idle; the `questions` command works through them.
 - `answers.txt` mirrors `waiting.txt` as `word: ` lines; filled-in lines (2+ words) are filed in `library.txt` at startup or on the `answers` command, then cleared.
 - Step 12: `mind.py` looks words up in the dictionary (via `lookup.py`) before asking; found meanings go to `library.txt` and are logged as `book`. Only words the dictionary lacks stay in `waiting.txt`.
+- Step 12b: `lookup.best_meaning()` splits an entry into its meanings, skips [Obs.]/[R.]/[Archaic] ones, quotations and off-topic trade meanings, lets the word and its roots compete (lights -> light, axes -> axis), and keeps the meaning that fits the words found near it in `books/`.
 - `conversations.txt` logs each exchange and each good/bad grade as `time<TAB>who<TAB>text` (append-only).
 - `reference/` holds look-up books (dictionary, encyclopedia). They are never studied: keep them out of `books/`, which both brains train on.
 - `attend.py study N` saves only when wrongness on held-back lines improves, and after `PATIENCE` batches with no gain it goes back to the best save and halves the learning rate (Step 11c), stopping once it would drop below `MIN_LR`.

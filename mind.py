@@ -5,7 +5,7 @@ import time
 import select
 import shutil
 import numpy as np
-from lookup import lookup        # Step 12: the dictionary + encyclopedia in reference/
+from lookup import lookup, best_meaning   # Step 12: the dictionary + encyclopedia in reference/
 
 BRAIN_FILE    = "brain_words.npz"  # the word-brain (old brain.npz is kept as an archive)
 LIBRARY_FILE  = "library.txt"      # everything YOU have told it
@@ -466,18 +466,17 @@ def base_forms(word):
     if word.endswith("ied"): forms.append(word[:-3] + "y")                 # carried -> carry
     if word.endswith("ies"): forms.append(word[:-3] + "y")                 # stories -> story
     if word.endswith("ing"): forms += [word[:-3], word[:-3] + "e"]         # walking -> walk, making -> make
+    if word.endswith("ying"): forms.append(word[:-4] + "ie")               # lying -> lie, tying -> tie
     if word.endswith("ed"):  forms += [word[:-2], word[:-1]]               # passed -> pass, loved -> love
-    if word.endswith("es"):  forms.append(word[:-2])                       # boxes -> box
+    if word.endswith("es"):  forms += [word[:-2], word[:-2] + "is"]        # boxes -> box, axes -> axis
     if word.endswith("s") and len(word) > 4: forms.append(word[:-1])      # doors -> door (but not hans -> han)
     return forms
 
 def look_up(word):
-    """Try the dictionary before bothering you. Found -> filed in the library, return True."""
-    meaning = ""
-    for form in base_forms(word):
-        meaning, _ = lookup(form)
-        if meaning:
-            break
+    """Try the dictionary before bothering you. Found -> filed in the library, return True.
+    Step 12b: every form's meanings compete (lights vs light), dead ones are skipped,
+    and the one that fits the books it read the word in wins."""
+    form, meaning = best_meaning(word, base_forms(word))
     if not meaning:
         return False
     meaning = short_meaning(meaning)
