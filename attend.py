@@ -179,6 +179,7 @@ def wrongness(probs, Y):
     return -np.log(probs[np.arange(len(Y)), Y] + 1e-12).mean()
 
 # ---------- LEARNING (11b part 3) ----------
+PATIENCE = 10   # stop after this many 1000-step batches with no gain on unseen lines
 LR  = 1.0   # bigger than mind.py's 0.1: tested 0.1 / 0.3 / 1.0, and 1.0 learned fastest without blowing up
 age = 0     # how many learning steps it has taken
 
@@ -272,6 +273,8 @@ if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
           f"{len(HELD_SPOTS):,} spots held back as a test.")
     last_good = wrongness(guess(SX, SL)[0], SY)
     print(f"  wrongness: studied lines {last_good:.2f}, unseen lines {wrongness(guess(CX, CL)[0], CY):.2f}")
+    best_unseen = wrongness(guess(CX, CL)[0], CY)   # the number that matters: how it does on lines it never studied
+    stale = 0                                        # how many 1000-step batches since unseen last got better
     for done in range(0, total, 1000):
         loss = study(min(1000, total - done))
         now = wrongness(guess(SX, SL)[0], SY)
@@ -287,10 +290,22 @@ if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
             print(f"  !! the math blew up - went back to the last good save (age {age:,}) and slowed down to {LR:g}")
             continue
         last_good = now
-        save()
         probs, w = guess(CX, CL)
+        unseen = wrongness(probs, CY)
+        if unseen < best_unseen:                   # better on new lines: this is the brain worth keeping
+            best_unseen, stale = unseen, 0
+            save()
+            mark = "saved"
+        else:                                      # better at its homework, not at new lines: don't save it
+            stale += 1
+            mark = f"not saved ({stale}/{PATIENCE})"
         print(f"  studied {min(done + 1000, total):>7,}/{total:,}   wrongness: studied {now:.2f}"
-              f"  unseen {wrongness(probs, CY):.2f}   sharpest look {w.max(axis=1).mean():.0%}   age {age:,}")
+              f"  unseen {unseen:.2f}   sharpest look {w.max(axis=1).mean():.0%}   age {age:,}   {mark}")
+        if stale >= PATIENCE:
+            print(f"  unseen hasn't improved in {PATIENCE:,} batches - it's started memorizing. Stopping.")
+            break
+    load_brain()                                   # finish on the best save, not the last thing it studied
+    print(f"  kept the brain at age {age:,}, unseen wrongness {best_unseen:.2f}")
     probs, w = guess(CX, CL)
     i = int(np.argmax(CL >= 12))          # show one long line it never studied: where did it look?
     print(f"\nAfter: {' '.join(vocab[k] for k in CX[i, :CL[i]])}  ->  ?")
