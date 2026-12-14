@@ -1,11 +1,2 @@
 # write what each word means after its colon, then save. I learn them when I start, or type 'answers'.
-rose: 
-covered: 
-everything: 
-dinner: 
-better: 
-poor: 
-doors: 
-carried: 
-hans: 
-rich: 
+plugboard: 

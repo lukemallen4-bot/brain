@@ -3,3 +3,4 @@
 2026-12-11: today it learns to save memory to a file
 2026-12-12: today it learns what its questions mean
 2026-12-13: today it learns to pay attention to the whole line
+2026-12-14: today it learns to look up questions
