@@ -10,7 +10,7 @@ This repository is an educational, small-scale Python neural-network walkthrough
 - `step4.py`: builds a NumPy character-level next-character predictor.
 - `mind.py`: combines character prediction with persistent memory, replay, dreaming, and interactive chat.
 - `lookup.py`: looks words up in `reference/` (Webster's 1913 dictionary + Nuttall Encyclopaedia). `python lookup.py <word>` or `python lookup.py waiting`.
-- `attend.py`: Step 11, an attention brain built in parts (11a: source tags + position vectors). Saves to its own `brain_attn.npz` and never touches `mind.py`'s brain.
+- `attend.py`: Step 11, an attention brain built in parts (11a: source tags + position vectors; 11d: 4 heads x 2 layers of look-back attention, NPZ keys `Wq1`..`Wo2`). Saves to its own `brain_attn.npz` and never touches `mind.py`'s brain. A pre-11d one-head brain is grown on load (word meanings kept) and backed up once as `brain_attn_1head.npz`.
 
 ## Working in the repository
 

@@ -8,11 +8,13 @@
 # so even the last word of a long line can still "see" whether it's in Alice, Grimm, or OSHA.
 import os
 import re
+import shutil
 import sys
 import zlib
 import numpy as np
 
 ATTN_FILE     = "brain_attn.npz"     # the new brain's own file. mind.py's brain_words.npz is never touched
+OLD_BRAIN_FILE = "brain_attn_1head.npz"  # 11d: copy of the one-head brain, saved once when it grows
 LIBRARY_FILE  = "library.txt"
 THOUGHTS_FILE = "thoughts.txt"
 BOOKS_DIR     = "books"
@@ -139,45 +141,88 @@ def embed(X):
     """word meaning + place in line. This sum is what attention will look at in 11b."""
     return E[X] + P[np.arange(CONTEXT)]
 
-# ---------- ATTENTION (11b) ----------
-HEAD = 32   # size of each question / label / message vector
-Wq = rng.normal(0, 0.1, (DIM, HEAD))   # query: turns the newest word into "what am I looking for?"
-Wk = rng.normal(0, 0.1, (DIM, HEAD))   # key:   turns every word into "here's what I am"
-Wv = rng.normal(0, 0.1, (DIM, HEAD))   # value: turns every word into "here's what I'll hand over if you pick me"
+# ---------- ATTENTION (11b, grown in 11d) ----------
+# 11d: HEADS heads per layer and LAYERS layers stacked.
+#  - heads: the 32 numbers of each word are split into 4 groups of 8. Each group asks its OWN question,
+#    so one head can watch the tag while another watches the last few words.
+#  - layers: in layer 1 EVERY word looks back at the words before it (never ahead) and adds what it
+#    noticed to itself. Layer 2 then looks at those richer words - it can notice what layer 1 noticed.
+#  - each layer ADDS to the words instead of replacing them, so the plain meaning is never lost.
+HEADS  = 4
+LAYERS = 2
+HEAD   = DIM // HEADS       # 8 numbers per head
+def new_layer():
+    return {k: rng.normal(0, 0.1, (DIM, DIM)) for k in ("Wq", "Wk", "Wv", "Wo")}
+    # Wq: "what am I looking for?"   Wk: "here's what I am"   Wv: "here's what I'll hand over"
+    # Wo: mixes the 4 heads' findings back into one 32-number vector
+LAYER = [new_layer() for _ in range(LAYERS)]
+LOOK_BACK = np.tril(np.ones((CONTEXT, CONTEXT), dtype=bool))   # slot i may look at slots 0..i, never ahead
+
+def split(t):   # (n, CONTEXT, DIM) -> (n, HEADS, CONTEXT, HEAD)
+    return t.reshape(len(t), CONTEXT, HEADS, HEAD).transpose(0, 2, 1, 3)
+
+def join(t):    # (n, HEADS, CONTEXT, HEAD) -> (n, CONTEXT, DIM)
+    return t.transpose(0, 2, 1, 3).reshape(len(t), CONTEXT, DIM)
+
+def layer_forward(x, L, W):
+    """Every word asks its question in every head, looks back, and adds what it found to itself."""
+    q, k, v = split(x @ W["Wq"]), split(x @ W["Wk"]), split(x @ W["Wv"])
+    s = q @ k.transpose(0, 1, 3, 2) / np.sqrt(HEAD)                 # (n, HEADS, CONTEXT, CONTEXT)
+    ok = LOOK_BACK[None] & (np.arange(CONTEXT)[None, None, :] < L[:, None, None])   # no future, no padding
+    s = np.where(ok[:, None], s, -1e9)
+    w = np.exp(s - s.max(axis=3, keepdims=True)); w /= w.sum(axis=3, keepdims=True)
+    o = join(w @ v)                                                 # each head's blend, side by side
+    return x + o @ W["Wo"], (x, q, k, v, w, o)
+
+def layer_backward(dout, W, cache):
+    """Blame for the layer's output -> blame for its input, plus each weight's share."""
+    x, q, k, v, w, o = cache
+    flat = lambda t: t.reshape(-1, DIM)
+    dW = {"Wo": flat(o).T @ flat(dout)}
+    do = split(dout @ W["Wo"].T)
+    dv = w.transpose(0, 1, 3, 2) @ do
+    dw = do @ v.transpose(0, 1, 3, 2)
+    ds = w * (dw - (dw * w).sum(axis=3, keepdims=True)) / np.sqrt(HEAD)    # back through softmax
+    dq, dk = join(ds @ k), join(ds.transpose(0, 1, 3, 2) @ q)
+    dv = join(dv)
+    dW["Wq"], dW["Wk"], dW["Wv"] = flat(x).T @ flat(dq), flat(x).T @ flat(dk), flat(x).T @ flat(dv)
+    dx = dout + dq @ W["Wq"].T + dk @ W["Wk"].T + dv @ W["Wv"].T          # dout: the part that skipped the layer
+    return dx, dW
 
 def attend(X, L):
-    """The newest word asks a question, every word in view answers how well it matches,
-    and the answers are blended by how well they matched.
-    Returns the blend (n, HEAD) and the weights (n, CONTEXT): how hard it looked at each slot."""
-    x = embed(X)                                     # (n, CONTEXT, DIM)
-    newest = x[np.arange(len(X)), L - 1]             # the last real word in each row, (n, DIM)
-    q = newest @ Wq                                  # (n, HEAD)
-    k = x @ Wk                                       # (n, CONTEXT, HEAD)
-    v = x @ Wv                                       # (n, CONTEXT, HEAD)
-    scores = (k * q[:, None, :]).sum(axis=2) / np.sqrt(HEAD)    # match score per slot, (n, CONTEXT)
-    scores[np.arange(CONTEXT)[None, :] >= L[:, None]] = -1e9    # padding: score so low it gets 0%
-    w = np.exp(scores - scores.max(axis=1, keepdims=True))      # softmax: scores -> percentages
-    w /= w.sum(axis=1, keepdims=True)
-    blend = (w[:, :, None] * v).sum(axis=1)          # (n, HEAD)
-    return blend, w
+    """Run every layer. Returns what the newest word noticed (n, DIM), the newest word's
+    last-layer look per head (n, HEADS, CONTEXT), and everything backprop needs."""
+    x0 = embed(X)
+    x, caches = x0, []
+    for W in LAYER:
+        x, c = layer_forward(x, L, W)
+        caches.append(c)
+    rows = np.arange(len(X))
+    noticed = x[rows, L - 1] - x0[rows, L - 1]       # everything the layers added to the newest word
+    return noticed, caches[-1][4][rows, :, L - 1], (x0, caches)
 
 # ---------- GUESSING (11b part 2) ----------
 HIDDEN = 128     # same size as the old brain's hidden layer
-W1 = rng.normal(0, 0.1, (DIM + HEAD, HIDDEN))   # newest word + what it noticed -> hidden
+W1 = rng.normal(0, 0.1, (DIM + DIM, HIDDEN))    # newest word + what it noticed -> hidden
 b1 = np.zeros(HIDDEN)
 W2 = rng.normal(0, 0.1, (HIDDEN, len(vocab)))   # hidden -> one score per word it knows
 b2 = np.zeros(len(vocab))
 
-def guess(X, L):
-    """Newest word + what attention noticed -> hidden layer -> a chance for every word in its vocab.
-    Returns probs (n, vocab) and the attention weights (n, CONTEXT)."""
-    blend, w = attend(X, L)
-    newest = embed(X)[np.arange(len(X)), L - 1]
-    h = np.tanh(np.concatenate([newest, blend], axis=1) @ W1 + b1)
+def forward(X, L):
+    noticed, look, (x0, caches) = attend(X, L)
+    newest = x0[np.arange(len(X)), L - 1]
+    z = np.concatenate([newest, noticed], axis=1)
+    h = np.tanh(z @ W1 + b1)
     scores = h @ W2 + b2
     probs = np.exp(scores - scores.max(axis=1, keepdims=True))   # softmax again: scores -> chances
     probs /= probs.sum(axis=1, keepdims=True)
-    return probs, w
+    return probs, look, (z, h, x0, caches)
+
+def guess(X, L):
+    """Newest word + what attention noticed -> hidden layer -> a chance for every word in its vocab.
+    Returns probs (n, vocab) and where the newest word looked (n, CONTEXT), averaged over the heads."""
+    probs, look, _ = forward(X, L)
+    return probs, look.mean(axis=1)
 
 def wrongness(probs, Y):
     """How wrong the guesses were: -log of the chance it gave the right word. 0 = sure and right."""
@@ -189,49 +234,41 @@ LR  = 0.2   # 1.0 got stuck bouncing around 2.9 on unseen lines; 0.2 settled to 
 MIN_LR = 0.01   # when stuck, halve the learning rate and keep going - but below this, stop for good
 age = 0     # how many learning steps it has taken
 
-def learn(X, L, Y, lr):
-    """One step: guess, see how wrong, then send the blame backwards through every weight -
-    including Wq, Wk, Wv, so it learns WHERE to look, not just what to say."""
-    global E, P, Wq, Wk, Wv, W1, b1, W2, b2, age
+def gradients(X, L, Y):
+    """Guess, see how wrong, then send the blame backwards through every weight - down through
+    layer 2, then layer 1, into the word meanings and places. Returns (loss, {name: blame})."""
     n, rows = len(X), np.arange(len(X))
-    # forward again, keeping every in-between value (backprop needs them)
-    x = embed(X)
-    newest = x[rows, L - 1]
-    q, k, v = newest @ Wq, x @ Wk, x @ Wv
-    s = (k * q[:, None, :]).sum(axis=2) / np.sqrt(HEAD)
-    s[np.arange(CONTEXT)[None, :] >= L[:, None]] = -1e9
-    w = np.exp(s - s.max(axis=1, keepdims=True)); w /= w.sum(axis=1, keepdims=True)
-    blend = (w[:, :, None] * v).sum(axis=1)
-    z = np.concatenate([newest, blend], axis=1)
-    h = np.tanh(z @ W1 + b1)
-    scores = h @ W2 + b2
-    probs = np.exp(scores - scores.max(axis=1, keepdims=True)); probs /= probs.sum(axis=1, keepdims=True)
+    probs, _, (z, h, x0, caches) = forward(X, L)
     loss = wrongness(probs, Y)
-
-    # backward: same as the old brain up to the hidden layer...
     d = probs.copy(); d[rows, Y] -= 1; d /= n
-    dW2 = h.T @ d; db2 = d.sum(axis=0)
+    g = {"W2": h.T @ d, "b2": d.sum(axis=0)}
     dh = (d @ W2.T) * (1 - h ** 2)
-    dW1 = z.T @ dh; db1 = dh.sum(axis=0)
+    g["W1"], g["b1"] = z.T @ dh, dh.sum(axis=0)
     dz = dh @ W1.T
-    dnewest, dblend = dz[:, :DIM], dz[:, DIM:]
-    # ...then new: blame splits between WHAT each word handed over (v) and HOW HARD it was looked at (w)
-    dv = w[:, :, None] * dblend[:, None, :]
-    dw = (v * dblend[:, None, :]).sum(axis=2)
-    ds = w * (dw - (dw * w).sum(axis=1, keepdims=True)) / np.sqrt(HEAD)   # back through softmax
-    dq = (ds[:, :, None] * k).sum(axis=1)
-    dk = ds[:, :, None] * q[:, None, :]
-    flat = x.reshape(-1, DIM)
-    dWq = newest.T @ dq
-    dWk = flat.T @ dk.reshape(-1, HEAD)
-    dWv = flat.T @ dv.reshape(-1, HEAD)
-    dx = dk @ Wk.T + dv @ Wv.T                     # every word was a key and a value
-    dx[rows, L - 1] += dnewest + dq @ Wq.T         # the newest word was also the question, and fed W1 directly
-    dE = np.zeros_like(E); np.add.at(dE, X, dx)    # blame flows into word meanings...
-    dP = dx.sum(axis=0)                            # ...and into the position vectors
+    dx = np.zeros_like(x0)
+    dx[rows, L - 1] = dz[:, DIM:]                  # 'noticed' = top layer's newest word minus x0's...
+    for i in reversed(range(LAYERS)):
+        dx, dW = layer_backward(dx, LAYER[i], caches[i])
+        for k_, v_ in dW.items():
+            g[f"{k_}{i + 1}"] = v_
+    dx[rows, L - 1] += dz[:, :DIM] - dz[:, DIM:]   # ...so the newest word's own meaning gets +newest, -noticed
+    g["E"] = np.zeros_like(E); np.add.at(g["E"], X, dx)   # blame flows into word meanings...
+    g["P"] = dx.sum(axis=0)                               # ...and into the position vectors
+    return loss, g
 
-    for W, dW in ((E, dE), (P, dP), (Wq, dWq), (Wk, dWk), (Wv, dWv), (W1, dW1), (b1, db1), (W2, dW2), (b2, db2)):
-        W -= lr * dW
+def weights():
+    """Every weight by name - the same names used in the save file."""
+    named = {"E": E, "P": P, "W1": W1, "b1": b1, "W2": W2, "b2": b2}
+    for i, W in enumerate(LAYER):
+        named.update({f"{k}{i + 1}": W[k] for k in W})
+    return named
+
+def learn(X, L, Y, lr):
+    global age
+    loss, g = gradients(X, L, Y)
+    named = weights()
+    for name, dW in g.items():
+        named[name] -= lr * dW
     age += 1
     return loss
 
@@ -243,11 +280,13 @@ def study(steps, n=128):
 
 def healthy(loss):
     """False if the math blew up: one 'nan' (not a number) spreads through every weight it touches."""
-    return np.isfinite(loss) and all(np.isfinite(W).all() for W in (E, P, Wq, Wk, Wv, W1, W2))
+    return np.isfinite(loss) and all(np.isfinite(W).all() for W in weights().values())
 
 def load_brain():
-    """Pick up where it left off. Words it already knew keep their weights; new words start fresh."""
-    global P, Wq, Wk, Wv, W1, b1, age, LR
+    """Pick up where it left off. Words it already knew keep their weights; new words start fresh.
+    A brain saved before 11d (one head, no layers) keeps its word meanings, places and guessing layers,
+    and gets fresh attention layers - and a fresh learning rate, since it's a new kind of brain."""
+    global P, W1, b1, age, LR, CONVERTED
     if not os.path.exists(ATTN_FILE):
         return
     d = np.load(ATTN_FILE)
@@ -259,14 +298,24 @@ def load_brain():
             E[i] = d["E"][old[w]]
             W2[:, i] = d["W2"][:, old[w]]
             b2[i] = d["b2"][old[w]]
-    P, Wq, Wk, Wv, W1, b1 = (d[k].copy() for k in ("P", "Wq", "Wk", "Wv", "W1", "b1"))
+    P = d["P"].copy()
     age = int(d["age"])
-    if "lr" in d.files:
-        LR = float(d["lr"])               # if it ever had to slow down, it stays slowed down
+    if "Wq1" in d.files:                  # an 11d brain: everything carries over
+        W1, b1 = d["W1"].copy(), d["b1"].copy()
+        for i, W in enumerate(LAYER):
+            for k in W:
+                W[k] = d[f"{k}{i + 1}"].copy()
+        if "lr" in d.files:
+            LR = float(d["lr"])           # if it ever had to slow down, it stays slowed down
+    else:                                 # a one-head brain: its guessing layer still knows the newest word
+        W1[:DIM], b1 = d["W1"][:DIM].copy(), d["b1"].copy()
+        CONVERTED = True
+
+CONVERTED = False   # True when the file on disk is still the old one-head kind
 
 def save():
-    np.savez(ATTN_FILE, vocab=np.array(vocab), E=E, P=P, Wq=Wq, Wk=Wk, Wv=Wv,
-             W1=W1, b1=b1, W2=W2, b2=b2, age=age, lr=LR)
+    np.savez(ATTN_FILE, vocab=np.array(vocab), age=age, lr=LR,
+             **{name: W for name, W in weights().items()})
 
 load_brain()
 
@@ -275,6 +324,10 @@ if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
     total = int(sys.argv[2]) if len(sys.argv) > 2 else 1000
     SX, SL, SY = batch(2000)                       # fixed spots it studies, so the numbers are comparable
     CX, CL, CY = batch(2000, spots=HELD_SPOTS)     # fixed spots it NEVER studies
+    if CONVERTED:
+        shutil.copy(ATTN_FILE, OLD_BRAIN_FILE)    # keep the one-head brain, in case the bigger one does worse
+        save()                                     # write it as an 11d brain now, so 'go back to the best save' works
+        print(f"\nGrew the one-head brain into {HEADS} heads x {LAYERS} layers. Word meanings kept, attention starts fresh.")
     print(f"\nStudying {total:,} steps from age {age:,} at learning rate {LR:g}. "
           f"{len(HELD_SPOTS):,} spots held back as a test.")
     last_good = wrongness(guess(SX, SL)[0], SY)
@@ -347,8 +400,9 @@ elif __name__ == "__main__":
     print(f"\nembed() gives shape {x.shape}: {CONTEXT} slots x {DIM} numbers each "
           f"({L[0]} real, {CONTEXT - L[0]} padding)")
 
-    blend, w = attend(X, L)
-    print(f"\nattend() -> blend {blend.shape}. Where it looked (all even = it hasn't learned where to look yet):")
+    noticed, look, _ = attend(X, L)
+    w = look.mean(axis=1)
+    print(f"\nattend() -> noticed {noticed.shape}, {HEADS} heads x {LAYERS} layers. Where the newest word looked, heads averaged:")
     for p in np.argsort(-w[0])[:5]:
         print(f"  {p:>2}:{vocab[X[0, p]]:<12} {w[0, p]:6.1%}")
     print(f"  padding got {w[0, L[0]:].sum():.1%}, all real words together {w[0, :L[0]].sum():.1%}")
