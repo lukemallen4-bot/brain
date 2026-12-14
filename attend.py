@@ -179,8 +179,9 @@ def wrongness(probs, Y):
     return -np.log(probs[np.arange(len(Y)), Y] + 1e-12).mean()
 
 # ---------- LEARNING (11b part 3) ----------
-PATIENCE = 10   # stop after this many 1000-step batches with no gain on unseen lines
-LR  = 1.0   # bigger than mind.py's 0.1: tested 0.1 / 0.3 / 1.0, and 1.0 learned fastest without blowing up
+PATIENCE = 5    # this many 1000-step batches with no gain on unseen lines = stuck at this learning rate
+LR  = 0.2   # 1.0 got stuck bouncing around 2.9 on unseen lines; 0.2 settled to 2.49
+MIN_LR = 0.01   # when stuck, halve the learning rate and keep going - but below this, stop for good
 age = 0     # how many learning steps it has taken
 
 def learn(X, L, Y, lr):
@@ -301,9 +302,17 @@ if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
             mark = f"not saved ({stale}/{PATIENCE})"
         print(f"  studied {min(done + 1000, total):>7,}/{total:,}   wrongness: studied {now:.2f}"
               f"  unseen {unseen:.2f}   sharpest look {w.max(axis=1).mean():.0%}   age {age:,}   {mark}")
-        if stale >= PATIENCE:
-            print(f"  unseen hasn't improved in {PATIENCE:,} batches - it's started memorizing. Stopping.")
-            break
+        if stale >= PATIENCE:                      # stuck: smaller steps can still settle into a better spot
+            if LR / 2 < MIN_LR:
+                print(f"  unseen hasn't improved in {PATIENCE} batches, even at learning rate {LR:g}. Stopping.")
+                break
+            slower = LR / 2
+            load_brain()                           # back to the best brain, then carry on more carefully
+            LR = slower
+            save()
+            stale = 0
+            last_good = wrongness(guess(SX, SL)[0], SY)
+            print(f"  stuck - back to the best save (age {age:,}) and slowing down to {LR:g}")
     load_brain()                                   # finish on the best save, not the last thing it studied
     print(f"  kept the brain at age {age:,}, unseen wrongness {best_unseen:.2f}")
     probs, w = guess(CX, CL)

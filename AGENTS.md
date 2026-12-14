@@ -42,7 +42,7 @@ Treat runtime data as stateful:
 - Step 12: `mind.py` looks words up in the dictionary (via `lookup.py`) before asking; found meanings go to `library.txt` and are logged as `book`. Only words the dictionary lacks stay in `waiting.txt`.
 - `conversations.txt` logs each exchange and each good/bad grade as `time<TAB>who<TAB>text` (append-only).
 - `reference/` holds look-up books (dictionary, encyclopedia). They are never studied: keep them out of `books/`, which both brains train on.
-- `attend.py study N` saves only when wrongness on held-back lines improves, and stops after `PATIENCE` batches with no gain (early stopping).
+- `attend.py study N` saves only when wrongness on held-back lines improves, and after `PATIENCE` batches with no gain it goes back to the best save and halves the learning rate (Step 11c), stopping once it would drop below `MIN_LR`.
 - `backups/` keeps one dated copy of `brain_words.npz` per day (last 7); it is not committed.
 
 Do not run `mind.py` for a routine validation unless persistent-state changes are intended. Before testing stateful behavior, preserve or isolate `library.txt`, `teach.txt`, `thoughts.txt`, and `brain.npz`. Never reset or regenerate these files merely to make validation pass.
