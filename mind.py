@@ -5,6 +5,7 @@ import time
 import select
 import shutil
 import numpy as np
+from lookup import lookup        # Step 12: the dictionary + encyclopedia in reference/
 
 BRAIN_FILE    = "brain_words.npz"  # the word-brain (old brain.npz is kept as an archive)
 LIBRARY_FILE  = "library.txt"      # everything YOU have told it
@@ -453,6 +454,46 @@ def read_answers():
     write_answers(keep_filled=False)
     return learned
 
+def short_meaning(meaning, most=25):
+    """Webster's runs long. Keep the first meaning only, at most 25 words, so the library stays readable."""
+    first = re.split(r" 2\. ", meaning)[0]          # stop where the second meaning starts
+    first = re.sub(r"^1\. ", "", first)              # drop the leading '1. '
+    return " ".join(first.split()[:most])
+
+def base_forms(word):
+    """The dictionary lists 'door' and 'carry', not 'doors' and 'carried'. Try the word, then simple roots."""
+    forms = [word]
+    if word.endswith("ied"): forms.append(word[:-3] + "y")                 # carried -> carry
+    if word.endswith("ies"): forms.append(word[:-3] + "y")                 # stories -> story
+    if word.endswith("ing"): forms += [word[:-3], word[:-3] + "e"]         # walking -> walk, making -> make
+    if word.endswith("ed"):  forms += [word[:-2], word[:-1]]               # passed -> pass, loved -> love
+    if word.endswith("es"):  forms.append(word[:-2])                       # boxes -> box
+    if word.endswith("s") and len(word) > 4: forms.append(word[:-1])      # doors -> door (but not hans -> han)
+    return forms
+
+def look_up(word):
+    """Try the dictionary before bothering you. Found -> filed in the library, return True."""
+    meaning = ""
+    for form in base_forms(word):
+        meaning, _ = lookup(form)
+        if meaning:
+            break
+    if not meaning:
+        return False
+    meaning = short_meaning(meaning)
+    remember(f"{word}: {meaning}")
+    log("book", f"{word}: {meaning}")
+    return True
+
+def look_up_waiting():
+    """Look up every question still waiting. Keep only the ones the dictionary doesn't have."""
+    found = [w for w in waiting if look_up(w)]
+    for w in found:
+        waiting.remove(w)
+    if found:
+        save_waiting()
+    return found
+
 def wonder():
     """Find a word it's bad at and save the question for later instead of interrupting you."""
     puzzles = most_puzzling()
@@ -461,6 +502,9 @@ def wonder():
     surprise, word = puzzles[rng.integers(min(10, len(puzzles)))]   # one of its 10 worst
     with open(ASKED_FILE, "a", encoding="utf-8") as f:
         f.write(word + "\n")                                         # never pick it twice
+    if look_up(word):                                                # Step 12: look it up first
+        print(f"\n  (wondering) I kept getting '{word}' wrong, so I looked it up and filed it in my library.")
+        return True
     waiting.append(word)
     save_waiting()
     print(f"\n  (wondering) I keep reading '{word}' and I only guess it 1 in {np.exp(surprise):,.0f} times."
@@ -610,6 +654,9 @@ reconsider()
 learned = read_answers()                  # before warming up, so the warm-up studies them
 if learned:
     print(f"Read answers.txt and learned: {', '.join(learned)}.")
+found = look_up_waiting()                 # Step 12: anything the dictionary knows, it learns on its own
+if found:
+    print(f"Looked up in the dictionary: {', '.join(found)}.")
 first = age == 0
 loss = study(10000 if first else 500)
 save()
