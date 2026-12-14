@@ -9,6 +9,7 @@ This repository is an educational, small-scale Python neural-network walkthrough
 - `step3.py`: adds a hidden layer and manual backpropagation for XOR.
 - `step4.py`: builds a NumPy character-level next-character predictor.
 - `mind.py`: combines character prediction with persistent memory, replay, dreaming, and interactive chat.
+- `lookup.py`: looks words up in `reference/` (Webster's 1913 dictionary + Nuttall Encyclopaedia). `python lookup.py <word>` or `python lookup.py waiting`.
 - `attend.py`: Step 11, an attention brain built in parts (11a: source tags + position vectors). Saves to its own `brain_attn.npz` and never touches `mind.py`'s brain.
 
 ## Working in the repository
@@ -39,6 +40,8 @@ Treat runtime data as stateful:
 - `waiting.txt` holds questions `mind.py` saved while idle; the `questions` command works through them.
 - `answers.txt` mirrors `waiting.txt` as `word: ` lines; filled-in lines (2+ words) are filed in `library.txt` at startup or on the `answers` command, then cleared.
 - `conversations.txt` logs each exchange and each good/bad grade as `time<TAB>who<TAB>text` (append-only).
+- `reference/` holds look-up books (dictionary, encyclopedia). They are never studied: keep them out of `books/`, which both brains train on.
+- `attend.py study N` saves only when wrongness on held-back lines improves, and stops after `PATIENCE` batches with no gain (early stopping).
 - `backups/` keeps one dated copy of `brain_words.npz` per day (last 7); it is not committed.
 
 Do not run `mind.py` for a routine validation unless persistent-state changes are intended. Before testing stateful behavior, preserve or isolate `library.txt`, `teach.txt`, `thoughts.txt`, and `brain.npz`. Never reset or regenerate these files merely to make validation pass.
