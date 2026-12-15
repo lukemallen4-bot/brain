@@ -50,7 +50,7 @@ DICT_TAG = "<dict>"    # meanings it looked up in the dictionary (also in librar
 MINE_TAG = "<mine>"    # its own thoughts - only the ones you graded good
 
 CONTEXT = 24      # how many words it can look back at (the old brain: 6)
-DIM     = 64      # size of each word's meaning vector, same as the old brain
+DIM     = 32      # size of each word's meaning vector - matches the saved brain (64 would need its own grow step)
 NL      = "<n>"   # end of line
 UNK     = "<?>"   # rare word it hasn't earned yet
 PAD     = "<_>"   # filler for short contexts. 11b will teach attention to never look at it
@@ -249,7 +249,7 @@ def attend(X, L):
     return noticed, caches[-1][4][rows, :, L - 1], (x0, caches)
 
 # ---------- GUESSING (11b part 2) ----------
-HIDDEN = 128     # same size as the old brain's hidden layer
+HIDDEN = 256     # step 12: was 128. load_brain fits an older, smaller brain into the bigger layer
 W1 = rng.normal(0, 0.1, (DIM + DIM, HIDDEN))    # newest word + what it noticed -> hidden
 b1 = np.zeros(HIDDEN)
 W2 = rng.normal(0, 0.1, (HIDDEN, len(vocab)))   # hidden -> one score per word it knows
@@ -343,15 +343,18 @@ def load_brain():
     if "W2" not in d:               # 11a's file: nothing had learned yet
         return
     old = {w: i for i, w in enumerate(d["vocab"])}
+    h_old = d["W2"].shape[0]              # how many thinking neurons the saved brain had
     for w, i in word_id.items():          # vocab changes as thoughts.txt grows, so match word by word
         if w in old:
             E[i] = d["E"][old[w]]
-            W2[:, i] = d["W2"][:, old[w]]
+            W2[:h_old, i] = d["W2"][:, old[w]]   # old neurons keep their say; new ones are filled in below
             b2[i] = d["b2"][old[w]]
+    W2[h_old:, :] = 0                     # new neurons start with zero say, so the brain guesses exactly as before
     P = d["P"].copy()
     age = int(d["age"])
     if "Wq1" in d:                  # an 11d brain: everything carries over
-        W1, b1 = d["W1"].copy(), d["b1"].copy()
+        W1[:, :h_old] = d["W1"]           # old neurons keep what they learned
+        b1[:h_old] = d["b1"]              # new columns keep their fresh random start from the top
         for i, W in enumerate(LAYER):
             for k in W:
                 W[k] = d[f"{k}{i + 1}"].copy()
@@ -360,7 +363,7 @@ def load_brain():
         if "best" in d and int(d.get("test", -1)) == len(HELD_SPOTS):
             best_saved = float(d["best"]) # the score to beat - but only if it was scored on this same test
     else:                                 # a one-head brain: its guessing layer still knows the newest word
-        W1[:DIM], b1 = d["W1"][:DIM].copy(), d["b1"].copy()
+        W1[:DIM, :h_old], b1[:h_old] = d["W1"][:DIM], d["b1"]
         CONVERTED = True
 
 CONVERTED = False   # True when the file on disk is still the old one-head kind
