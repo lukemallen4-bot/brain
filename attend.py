@@ -325,6 +325,28 @@ def save():
 
 load_brain()
 
+# ---------- SAYING (11e) ----------
+TEMPERATURE = 0.8   # same as mind.py's speak(): lower plays it safe, higher takes chances
+NEVER_SAY = [word_id[PAD], unk] + [word_id[t] for t in TAGS]   # filler, "don't know", and tags aren't words
+
+def say(start, tag=MINE_TAG, max_words=25, temperature=TEMPERATURE):
+    """Begin a line with a tag and some words, then guess the next word, add it, and guess again,
+    until it says <n> (end of line). Every guess looks back over the whole line so far."""
+    ids = [word_id[tag]] + [word_id.get(w, unk) for w in tokenize(start)]
+    for _ in range(max_words):
+        seen = window(np.array(ids), len(ids))             # everything so far (tag pinned to the front)
+        X = np.full((1, CONTEXT), word_id[PAD])
+        X[0, :len(seen)] = seen
+        probs = guess(X, np.array([len(seen)]))[0][0]
+        probs[NEVER_SAY] = 0
+        probs = probs ** (1 / temperature)                 # temperature bends the chances before picking
+        probs /= probs.sum()
+        nxt = rng.choice(len(vocab), p=probs)              # roll the dice, weighted by its chances
+        if nxt == word_id[NL]:
+            break
+        ids.append(nxt)
+    return " ".join(vocab[i] for i in ids[1:])
+
 # ---------- SHOW WHAT WE BUILT ----------
 if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
     total = int(sys.argv[2]) if len(sys.argv) > 2 else 1000
@@ -387,6 +409,14 @@ if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
     print("  guessed:   " + "  ".join(f"{vocab[k]} {probs[i, k]:.0%}" for k in np.argsort(-probs[i])[:5])
           + f"   (answer: {vocab[CY[i]]})")
 
+elif __name__ == "__main__" and sys.argv[1:2] == ["say"]:
+    words = sys.argv[2:]
+    tag = MINE_TAG
+    if words and words[0].endswith(":") and f"<{words[0][:-1]}>" in TAGS:   # 'say grimm: the king'
+        tag = f"<{words.pop(0)[:-1]}>"
+    print(f"\nAge {age:,}, speaking as {tag}:")
+    for _ in range(3):
+        print("  " + say(" ".join(words), tag))
 elif __name__ == "__main__":
     print(f"\n{len(LINES):,} lines, {len(SPOTS):,} spots to guess, {len(vocab):,} words. Tags: {' '.join(TAGS)}")
     lengths = np.array([len(ids) for ids in LINE_IDS])
