@@ -1,3 +1,4 @@
 backups/
 books\book/
 __pycache__/
+*.tmp

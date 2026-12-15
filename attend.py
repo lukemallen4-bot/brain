@@ -11,6 +11,7 @@ import os
 import re
 import shutil
 import sys
+import time
 import zlib
 import numpy as np
 
@@ -293,8 +294,9 @@ def load_brain():
     global P, W1, b1, age, LR, CONVERTED, best_saved
     if not os.path.exists(ATTN_FILE):
         return
-    d = np.load(ATTN_FILE)
-    if "W2" not in d.files:               # 11a's file: nothing had learned yet
+    with np.load(ATTN_FILE) as f:        # read every array ONCE, then let go of the file
+        d = {k: f[k] for k in f.files}    # (f["W2"] re-reads it from disk on every use - 7,000 times in the loop below)
+    if "W2" not in d:               # 11a's file: nothing had learned yet
         return
     old = {w: i for i, w in enumerate(d["vocab"])}
     for w, i in word_id.items():          # vocab changes as thoughts.txt grows, so match word by word
@@ -304,14 +306,14 @@ def load_brain():
             b2[i] = d["b2"][old[w]]
     P = d["P"].copy()
     age = int(d["age"])
-    if "Wq1" in d.files:                  # an 11d brain: everything carries over
+    if "Wq1" in d:                  # an 11d brain: everything carries over
         W1, b1 = d["W1"].copy(), d["b1"].copy()
         for i, W in enumerate(LAYER):
             for k in W:
                 W[k] = d[f"{k}{i + 1}"].copy()
-        if "lr" in d.files:
+        if "lr" in d:
             LR = float(d["lr"])           # if it ever had to slow down, it stays slowed down
-        if "best" in d.files:
+        if "best" in d:
             best_saved = float(d["best"]) # the score a new brain has to beat to replace this one
     else:                                 # a one-head brain: its guessing layer still knows the newest word
         W1[:DIM], b1 = d["W1"][:DIM].copy(), d["b1"].copy()
@@ -320,8 +322,19 @@ def load_brain():
 CONVERTED = False   # True when the file on disk is still the old one-head kind
 
 def save():
-    np.savez(ATTN_FILE, vocab=np.array(vocab), age=age, lr=LR, best=best_saved,
-             **{name: W for name, W in weights().items()})
+    """Write to a temp file first, then swap it in, so anyone reading (say, while study runs)
+    never catches a half-written brain."""
+    tmp = ATTN_FILE + ".tmp"
+    with open(tmp, "wb") as f:
+        np.savez(f, vocab=np.array(vocab), age=age, lr=LR, best=best_saved,
+                 **{name: W for name, W in weights().items()})
+    for tries in range(10):
+        try:
+            os.replace(tmp, ATTN_FILE)    # the swap is all-or-nothing
+            return
+        except PermissionError:           # Windows: someone has it open for a moment - wait and retry
+            time.sleep(0.5)
+    print(f"  !! couldn't swap in the new save - it's sitting in {tmp}")
 
 load_brain()
 
