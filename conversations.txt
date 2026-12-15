@@ -381,3 +381,138 @@
 2026-12-14 14:34:51	book	corresponding: To be like something else in the dimensions and arrangement of its parts; -- followed by with or to; as, concurring figures correspond with each
 2026-12-14 14:35:11	book	difficult: Hard to do or to make; beset with difficulty; attended with labor, trouble, or pains; not easy; arduous.
 2026-12-14 14:37:19	good	hardly knowing what she had to do? and he did not come.
+2026-12-15 07:19:24	you	plugboard: a panel of sockets or jacks where you insert plugs and patch cords to make, reroute, or change electrical connections
+2026-12-15 07:19:24	you	berkeley: comes from the Old English elements beorc ("birch tree") and leah ("woodland" or "clearing"), meaning "birch wood" or "birch tree meadow". Today, it is most commonly used as a given name, surname, or place name
+2026-12-15 07:19:24	you	horsepower: a unit of measurement for power—specifically, how fast work gets done
+2026-12-15 07:19:24	you	dwyer: Irish surname—and occasionally a given name
+2026-12-15 07:19:24	you	robot: a programmable machine that can automatically carry out tasks or a series of actions in the physical world
+2026-12-15 07:19:24	you	kalin: primarily a given name or surname
+2026-12-15 07:19:24	you	referred: o send someone or something elsewhere for help, information, or a decision, to mention or point to something, or to relate to a specific topic
+2026-12-15 07:19:24	you	neon: glowing gas signs or super-bright, fluorescent colors
+2026-12-15 07:19:24	you	edmund: primarily a given name or surname
+2026-12-15 07:19:24	you	harvard: most commonly refers to Harvard University, a private Ivy League research university in Cambridge, Massachusetts
+2026-12-15 07:21:07	book	normally: In a normal manner.
+2026-12-15 07:23:31	book	translation: The act of translating, removing, or transferring; removal; also, the state of being translated or removed; as, the translation of Enoch; the translation of a
+2026-12-15 07:23:50	book	explain: To make plain, manifest, or intelligible; to clear of obscurity; to expound; to unfold and illustrate the meaning of; as, to explain a chapter of
+2026-12-15 07:24:26	book	capacity: The power of receiving or containing; extent of room or space; passive power; -- used in reference to physical things.
+2026-12-15 07:26:34	book	suppose: To represent to one's self, or state to another, not as true or real, but as if so, and with a view to some consequence
+2026-12-15 07:28:40	book	safely: In a safe manner; danger, injury, loss, or evil consequences.
+2026-12-15 07:28:59	book	because: By or for the cause that; on this account that; for the reason that.
+2026-12-15 07:30:11	book	symbolical: Of or pertaining to a symbol or symbols; of the nature of a symbol; exhibiting or expressing by resemblance or signs; representative; as, the figure
+2026-12-15 07:30:48	book	feelings: Possessing great sensibility; easily affected or moved; as, a feeling heart.
+2026-12-15 07:31:25	book	coding: A body of law, sanctioned by legislation, in which the rules of law to be specifically applied by the courts are set forth in systematic
+2026-12-15 07:32:20	book	suited: The act of suing; the process by which one endeavors to gain an end or an object; an attempt to attain a certain result; pursuit;
+2026-12-15 07:32:39	book	likely: Worthy of belief; probable; credible; as, a likely story.
+2026-12-15 07:33:34	book	published: To make public; to make known to mankind, or to people in general; to divulge, as a private transaction; to promulgate or proclaim, as a
+2026-12-15 07:33:53	book	entails: That which is entailed.
+2026-12-15 07:34:48	book	functions: The act of executing or performing any duty, office, or calling; per formance.
+2026-12-15 07:35:26	book	instructions: The act of instructing, teaching, or furnishing with knowledge; information.
+2026-12-15 07:35:45	book	assume: To take to or upon one's self; to take formally and demonstratively; sometimes, to appropriate or take unjustly.
+2026-12-15 07:36:40	book	banks: A bench; a high seat, or seat of distinction or judgment; a tribunal or court.
+2026-12-15 07:39:02	book	variable: Having the capacity of varying or changing; capable of alternation in any manner; changeable; as, variable winds or seasons; a variable quantity.
+2026-12-15 07:39:21	book	employees: One employed by another; a clerk or workman in the service of an employer.
+2026-12-15 07:39:40	book	variables: Having the capacity of varying or changing; capable of alternation in any manner; changeable; as, variable winds or seasons; a variable quantity.
+2026-12-15 07:40:51	book	powerful: Full of power; capable of producing great effects of any kind; potent; mighty; efficacious; intense; as, a powerful man or beast; a powerful engine; a
+2026-12-15 07:41:10	book	differences: (Math.) The quantity by which one quantity differs from another, or the remainder left after subtracting the one from the other.
+2026-12-15 07:41:29	book	imagine: To think; to suppose.
+2026-12-15 07:45:37	book	selection: The act of selecting, or the state of being selected; choice, by preference.
+2026-12-15 07:46:31	book	powers: Ability, regarded as put forth or exerted; strength, force, or energy in action; as, the power of steam in moving an engine; the power of
+2026-12-15 07:47:44	book	besides: More than that; over and above; not included in the number, or in what has been mentioned; moreover; in addition.
+2026-12-15 07:48:20	book	production: The act or process or producing, bringing forth, or exhibiting to view; as, the production of commodities, of a witness.
+2026-12-15 07:49:32	book	application: Hence, in specific uses: (a) That part of a sermon or discourse in which the principles before laid down and illustrated are applied to practical
+2026-12-15 07:51:02	book	morning: The first or early part of the day, variously understood as the earliest hours of light, the time near sunrise; the time from midnight to
+2026-12-15 07:55:23	book	computer: One who computes.
+2026-12-15 07:55:42	book	although: Grant all this; be it that; supposing that; notwithstanding; though.
+2026-12-15 07:56:37	book	accumulator: One who, or that which, accumulates, collects, or amasses.
+2026-12-15 07:56:57	book	vertical: Of or pertaining to the vertex; situated at the vertex, or highest point; directly overhead, or in the zenith; perpendicularly above one.
+2026-12-15 07:58:52	book	mason: One whose occupation is to build with stone or brick; also, one who prepares stone for building purposes.
+2026-12-15 07:59:29	book	suspended: (Chem.) To support in a liquid, as an insoluble powder, by stirring, to facilitate chemical action.
+2026-12-15 08:01:21	book	appeared: To come or be in sight; to be in view; to become visible.
+2026-12-15 08:02:00	book	teeth: pl. of Tooth.
+2026-12-15 08:02:20	book	society: Specifically, the more cultivated portion of any community in its social relations and influences; those who mutually give receive formal entertainments.
+2026-12-15 08:02:58	book	moon: The celestial orb which revolves round the earth; the satellite of the earth; a secondary planet, whose light, borrowed from the sun, is reflected to
+2026-12-15 08:03:55	book	difficulties: The state of being difficult, or hard to do; hardness; arduousness; -- opposed to easiness or facility; as, the difficulty of a task or enterprise;
+2026-12-15 08:04:15	book	basic: (Chem.) (a) Relating to a base; performing the office of a base in a salt.
+2026-12-15 08:05:27	book	failures: Cessation of supply, or total defect; a failing; deficiency; as, failure of rain; failure of crops.
+2026-12-15 08:08:25	book	employee: One employed by another.
+2026-12-15 08:09:38	book	appear: To come or be in sight; to be in view; to become visible.
+2026-12-15 08:09:56	book	product: In general, the result of any kind of multiplication.
+2026-12-15 08:10:32	book	studied: To apply the mind to; to read and examine for the purpose of learning and understanding; as, to study law or theology; to study languages.
+2026-12-15 08:11:46	book	afterwards: At a later or succeeding time.
+2026-12-15 08:12:05	book	punched: A tool, usually of steel, variously shaped at one end for different uses, and either solid, for stamping or for perforating holes in metallic plates
+2026-12-15 08:12:59	book	indications: Act of pointing out or indicating.
+2026-12-15 08:15:40	book	probably: In a probable manner; in likelihood.
+2026-12-15 08:16:34	book	broke: To transact business for another. [R.] Brome.
+2026-12-15 08:17:28	book	computing: To determine calculation; to reckon; to count.
+2026-12-15 08:17:47	book	cases: A box, sheath, or covering; as, a case for holding goods; a case for spectacles; the case of a watch; the case (capsule) of a
+2026-12-15 08:20:28	book	calculations: The act or process, or the result, of calculating; computation; reckoning, estimate.
+2026-12-15 08:20:46	book	across: From side to side; athwart; crosswise, or in a direction opposed to the length; quite over; as, a bridge laid across a river.
+2026-12-15 08:21:22	book	happened: To come by chance; to come without previous expectation; to fall out.
+2026-12-15 08:22:52	book	except: To take or leave out (anything) from a number or a whole as not belonging to it; to exclude; to omit.
+2026-12-15 08:23:11	book	section: The act of cutting, or separation by cutting; as, the section of bodies.
+2026-12-15 08:23:29	book	pages: Fig.: A record; a writing; as, the page of history.
+2026-12-15 08:25:19	book	somewhat: More or less; a certain quantity or degree; a part, more or less; something.
+2026-12-15 08:25:58	book	patterns: Anything proposed for imitation; an archetype; an exemplar; that which is to be, or is worthy to be, copied or imitated; as, a pattern of
+2026-12-15 08:26:19	book	increases: To become greater or more in size, quantity, number, degree, value, intensity, power, authority, reputation, wealth; to grow; to augment; to advance; -- opposed to
+2026-12-15 08:26:56	book	preparation: The act of preparing or fitting beforehand for a particular purpose, use, service, or condition; previous arrangement or adaptation; a making ready; as, the preparation
+2026-12-15 08:28:08	book	equals: (Math.) Exactly agreeing with respect to quantity.
+2026-12-15 08:29:02	book	handling: A touching, controlling, managing, using, etc., with the hand or hands, or as with the hands.
+2026-12-15 08:29:37	book	decade: A group or division of ten; esp., a period of ten years; a decennium; as, a decade of years or days; a decade of soldiers;
+2026-12-15 08:29:56	book	million: The number of ten hundred thousand, or a thousand thousand, -- written 1,000, 000. See the Note under Hundred
+2026-12-15 08:31:07	book	development: The act of developing or disclosing that which is unknown; a gradual unfolding process by which anything is developed, as a plan or method, or
+2026-12-15 08:33:10	book	temporary: Lasting for a time only; existing or continuing for a limited time; not permanent; as, the patient has obtained temporary relief.
+2026-12-15 08:34:05	book	publication: The act of publishing or making known; notification to the people at large, either by words, writing, or printing; proclamation; divulgation; promulgation; as, the publication
+2026-12-15 08:35:54	book	stopping: Material for filling a cavity.
+2026-12-15 08:36:13	book	whenever: At whatever time.
+2026-12-15 08:37:07	book	arranged: To put in proper order; to dispose (persons, or parts) in the manner intended, or best suited for the purpose; as, troops arranged for battle.
+2026-12-15 08:37:26	book	wheels: A circular frame turning about an axis; a rotating disk, whether solid, or a frame composed of an outer rim, spokes or radii, and a
+2026-12-15 08:37:45	book	columns: (Arith.) A perpendicular line of figures.
+2026-12-15 08:39:34	book	step: To move the foot in walking; to advance or recede by raising and moving one of the feet to another resting place, or by moving
+2026-12-15 08:39:53	book	blocks: A square, or portion of a city inclosed by streets, whether occupied by buildings or not.
+2026-12-15 08:41:26	book	digit: (Math.) One of the ten figures or symbols, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, by which all numbers are expressed; --
+2026-12-15 08:42:20	book	magnetic: Pertaining to the magnet; possessing the properties of the magnet, or corresponding properties; as, a magnetic bar of iron; a magnetic needle.
+2026-12-15 08:42:40	book	envelopes: To put a covering about; to wrap up or in; to inclose within a case, wrapper, integument or the like; to surround entirely; as, to
+2026-12-15 08:42:58	book	references: That which refers to something; a specific direction of the attention; as, a reference in a text-book.
+2026-12-15 08:46:01	book	falling: To Descend, either suddenly or gradually; particularly, to descend by the force of gravity; to drop; to sink; as, the apple falls; the tide falls;
+2026-12-15 08:47:14	book	divisions: (Math.) The process of finding how many times one number or quantity is contained in another; the reverse of multiplication; also, the rule by which
+2026-12-15 08:47:51	book	success: That which comes after; hence, consequence, issue, or result, of an endeavor or undertaking, whether good or bad; the outcome of effort.
+2026-12-15 08:48:10	book	department: Subdivision of business or official duty; especially, one of the principal divisions of executive government; as, the treasury department; the war department; also, in a
+2026-12-15 08:50:00	book	calculates: To ascertain or determine by mathematical processes, usually by the ordinary rules of arithmetic; to reckon up; to estimate; to compute.
+2026-12-15 08:50:55	book	counted: To tell or name one by one, or by groups, for the purpose of ascertaining the whole number of units in a collection; to number;
+2026-12-15 08:51:32	book	program: Same as Programme.
+2026-12-15 08:52:46	book	including: To confine within; to hold; to contain; to shut up; to inclose; as, the shell of a nut includes the kernel; a pearl is included
+2026-12-15 08:53:41	book	scientific: Of or pertaining to science; used in science; as, scientific principles; scientific apparatus; scientific observations.
+2026-12-15 08:54:00	book	primary: First in order of time or development or in intention; primitive; fundamental; original.
+2026-12-15 08:54:19	book	cleared: Free from opaqueness; transparent; bright; light; luminous; unclouded.
+2026-12-15 08:54:38	book	errata: See Erratum.
+2026-12-15 08:54:56	book	merely: Purely; unmixedly; absolutely.
+2026-12-15 08:56:28	book	arrangements: The act of arranging or putting in an orderly condition; the state of being arranged or put in order; disposition in suitable form.
+2026-12-15 08:57:58	book	frames: (Arch. & Engin.) To construct by fitting and uniting the several parts of the skeleton of any structure; specifically, in woodwork, to put together by
+2026-12-15 08:59:45	book	factors: (Math.) One of the elements or quantities which, when multiplied together, from a product.
+2026-12-15 09:00:03	book	output: The amount of coal or ore put out from one or more mines, or the quantity of material produced by, or turned out from, one
+2026-12-15 09:00:23	book	tower: A citadel; a fortress; hence, a defense.
+2026-12-15 09:00:42	book	invention: The act of finding out or inventing; contrivance or construction of that which has not before existed; as, the invention of logarithms; the invention of
+2026-12-15 09:01:00	book	associated: Joined as a companion; brought into association; accompanying; combined.
+2026-12-15 09:01:36	book	talk: To deliver in talking; to speak; to utter; to make a subject of conversation; as, to talk nonsense; to talk politics.
+2026-12-15 09:02:30	book	remember: To be capable of recalling when required; to keep in mind; to be continually aware or thoughtful of; to preserve fresh in the memory; to
+2026-12-15 09:05:10	book	related: Standing in relation or connection; as, the electric and magnetic forcec are closely related.
+2026-12-15 09:05:28	book	kitchen: A cookroom; the room of a house appropriated to cookery.
+2026-12-15 09:05:47	book	transient: Passing before the sight or perception, or, as it were, moving over or across a space or scene viewed, and then disappearing; hence, of short
+2026-12-15 09:06:40	book	paragraph: Originally, a marginal mark or note, set in the margin to call attention to something in the text, e. g., a change of subject; now,
+2026-12-15 09:07:34	book	connect: To join, or fasten together, as by something intervening; to associate; to combine; to unite or link together; to establish a bond or relation between.
+2026-12-15 09:07:52	book	dividend: A sum of money to be divided and distributed; the share of a sum divided that falls to each individual; a distribute sum, share, or
+2026-12-15 09:08:46	book	occurrences: A coming or happening; as, the occurence of a railway collision.
+2026-12-15 09:09:22	book	factor: (Math.) One of the elements or quantities which, when multiplied together, from a product.
+2026-12-15 09:10:15	book	represented: To serve as a sign or symbol of; as, mathematical symbols represent quantities or relations; words represent ideas or things.
+2026-12-15 09:10:34	book	inscribed: To write or engrave; to mark down as something to be read; to imprint.
+2026-12-15 09:11:27	book	already: Prior to some specified time, either past, present, or future; by this time; previously.
+2026-12-15 09:12:21	book	command: To order with authority; to lay injunction upon; to direct; to bid; to charge.
+2026-12-15 09:12:58	book	bride: A woman newly married, or about to be married.
+2026-12-15 09:14:27	book	report: To bring back, as an answer; to announce in return; to relate, as what has been discovered by a person sent to examine, explore, or
+2026-12-15 09:15:22	book	calculator: One who computes or reckons: one who estimates or considers the force and effect of causes, with a view to form a correct estimate of
+2026-12-15 09:16:52	book	attitudes: (Paint. & Sculp.) The posture, action, or disposition of a figure or a statue.
+2026-12-15 09:18:23	book	string: A small cord, a line, a twine, or a slender strip of leather, or other substance, used for binding together, fastening, or tying things; a
+2026-12-15 09:18:42	book	saves: To hold possession or use of; to escape loss of. Just saving the tide, and putting in a stock of merit.
+2026-12-15 09:19:01	book	accustomed: Familiar through use; usual; customary.
+2026-12-15 09:21:25	book	cost: The amount paid, charged, or engaged to be paid, for anything bought or taken in barter; charge; expense; hence, whatever, as labor, self-denial, suffering, etc.,
+2026-12-15 09:22:38	book	princess: A female prince; a woman having sovereign power, or the rank of a prince.

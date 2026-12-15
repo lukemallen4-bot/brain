@@ -1,11 +1,11 @@
 # write what each word means after its colon, then save. I learn them when I start, or type 'answers'.
-plugboard: 
-berkeley: 
-horsepower: 
-dwyer: 
-robot: 
-kalin: 
-referred: 
-neon: 
-edmund: 
-harvard: 
+rabbit: 
+keys: 
+capacitor: 
+eniac: 
+jespersen: 
+francis: 
+occurring: 
+williams: 
+input: 
+dropped: 
