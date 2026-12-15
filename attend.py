@@ -33,6 +33,17 @@ BOOK_TAGS = {
     "giant_brains.txt":       "<computers>",
     "analytical_engine.txt":  "<computers>",
     "calculating_engine.txt": "<computers>",
+    # Dec 15: 10 more books, picked to match what it already reads
+    "looking_glass.txt":   "<alice>",       # Carroll's second Alice book
+    "andersen.txt":        "<fairy>",       # fairy tales and fables that aren't Grimm's
+    "blue_fairy.txt":      "<fairy>",
+    "red_fairy.txt":       "<fairy>",
+    "english_fairy.txt":   "<fairy>",
+    "aesop.txt":           "<fairy>",
+    "babbage_life.txt":    "<computers>",   # Babbage on his own engines
+    "osha_training.txt":   "<osha>",        # 1910.332, .334, .335 - the rest of the work-practice rules
+    "osha_equipment.txt":  "<osha>",
+    "osha_ppe.txt":        "<osha>",
 }
 YOU_TAG  = "<you>"     # what you told it (library.txt)
 MINE_TAG = "<mine>"    # its own thoughts - only the ones you graded good
