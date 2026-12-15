@@ -304,3 +304,80 @@
 2026-12-14 13:06:45	book	conditions: Mode or state of being; state or situation with regard to external circumstances or influences, or to physical or mental integrity, health, strength, etc.; predicament;
 2026-12-14 13:07:22	book	scheme: A combination of things connected and adjusted by design; a system. The appearance and outward scheme of things. Locke. Such a scheme of things as
 2026-12-14 13:07:41	book	adopted: Taken by adoption; taken up as one's own; as, an adopted son, citizen, country, word. -- A*dopt"ed*ly, adv.
+2026-12-14 13:29:03	book	tank: A small Indian dry measure, averaging 240 grains in weight; also, a Bombay weight of 72 grains, for pearls.
+2026-12-14 13:30:15	book	punches: A short, fat fellow; anything short and thick.
+2026-12-14 13:30:53	book	fourth: Next in order after the third; the ordinal of four.
+2026-12-14 13:31:32	book	integral: (Math.) An expression which, being differentiated, will produce a given differential.
+2026-12-14 13:32:11	book	author: One who composes or writers a book; a composer, as distinguished from an editor, translator, or compiler.
+2026-12-14 13:33:08	book	actions: A process or condition of acting or moving, as opposed to rest; the doing of something; exertion of power or force, as when one body
+2026-12-14 13:33:27	book	delta: A tract of land shaped like the letter delta (as, the delta of the Ganges, of the Nile, or of the Mississippi.
+2026-12-14 13:34:41	book	faster: One who abstains from food.
+2026-12-14 13:35:01	book	known: of Know.
+2026-12-14 13:37:31	book	plain: To lament; to bewail; to complain. [Archaic & Poetic] Milton.
+2026-12-14 13:37:50	book	aiming: To point or direct a missile weapon, or a weapon which propels as missile, towards an object or spot with the intent of hitting it;
+2026-12-14 13:38:50	book	arbitrarily: In an arbitrary manner; by will only; despotically; absolutely.
+2026-12-14 13:39:09	book	demands: To ask or call for with authority; to claim or seek from, as by authority or right; to claim, as something due; to call for
+2026-12-14 13:40:07	book	selector: One who selects.
+2026-12-14 13:41:05	book	pickup: Act of picking up, as, in various games, the fielding or hitting of a ball just after it strikes the ground.
+2026-12-14 13:41:44	book	simply: Plainly; without art or subtlety.
+2026-12-14 13:44:13	book	negation: The act of denying; assertion of the nonreality or untruthfulness of anything; declaration that something is not, or has not been, or will not be;
+2026-12-14 13:44:32	book	requisite: That which is required, or is necessary; something indispensable.
+2026-12-14 13:45:10	book	skip: A basket.
+2026-12-14 13:47:58	book	volume: Hence, a collection of printed sheets bound together, whether containing a single work, or a part of a work, or more than one work; a
+2026-12-14 13:49:09	book	suggested: To introduce indirectly to the thoughts; to cause to be thought of, usually by the agency of other objects.
+2026-12-14 13:49:46	book	split: To divide lengthwise; to separate from end to end, esp. by force; to divide in the direction of the grain layers; to rive; to cleave;
+2026-12-14 13:52:10	book	streams: A current water or other fluid; a liquid flowing continuously in a line or course, either on the earth, as a river, brook, etc., or
+2026-12-14 13:52:28	book	advanced: To bring forward; to move towards the van or front; to make to go on.
+2026-12-14 13:52:46	book	swiftly: In a swift manner; with quick motion or velocity; fleetly.
+2026-12-14 13:53:40	book	connexion: Connection.
+2026-12-14 13:53:59	book	quantities: The attribute of being so much, and not more or less; the property of being measurable, or capable of increase and decrease, multiplication and division;
+2026-12-14 13:54:18	book	enabled: To make able (to do, or to be, something); to confer sufficient power upon; to furnish with means, opportunities, and the like; to render competent
+2026-12-14 13:54:36	book	indicates: To point out; to discover; to direct to a knowledge of; to show; to make known.
+2026-12-14 13:56:05	book	recently: Newly; lately; freshly; not long since; as, advices recently received.
+2026-12-14 13:56:24	book	useful: Full of use, advantage, or profit; producing, or having power to produce, good; serviceable for any end or object; helpful toward advancing any purpose; beneficial;
+2026-12-14 13:57:53	book	commencement: The first existence of anything; act or fact of commencing; rise; origin; beginnig; start.
+2026-12-14 13:58:12	book	computers: One who computes.
+2026-12-14 14:00:34	book	former: Earlier, as between two things mentioned together; first mentioned.
+2026-12-14 14:00:52	book	obvious: Easily discovered, seen, or understood; readily perceived by the eye or the intellect; plain; evident; apparent; as, an obvious meaning; an obvious remark.
+2026-12-14 14:03:30	book	july: The seventh month of the year, containing thirty-one days.
+2026-12-14 14:05:00	book	depends: To hang down; to be sustained by being fastened or attached to something above.
+2026-12-14 14:05:36	book	wanted: The state of not having; the condition of being without anything; absence or scarcity of what is needed or desired; deficiency; lack; as, a want
+2026-12-14 14:06:46	book	triggering: A catch to hold the wheel of a carriage on a declivity.
+2026-12-14 14:08:32	book	flows: imp. sing. of Fly, v. i. Chaucer.
+2026-12-14 14:09:43	book	disc: A flat round plate; (Biol.) a circular structure either in plants or animals; as, a blood disc, a germinal disc, etc.
+2026-12-14 14:10:37	book	meanings: That which is meant or intended; intent; purpose; aim; object; as, a mischievous meaning was apparent.
+2026-12-14 14:12:23	book	relays: To lay again; to lay a second time; as, to relay a pavement.
+2026-12-14 14:12:59	book	description: The act of describing; a delineation by marks or signs.
+2026-12-14 14:13:17	book	calculate: To ascertain or predict by mathematical or astrological computations the time, circumstances, or other conditions of; to forecast or compute the character or consequences of;
+2026-12-14 14:13:53	book	observations: The act or the faculty of observing or taking notice; the act of seeing, or of fixing the mind upon, anything.
+2026-12-14 14:14:47	book	entitled: To give a title to; to affix to as a name or appellation; hence, also, to dignify by an honorary designation; to denominate; to call;
+2026-12-14 14:16:50	book	fundamental: Pertaining to the foundation or basis; serving for the foundation.
+2026-12-14 14:17:09	book	reliability: The state or quality of being reliable; reliableness.
+2026-12-14 14:17:44	book	bulbs: (Bot.) A spheroidal body growing from a plant either above or below the ground (usually below), which is strictly a bud, consisting of a cluster
+2026-12-14 14:18:21	book	tube: A hollow cylinder, of any material, used for the conveyance of fluids, and for various other purposes; a pipe.
+2026-12-14 14:18:40	book	thinking: Having the faculty of thought; cogitative; capable of a regular train of ideas; as, man is a thinking being. -- Think"ing*ly, adv.
+2026-12-14 14:19:17	book	detail: A minute portion; one of the small parts; a particular; an item; - - used chiefly in the plural; as, the details of a scheme
+2026-12-14 14:21:24	book	denial: The act of gainsaying, refusing, or disowning; negation; -- the contrary of affirmation.
+2026-12-14 14:21:42	book	impulse: The act of impelling, or driving onward with sudden force; impulsion; especially, force so communicated as to produced motion suddenly, or immediately.
+2026-12-14 14:23:11	book	additional: Added; supplemental; in the way of an addition.
+2026-12-14 14:23:29	book	telephone: An instrument for reproducing sounds, especially articulate speech, at a distance.
+2026-12-14 14:24:05	book	squares: (Geom.) Having four equal sides and four right angles; as, a square figure.
+2026-12-14 14:24:23	book	memoir: A memorial account; a history composed from personal experience and memory; an account of transactions or events (usually written in familiar style) as they are
+2026-12-14 14:25:00	book	combinations: The act or process of combining or uniting persons and things.
+2026-12-14 14:25:18	book	consuming: To destroy, as by decomposition, dissipation, waste, or fire; to use up; to expend; to waste; to burn up; to eat up; to devour.
+2026-12-14 14:25:36	book	discussion: The act or process of discussing by breaking up, or dispersing, as a tumor, or the like.
+2026-12-14 14:26:31	book	mariner: One whose occupation is to assist in navigating ships; a seaman or sailor.
+2026-12-14 14:27:24	book	cycle: An interval of time in which a certain succession of events or phenomena is completed, and then returns again and again, uniformly and continually in
+2026-12-14 14:27:43	book	copies: An individual book, or a single set of books containing the works of an author; as, a copy of the Bible; a copy of the
+2026-12-14 14:28:37	book	executed: To complete, as a legal instrument; to perform what is required to give validity to, as by signing and perhaps sealing and delivering; as, to
+2026-12-14 14:28:56	book	physics: The science of nature, or of natural objects; that branch of science which treats of the laws and properties of matter, and the forces acting
+2026-12-14 14:30:45	book	coefficient: Coöperating; acting together to produce an effect.
+2026-12-14 14:31:42	book	connections: The persons or things that are connected; as, a business connection; the Methodist connection.
+2026-12-14 14:32:02	book	coincidence: The condition of occupying the same place in space; as, the coincidence of circles, surfaces, etc.
+2026-12-14 14:32:57	book	developments: The act of developing or disclosing that which is unknown; a gradual unfolding process by which anything is developed, as a plan or method, or
+2026-12-14 14:33:17	book	automatically: In an automatic manner.
+2026-12-14 14:33:35	book	explanations: The act of explaining, expounding, or interpreting; the act of clearing from obscurity and making intelligible; as, the explanation of a passage in Scripture, or
+2026-12-14 14:33:54	book	cone: (Zoöl.) A shell of the genus Conus, having a conical form.
+2026-12-14 14:34:51	book	corresponding: To be like something else in the dimensions and arrangement of its parts; -- followed by with or to; as, concurring figures correspond with each
+2026-12-14 14:35:11	book	difficult: Hard to do or to make; beset with difficulty; attended with labor, trouble, or pains; not easy; arduous.
+2026-12-14 14:37:19	good	hardly knowing what she had to do? and he did not come.
