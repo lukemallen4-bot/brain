@@ -579,3 +579,42 @@ saves: to hold possession or use of; to escape loss of. just saving the tide, an
 accustomed: familiar through use; usual; customary.
 cost: the amount paid, charged, or engaged to be paid, for anything bought or taken in barter; charge; expense; hence, whatever, as labor, self-denial, suffering, etc.,
 princess: a female prince; a woman having sovereign power, or the rank of a prince.
+rabbit: a small furry animal with long ears, a short fluffy tail, and strong back legs for hopping. it eats plants and lives in burrows.
+keys: small metal tools that lock and unlock things like doors. the word also means the buttons on a keyboard or piano.
+capacitor: an electronic part that stores electric charge and lets it out again. it's used for filtering, timing, and smoothing power in circuits.
+eniac: one of the first general-purpose electronic computers. it was built in the 1940s at the university of pennsylvania and used vacuum tubes.
+jespersen: otto jespersen, a danish linguist who studied grammar and the history of the english language.
+francis: a first name for a person. examples are saint francis of assisi and francis bacon.
+occurring: happening or taking place. it's a form of the verb "occur."
+williams: a common english and welsh family name, as in robin williams or serena williams.
+input: information or signals that go into something, like data typed into a computer or a signal wired into a plc.
+dropped: let fall, or stopped doing something. it's the past tense of "drop."
+fairies: an imaginary supernatural being or spirit, supposed to assume a human form (usually diminutive), either male or female, and to meddle for good or evil
+blown: swollen; inflated; distended; puffed up, as cattle when gorged with green food which develops gas.
+brocade: silk stuff, woven with gold and silver threads, or ornamented with raised flowers, foliage, etc.; -- also applied to other stuffs thus wrought and enriched.
+approved: to make proof of; to demonstrate; to prove or show practically.
+replied: to make a return in words or writing; to respond; to answer.
+watched: the act of watching; forbearance of sleep; vigil; wakeful, vigilant, or constantly observant attention; close observation; guard; preservative or preventive vigilance; formerly, a watching or
+nine: eight and one more; one less than ten; as, nine miles.
+yard: a measure of length, equaling three feet, or thirty-six inches, being the standard of english and american measure.
+voyage: formerly, a passage either by sea or land; a journey, in general; but not chiefly limited to a passing by sea or water from one
+majesty: hence, used with the possessive pronoun, the title of an emperor, king or queen; -- in this sense taking a plural; as, their majesties attended
+stool: a plant from which layers are propagated by bending its branches into the soil.
+lava: the melted rock ejected by a volcano from its top or fissured sides.
+friendly: having the temper and disposition of a friend; disposed to promote the good of another; kind; favorable.
+lord: a title bestowed on the persons above named; and also, for honor, on certain official persons; as, lord advocate, lord chamberlain, lord chancellor, lord chief
+thoroughly: in a thorough manner; fully; entirely; completely.
+tame: to broach or enter upon; to taste, as a liquor; to divide; to distribute; to deal out. [obs. or prov.
+ought: see aught.
+breath: the air inhaled and exhaled in respiration, air which, in the process of respiration, has parted with oxygen and has received carbonic acid, aqueous vapor,
+quench: to extinguish; to overwhelm; to make an end of; -- said of flame and fire, of things burning, and figuratively of sensations and emotions; as,
+descended: to pass from a higher to a lower place; to move downwards; to come or go down in any way, as by falling, flowing, walking,
+speaking: to utter words or articulate sounds, as human beings; to express thoughts by words; as, the organs may be so obstructed that a man may
+canary: of a pale yellowish color; as, canary stone.
+cold: deprived of heat, or having a low temperature; not warm or hot; gelid; frigid.
+stranger: one who is strange, foreign, or unknown.
+merry: laughingly gay; overflowing with good humor and good spirits; jovial; inclined to laughter or play ; sportive.
+bones: (anat.) the hard, calcified tissue of the skeleton of vertebrate animals, consisting very largely of calcic carbonate, calcic phosphate, and gelatine; as, blood and bone.
+slowly: in a slow manner; moderately; not rapidly; not early; not rashly; not readly; tardly.
+kindness: the state or quality of being kind, in any of its various senses; manifestation of kind feeling or disposition beneficence.
+entire: complete in all parts; undivided; undiminished; whole; full and perfect; not deficient; as, the entire control of a business; entire confidence, ignorance.

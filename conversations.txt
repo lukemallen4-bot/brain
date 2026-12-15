@@ -516,3 +516,42 @@
 2026-12-15 09:19:01	book	accustomed: Familiar through use; usual; customary.
 2026-12-15 09:21:25	book	cost: The amount paid, charged, or engaged to be paid, for anything bought or taken in barter; charge; expense; hence, whatever, as labor, self-denial, suffering, etc.,
 2026-12-15 09:22:38	book	princess: A female prince; a woman having sovereign power, or the rank of a prince.
+2026-12-15 15:32:25	you	rabbit: a small furry animal with long ears, a short fluffy tail, and strong back legs for hopping. It eats plants and lives in burrows.
+2026-12-15 15:32:25	you	keys: small metal tools that lock and unlock things like doors. The word also means the buttons on a keyboard or piano.
+2026-12-15 15:32:25	you	capacitor: an electronic part that stores electric charge and lets it out again. It's used for filtering, timing, and smoothing power in circuits.
+2026-12-15 15:32:25	you	eniac: one of the first general-purpose electronic computers. It was built in the 1940s at the University of Pennsylvania and used vacuum tubes.
+2026-12-15 15:32:25	you	jespersen: Otto Jespersen, a Danish linguist who studied grammar and the history of the English language.
+2026-12-15 15:32:25	you	francis: a first name for a person. Examples are Saint Francis of Assisi and Francis Bacon.
+2026-12-15 15:32:25	you	occurring: happening or taking place. It's a form of the verb "occur."
+2026-12-15 15:32:25	you	williams: a common English and Welsh family name, as in Robin Williams or Serena Williams.
+2026-12-15 15:32:25	you	input: information or signals that go into something, like data typed into a computer or a signal wired into a PLC.
+2026-12-15 15:32:25	you	dropped: let fall, or stopped doing something. It's the past tense of "drop."
+2026-12-15 15:33:47	book	fairies: An imaginary supernatural being or spirit, supposed to assume a human form (usually diminutive), either male or female, and to meddle for good or evil
+2026-12-15 15:36:08	book	blown: Swollen; inflated; distended; puffed up, as cattle when gorged with green food which develops gas.
+2026-12-15 15:37:22	book	brocade: Silk stuff, woven with gold and silver threads, or ornamented with raised flowers, foliage, etc.; -- also applied to other stuffs thus wrought and enriched.
+2026-12-15 15:37:41	book	approved: To make proof of; to demonstrate; to prove or show practically.
+2026-12-15 15:39:51	book	replied: To make a return in words or writing; to respond; to answer.
+2026-12-15 15:41:06	book	watched: The act of watching; forbearance of sleep; vigil; wakeful, vigilant, or constantly observant attention; close observation; guard; preservative or preventive vigilance; formerly, a watching or
+2026-12-15 15:42:38	book	nine: Eight and one more; one less than ten; as, nine miles.
+2026-12-15 15:44:29	book	yard: A measure of length, equaling three feet, or thirty-six inches, being the standard of English and American measure.
+2026-12-15 15:45:08	book	voyage: Formerly, a passage either by sea or land; a journey, in general; but not chiefly limited to a passing by sea or water from one
+2026-12-15 15:46:04	book	majesty: Hence, used with the possessive pronoun, the title of an emperor, king or queen; -- in this sense taking a plural; as, their majesties attended
+2026-12-15 15:46:41	book	stool: A plant from which layers are propagated by bending its branches into the soil.
+2026-12-15 15:47:20	book	lava: The melted rock ejected by a volcano from its top or fissured sides.
+2026-12-15 15:48:35	book	friendly: Having the temper and disposition of a friend; disposed to promote the good of another; kind; favorable.
+2026-12-15 15:48:54	book	lord: A title bestowed on the persons above named; and also, for honor, on certain official persons; as, lord advocate, lord chamberlain, lord chancellor, lord chief
+2026-12-15 15:51:59	book	thoroughly: In a thorough manner; fully; entirely; completely.
+2026-12-15 15:53:33	book	tame: To broach or enter upon; to taste, as a liquor; to divide; to distribute; to deal out. [Obs. or Prov.
+2026-12-15 15:54:11	book	ought: See Aught.
+2026-12-15 15:54:49	book	breath: The air inhaled and exhaled in respiration, air which, in the process of respiration, has parted with oxygen and has received carbonic acid, aqueous vapor,
+2026-12-15 15:55:27	book	quench: To extinguish; to overwhelm; to make an end of; -- said of flame and fire, of things burning, and figuratively of sensations and emotions; as,
+2026-12-15 15:56:04	book	descended: To pass from a higher to a lower place; to move downwards; to come or go down in any way, as by falling, flowing, walking,
+2026-12-15 15:56:43	book	speaking: To utter words or articulate sounds, as human beings; to express thoughts by words; as, the organs may be so obstructed that a man may
+2026-12-15 15:58:55	book	canary: Of a pale yellowish color; as, Canary stone.
+2026-12-15 16:00:09	book	cold: Deprived of heat, or having a low temperature; not warm or hot; gelid; frigid.
+2026-12-15 16:01:25	book	stranger: One who is strange, foreign, or unknown.
+2026-12-15 16:01:44	book	merry: Laughingly gay; overflowing with good humor and good spirits; jovial; inclined to laughter or play ; sportive.
+2026-12-15 16:02:40	book	bones: (Anat.) The hard, calcified tissue of the skeleton of vertebrate animals, consisting very largely of calcic carbonate, calcic phosphate, and gelatine; as, blood and bone.
+2026-12-15 16:03:18	book	slowly: In a slow manner; moderately; not rapidly; not early; not rashly; not readly; tardly.
+2026-12-15 16:03:55	book	kindness: The state or quality of being kind, in any of its various senses; manifestation of kind feeling or disposition beneficence.
+2026-12-15 16:04:51	book	entire: Complete in all parts; undivided; undiminished; whole; full and perfect; not deficient; as, the entire control of a business; entire confidence, ignorance.

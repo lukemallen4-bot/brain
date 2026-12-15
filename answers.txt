@@ -1,11 +1,4 @@
 # write what each word means after its colon, then save. I learn them when I start, or type 'answers'.
-rabbit: 
-keys: 
-capacitor: 
-eniac: 
-jespersen: 
-francis: 
-occurring: 
-williams: 
-input: 
-dropped: 
+dapplegrim: 
+tweedledum: 
+dochter: 

@@ -50,7 +50,7 @@ DICT_TAG = "<dict>"    # meanings it looked up in the dictionary (also in librar
 MINE_TAG = "<mine>"    # its own thoughts - only the ones you graded good
 
 CONTEXT = 24      # how many words it can look back at (the old brain: 6)
-DIM     = 32      # size of each word's meaning vector, same as the old brain
+DIM     = 64      # size of each word's meaning vector, same as the old brain
 NL      = "<n>"   # end of line
 UNK     = "<?>"   # rare word it hasn't earned yet
 PAD     = "<_>"   # filler for short contexts. 11b will teach attention to never look at it
