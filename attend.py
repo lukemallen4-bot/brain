@@ -19,6 +19,7 @@ ATTN_FILE     = "brain_attn.npz"     # the new brain's own file. mind.py's brain
 OLD_BRAIN_FILE = "brain_attn_1head.npz"  # 11d: copy of the one-head brain, saved once when it grows
 LIBRARY_FILE  = "library.txt"
 THOUGHTS_FILE = "thoughts.txt"
+CONVO_FILE    = "conversations.txt"  # where your good/bad grades are logged
 BOOKS_DIR     = "books"
 MIN_COUNT     = 3                    # a book word must show up this many times to earn a slot
 
@@ -34,7 +35,7 @@ BOOK_TAGS = {
     "calculating_engine.txt": "<computers>",
 }
 YOU_TAG  = "<you>"     # what you told it (library.txt)
-MINE_TAG = "<mine>"    # its own kept thoughts (thoughts.txt)
+MINE_TAG = "<mine>"    # its own thoughts - only the ones you graded good
 
 CONTEXT = 24      # how many words it can look back at (the old brain: 6)
 DIM     = 32      # size of each word's meaning vector, same as the old brain
@@ -80,11 +81,25 @@ def read_all():
             got = [(tag, tokenize(s)) for s in book_sentences(strip_gutenberg(load(os.path.join(BOOKS_DIR, name))))]
             lines += got
             print(f"  read {name:<20} as {tag:<8} {len(got):>6,} lines")
-    for path, tag in ((LIBRARY_FILE, YOU_TAG), (THOUGHTS_FILE, MINE_TAG)):
-        got = [(tag, tokenize(l)) for l in load(path).splitlines() if tokenize(l)]
-        lines += got
-        print(f"  read {path:<20} as {tag:<8} {len(got):>6,} lines")
+    got = [(YOU_TAG, tokenize(l)) for l in load(LIBRARY_FILE).splitlines() if tokenize(l)]
+    lines += got
+    print(f"  read {LIBRARY_FILE:<20} as {YOU_TAG:<8} {len(got):>6,} lines")
+    # its own thoughts are mostly babble. Studying them taught it to predict its own mistakes,
+    # so it only studies the thoughts you said 'good' to - you're the filter.
+    got = [(MINE_TAG, tokenize(l)) for l in sorted(graded_good()) if tokenize(l)]
+    lines += got
+    print(f"  read {'your good grades':<20} as {MINE_TAG:<8} {len(got):>6,} lines"
+          f"   (skipped {len(load(THOUGHTS_FILE).splitlines()):,} ungraded thoughts)")
     return lines
+
+def graded_good():
+    """Every line you graded 'good' in conversations.txt. If you graded a line twice, the latest grade wins."""
+    verdict = {}
+    for row in load(CONVO_FILE).splitlines():
+        parts = row.split("\t")                      # time <tab> who <tab> text
+        if len(parts) == 3 and parts[1] in ("good", "bad"):
+            verdict[parts[2]] = parts[1] == "good"
+    return {line for line, good in verdict.items() if good}
 
 LINES = read_all()
 TAGS  = sorted({tag for tag, _ in LINES})
@@ -313,8 +328,8 @@ def load_brain():
                 W[k] = d[f"{k}{i + 1}"].copy()
         if "lr" in d:
             LR = float(d["lr"])           # if it ever had to slow down, it stays slowed down
-        if "best" in d:
-            best_saved = float(d["best"]) # the score a new brain has to beat to replace this one
+        if "best" in d and int(d.get("test", -1)) == len(HELD_SPOTS):
+            best_saved = float(d["best"]) # the score to beat - but only if it was scored on this same test
     else:                                 # a one-head brain: its guessing layer still knows the newest word
         W1[:DIM], b1 = d["W1"][:DIM].copy(), d["b1"].copy()
         CONVERTED = True
@@ -326,7 +341,7 @@ def save():
     never catches a half-written brain."""
     tmp = ATTN_FILE + ".tmp"
     with open(tmp, "wb") as f:
-        np.savez(f, vocab=np.array(vocab), age=age, lr=LR, best=best_saved,
+        np.savez(f, vocab=np.array(vocab), age=age, lr=LR, best=best_saved, test=len(HELD_SPOTS),
                  **{name: W for name, W in weights().items()})
     for tries in range(10):
         try:
