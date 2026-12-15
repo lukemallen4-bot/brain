@@ -42,6 +42,7 @@ Treat runtime data as stateful:
 - Step 12: `mind.py` looks words up in the dictionary (via `lookup.py`) before asking; found meanings go to `library.txt` and are logged as `book`. Only words the dictionary lacks stay in `waiting.txt`.
 - Step 12b: `lookup.best_meaning()` splits an entry into its meanings, skips [Obs.]/[R.]/[Archaic] ones, quotations and off-topic trade meanings, lets the word and its roots compete (lights -> light, axes -> axis), and keeps the meaning that fits the words found near it in `books/`.
 - `conversations.txt` logs each exchange and each good/bad grade as `time<TAB>who<TAB>text` (append-only).
+- `attend.py` tags `library.txt` lines that `conversations.txt` logs as `book` (dictionary look-ups) as `<dict>`, the rest as `<you>`; of `thoughts.txt` it studies only lines graded `good`, as `<mine>`.
 - `reference/` holds look-up books (dictionary, encyclopedia). They are never studied: keep them out of `books/`, which both brains train on.
 - `attend.py study N` saves only when wrongness on held-back lines improves, and after `PATIENCE` batches with no gain it goes back to the best save and halves the learning rate (Step 11c), stopping once it would drop below `MIN_LR`.
 - `backups/` keeps one dated copy of `brain_words.npz` per day (last 7); it is not committed.

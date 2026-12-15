@@ -45,7 +45,8 @@ BOOK_TAGS = {
     "osha_equipment.txt":  "<osha>",
     "osha_ppe.txt":        "<osha>",
 }
-YOU_TAG  = "<you>"     # what you told it (library.txt)
+YOU_TAG  = "<you>"     # what you told it (library.txt, minus the dictionary meanings)
+DICT_TAG = "<dict>"    # meanings it looked up in the dictionary (also in library.txt)
 MINE_TAG = "<mine>"    # its own thoughts - only the ones you graded good
 
 CONTEXT = 24      # how many words it can look back at (the old brain: 6)
@@ -92,9 +93,16 @@ def read_all():
             got = [(tag, tokenize(s)) for s in book_sentences(strip_gutenberg(load(os.path.join(BOOKS_DIR, name))))]
             lines += got
             print(f"  read {name:<20} as {tag:<8} {len(got):>6,} lines")
-    got = [(YOU_TAG, tokenize(l)) for l in load(LIBRARY_FILE).splitlines() if tokenize(l)]
-    lines += got
-    print(f"  read {LIBRARY_FILE:<20} as {YOU_TAG:<8} {len(got):>6,} lines")
+    # library.txt holds two kinds of lines: what you told it, and meanings it looked up in the dictionary.
+    # They sound nothing alike, so each gets its own tag - like Grimm and OSHA do.
+    looked_up = from_dictionary()
+    mine, dict_ = [], []
+    for l in load(LIBRARY_FILE).splitlines():
+        if tokenize(l):
+            (dict_ if l.strip() in looked_up else mine).append(l)
+    lines += [(YOU_TAG, tokenize(l)) for l in mine] + [(DICT_TAG, tokenize(l)) for l in dict_]
+    print(f"  read {LIBRARY_FILE:<20} as {YOU_TAG:<8} {len(mine):>6,} lines")
+    print(f"  read {LIBRARY_FILE:<20} as {DICT_TAG:<8} {len(dict_):>6,} lines")
     # its own thoughts are mostly babble. Studying them taught it to predict its own mistakes,
     # so it only studies the thoughts you said 'good' to - you're the filter.
     got = [(MINE_TAG, tokenize(l)) for l in sorted(graded_good()) if tokenize(l)]
@@ -102,6 +110,16 @@ def read_all():
     print(f"  read {'your good grades':<20} as {MINE_TAG:<8} {len(got):>6,} lines"
           f"   (skipped {len(load(THOUGHTS_FILE).splitlines()):,} ungraded thoughts)")
     return lines
+
+def from_dictionary():
+    """Every meaning mind.py filed from the dictionary. It logs each one in conversations.txt as 'book',
+    and library.txt keeps the same line in lowercase - so that log tells the two kinds apart."""
+    found = set()
+    for row in load(CONVO_FILE).splitlines():
+        parts = row.split("\t")                      # time <tab> who <tab> text
+        if len(parts) == 3 and parts[1] == "book":
+            found.add(parts[2].strip().lower())
+    return found
 
 def graded_good():
     """Every line you graded 'good' in conversations.txt. If you graded a line twice, the latest grade wins."""
@@ -120,7 +138,7 @@ counts = {}
 for tag, words in LINES:
     for w in words:
         counts[w] = counts.get(w, 0) + 1
-yours = {w for tag, words in LINES if tag in (YOU_TAG, MINE_TAG) for w in words}   # your words always count
+yours = {w for tag, words in LINES if tag in (YOU_TAG, DICT_TAG, MINE_TAG) for w in words}   # your words always count
 vocab = [PAD, NL, UNK] + TAGS + sorted(w for w, c in counts.items() if c >= MIN_COUNT or w in yours)
 word_id = {w: i for i, w in enumerate(vocab)}
 
