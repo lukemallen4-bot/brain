@@ -1,4 +1,5 @@
-# while ($true) { python attend.py study 10000 } starts loop to keep running
+# python attend.py study 300000   runs until it stops getting better on unseen lines, then stops by itself.
+# don't wrap it in a while ($true) loop - a restart forgets its best score and starts saving worse brains.
 # 
 # attend.py - Step 11: a brain that can look back over the whole line (attention)
 # 11a: tags + positions. Nothing learns yet. This builds what the attention head will look at.
@@ -123,14 +124,15 @@ def window(ids, t):
         seen = np.concatenate([seen[:1], seen[-(CONTEXT - 1):]])
     return seen
 
-def batch(n, spots=None):
+def batch(n, spots=None, seed=None):
     """n random guessing spots -> X (n, CONTEXT) word ids padded with PAD, L how many are real, Y the answer.
     Studies from SPOTS; pass spots=HELD_SPOTS to test on lines it never studies."""
     spots = SPOTS if spots is None else spots
+    r = rng if seed is None else np.random.default_rng(seed)   # a seed = the exact same spots every run
     X = np.full((n, CONTEXT), word_id[PAD])
     L = np.zeros(n, dtype=int)
     Y = np.zeros(n, dtype=int)
-    for row, (i, t) in enumerate(spots[rng.integers(len(spots), size=n)]):
+    for row, (i, t) in enumerate(spots[r.integers(len(spots), size=n)]):
         seen = window(LINE_IDS[i], t)
         X[row, :len(seen)] = seen
         L[row] = len(seen)
@@ -282,11 +284,13 @@ def healthy(loss):
     """False if the math blew up: one 'nan' (not a number) spreads through every weight it touches."""
     return np.isfinite(loss) and all(np.isfinite(W).all() for W in weights().values())
 
+best_saved = np.inf   # unseen wrongness of the brain on disk, remembered between runs
+
 def load_brain():
     """Pick up where it left off. Words it already knew keep their weights; new words start fresh.
     A brain saved before 11d (one head, no layers) keeps its word meanings, places and guessing layers,
     and gets fresh attention layers - and a fresh learning rate, since it's a new kind of brain."""
-    global P, W1, b1, age, LR, CONVERTED
+    global P, W1, b1, age, LR, CONVERTED, best_saved
     if not os.path.exists(ATTN_FILE):
         return
     d = np.load(ATTN_FILE)
@@ -307,6 +311,8 @@ def load_brain():
                 W[k] = d[f"{k}{i + 1}"].copy()
         if "lr" in d.files:
             LR = float(d["lr"])           # if it ever had to slow down, it stays slowed down
+        if "best" in d.files:
+            best_saved = float(d["best"]) # the score a new brain has to beat to replace this one
     else:                                 # a one-head brain: its guessing layer still knows the newest word
         W1[:DIM], b1 = d["W1"][:DIM].copy(), d["b1"].copy()
         CONVERTED = True
@@ -314,7 +320,7 @@ def load_brain():
 CONVERTED = False   # True when the file on disk is still the old one-head kind
 
 def save():
-    np.savez(ATTN_FILE, vocab=np.array(vocab), age=age, lr=LR,
+    np.savez(ATTN_FILE, vocab=np.array(vocab), age=age, lr=LR, best=best_saved,
              **{name: W for name, W in weights().items()})
 
 load_brain()
@@ -323,7 +329,7 @@ load_brain()
 if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
     total = int(sys.argv[2]) if len(sys.argv) > 2 else 1000
     SX, SL, SY = batch(2000)                       # fixed spots it studies, so the numbers are comparable
-    CX, CL, CY = batch(2000, spots=HELD_SPOTS)     # fixed spots it NEVER studies
+    CX, CL, CY = batch(2000, spots=HELD_SPOTS, seed=0)   # fixed spots it NEVER studies - the same ones every run
     if CONVERTED:
         shutil.copy(ATTN_FILE, OLD_BRAIN_FILE)    # keep the one-head brain, in case the bigger one does worse
         save()                                     # write it as an 11d brain now, so 'go back to the best save' works
@@ -332,7 +338,7 @@ if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
           f"{len(HELD_SPOTS):,} spots held back as a test.")
     last_good = wrongness(guess(SX, SL)[0], SY)
     print(f"  wrongness: studied lines {last_good:.2f}, unseen lines {wrongness(guess(CX, CL)[0], CY):.2f}")
-    best_unseen = wrongness(guess(CX, CL)[0], CY)   # the number that matters: how it does on lines it never studied
+    best_unseen = min(best_saved, wrongness(guess(CX, CL)[0], CY))   # the number that matters - and a restart can't lower the bar
     stale = 0                                        # how many 1000-step batches since unseen last got better
     for done in range(0, total, 1000):
         loss = study(min(1000, total - done))
@@ -353,6 +359,7 @@ if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
         unseen = wrongness(probs, CY)
         if unseen < best_unseen:                   # better on new lines: this is the brain worth keeping
             best_unseen, stale = unseen, 0
+            best_saved = unseen
             save()
             mark = "saved"
         else:                                      # better at its homework, not at new lines: don't save it
