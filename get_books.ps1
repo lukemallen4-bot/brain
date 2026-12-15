@@ -16,4 +16,7 @@ python fetch_book.py "$osha/1910.332"               osha_training    # Training
 python fetch_book.py "$osha/1910.334"               osha_equipment   # Use of equipment
 python fetch_book.py "$osha/1910.335"               osha_ppe         # Safeguards for personnel protection
 
+# look-up books go in reference/, not books/ - they're for looking words up, never studied
+python fetch_book.py "$gutenberg/26535/pg26535.txt" electrical reference  # The Standard Electrical Dictionary - Sloane, 1892
+
 Write-Host "`nDone. Check that each one says thousands of words, not a handful (a handful = a blocked or error page)." -ForegroundColor Green

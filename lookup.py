@@ -1,4 +1,4 @@
-# lookup.py - look words up in reference/ (a dictionary and an encyclopedia).
+# lookup.py - look words up in reference/ (a dictionary, an encyclopedia, and an electrical dictionary).
 # These books are for LOOKING THINGS UP, not for studying, so they live in reference/, not books/.
 # (mind.py and attend.py study everything in books/ - 27 MB of dictionary would drown out Alice and Grimm.)
 #
@@ -11,6 +11,7 @@ import numpy as np
 
 DICTIONARY_FILE   = os.path.join("reference", "dictionary.txt")
 ENCYCLOPEDIA_FILE = os.path.join("reference", "encyclopedia.txt")
+ELECTRICAL_FILE   = os.path.join("reference", "electrical.txt")   # Sloane's Standard Electrical Dictionary (1892)
 WAITING_FILE      = "waiting.txt"
 
 def load(path):
@@ -35,8 +36,41 @@ def read_encyclopedia():
             articles.setdefault(head.group(1).strip().lower(), []).append(para)
     return articles
 
+# ---------- ELECTRICAL DICTIONARY: a term alone on its line ("Ampere."), then what it means ----------
+# Sloane wrote for electricians, so for words like 'conductor' or 'armature' he says what the books mean -
+# Webster's says what everyone else means ("one who conducts").
+HEADWORD = re.compile(r"[A-Z][A-Za-z'\-]*(?:,? [A-Za-z'\-]+){0,5}\.")      # "Ampere."  "Accumulator, Electrostatic."
+PAGE_TOP = re.compile(r"\d+\s+STANDARD ELECTRICAL DICTIONARY")             # printed at the top of every page
+
+def read_electrical():
+    text = load(ELECTRICAL_FILE)
+    start = text.find("*** START OF")
+    text = text[text.find("\n", start) + 1:] if start != -1 else text
+    meanings, term, body, blank = {}, None, [], True
+    def keep():                                   # file the term we were reading; the first meaning of a name wins
+        if term and body:
+            meanings.setdefault(term, " ".join(" ".join(body).split()))
+    for line in text.splitlines():
+        line = line.strip()
+        if PAGE_TOP.match(line) or line.startswith(("Fig.", "[Illustration")):
+            continue
+        if not line:
+            blank = True
+            if body:                              # only the first paragraph: later ones are examples and synonyms
+                keep(); term, body = None, []
+            continue
+        if blank and HEADWORD.fullmatch(line):    # a term starts right after a blank line
+            keep()
+            term, body = line[:-1].lower(), []
+        elif term:
+            body.append(line)
+        blank = False
+    keep()
+    return meanings
+
 DICTIONARY   = read_dictionary()
 ENCYCLOPEDIA = read_encyclopedia()
+ELECTRICAL   = read_electrical()
 
 def lookup(word):
     """What the dictionary says about word, and every encyclopedia article named after it.
@@ -120,6 +154,8 @@ def best_meaning(word, forms=None):
     picks, fallback = [], []                      # one pick per form: (how well it fits, form, meaning)
     for form in dict.fromkeys(f.lower() for f in forms):        # dict.fromkeys: no repeats, order kept
         alive, first = senses(DICTIONARY.get(form, ""), form, word)
+        if form in ELECTRICAL:                    # Sloane's meaning competes with Webster's - the books decide
+            alive = alive + [first_sentence(ELECTRICAL[form])]
         fallback += [(form, m) for m in first]
         if alive:
             scored = [(fit(m), form, m) for m in alive]
@@ -137,11 +173,14 @@ def show(word, longest=400):
     form, pick = best_meaning(word, [word] + [word[:-1]] * word.endswith("s"))
     if pick:
         print(f"  best fit:     ({form}) " + pick[:longest])
+    if word.lower() in ELECTRICAL:
+        print("  electrical:   " + ELECTRICAL[word.lower()][:longest])
     for a in articles[:3]:
         print("  encyclopedia: " + a[:longest] + ("..." if len(a) > longest else ""))
 
 if __name__ == "__main__":
-    print(f"{len(DICTIONARY):,} dictionary words, {len(ENCYCLOPEDIA):,} encyclopedia articles")
+    print(f"{len(DICTIONARY):,} dictionary words, {len(ENCYCLOPEDIA):,} encyclopedia articles, "
+          f"{len(ELECTRICAL):,} electrical terms")
     if sys.argv[1:2] == ["waiting"]:
         for w in load(WAITING_FILE).split():
             show(w)
