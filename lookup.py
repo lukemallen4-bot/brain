@@ -49,20 +49,20 @@ def read_electrical():
     meanings, term, body, blank = {}, None, [], True
     def keep():                                   # file the term we were reading; the first meaning of a name wins
         if term and body:
-            meanings.setdefault(term, " ".join(" ".join(body).split()))
+            meaning = re.sub(r"^\([a-z]\.\)\s*", "", " ".join(" ".join(body).split()))   # "(a.) A mass of iron" -> "A mass..."
+            meanings.setdefault(term, meaning)
     for line in text.splitlines():
         line = line.strip()
-        if PAGE_TOP.match(line) or line.startswith(("Fig.", "[Illustration")):
-            continue
         if not line:
-            blank = True
-            if body:                              # only the first paragraph: later ones are examples and synonyms
-                keep(); term, body = None, []
+            blank = True                          # Sloane's text has blank lines INSIDE meanings too, so a blank
+            continue                              # line doesn't end a meaning - the next term does
+        if PAGE_TOP.match(line) or line.startswith(("Fig.", "[Illustration", "Synonym", "See ")):
+            blank = False
             continue
         if blank and HEADWORD.fullmatch(line):    # a term starts right after a blank line
             keep()
             term, body = line[:-1].lower(), []
-        elif term:
+        elif term and len(body) < 12:             # the first dozen lines are plenty - only the first sentence is used
             body.append(line)
         blank = False
     keep()
@@ -154,8 +154,8 @@ def best_meaning(word, forms=None):
     picks, fallback = [], []                      # one pick per form: (how well it fits, form, meaning)
     for form in dict.fromkeys(f.lower() for f in forms):        # dict.fromkeys: no repeats, order kept
         alive, first = senses(DICTIONARY.get(form, ""), form, word)
-        if form in ELECTRICAL:                    # Sloane's meaning competes with Webster's - the books decide
-            alive = alive + [first_sentence(ELECTRICAL[form])]
+        if form in ELECTRICAL:                    # Sloane's meaning goes FIRST: the brain reads electrical books, so
+            alive = [first_sentence(ELECTRICAL[form])] + alive   # Webster's has to fit the books clearly better to win
         fallback += [(form, m) for m in first]
         if alive:
             scored = [(fit(m), form, m) for m in alive]
