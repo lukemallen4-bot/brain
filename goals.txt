@@ -5,3 +5,4 @@
 2026-12-13: today it learns to pay attention to the whole line
 2026-12-14: today it learns to look up questions
 2026-12-15: today it learns to say its own line with the whole line in view
+2026-12-16: today it learns to put two clues together
