@@ -410,6 +410,8 @@ def say(start, tag=MINE_TAG, max_words=25, temperature=TEMPERATURE):
 # ---------- SHOW WHAT WE BUILT ----------
 if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
     total = int(sys.argv[2]) if len(sys.argv) > 2 else 1000
+    if len(sys.argv) > 3:
+        LR = float(sys.argv[3])                    # 'study 300000 0.1' = start this run at a faster learning rate
     SX, SL, SY = batch(2000)                       # fixed spots it studies, so the numbers are comparable
     CX, CL, CY = batch(2000, spots=HELD_SPOTS, seed=0)   # fixed spots it NEVER studies - the same ones every run
     if CONVERTED:
