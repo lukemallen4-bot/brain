@@ -555,3 +555,89 @@
 2026-12-15 16:03:18	book	slowly: In a slow manner; moderately; not rapidly; not early; not rashly; not readly; tardly.
 2026-12-15 16:03:55	book	kindness: The state or quality of being kind, in any of its various senses; manifestation of kind feeling or disposition beneficence.
 2026-12-15 16:04:51	book	entire: Complete in all parts; undivided; undiminished; whole; full and perfect; not deficient; as, the entire control of a business; entire confidence, ignorance.
+2026-12-15 16:06:43	book	fair: Without a dark hue; light; clear; as, a fair skin.
+2026-12-15 16:08:34	book	princes: The one of highest rank; one holding the highest place and authority; a sovereign; a monarch; -- originally applied to either sex, but now rarely
+2026-12-15 16:10:31	book	smoking: from Smoke.
+2026-12-15 16:12:38	book	wave: A waving or undulating motion; a signal made with the hand, a flag, etc.
+2026-12-15 16:13:17	book	projecting: That which is projected or designed; something intended or devised; a scheme; a design; a plan.
+2026-12-15 16:13:36	book	assure: To make sure or certain; to render confident by a promise, declaration, or other evidence.
+2026-12-15 16:14:33	book	liked: Having the same, or nearly the same, appearance, qualities, or characteristics; resembling; similar to; similar; alike; -- often with in and the particulars of the
+2026-12-15 16:15:11	book	ending: Termination; concluding part; result; conclusion; destruction; death.
+2026-12-15 16:16:46	book	determined: 2. To set bounds to; to fix the determination of; to limit; to bound; to bring to an end; to finish.
+2026-12-15 16:19:46	book	communicate: To impart; to convey; as, to communicate a disease or a sensation; to communicate motion by means of a crank.
+2026-12-15 16:21:35	book	drag: A net, or an apparatus, to be drawn along the bottom under water, as in fishing, searching for drowned persons, etc.
+2026-12-15 16:21:57	book	worse: Bad, ill, evil, or corrupt, in a greater degree; more bad or evil; less good; specifically, in poorer health; more sick; -- used both in
+2026-12-15 16:22:42	book	drew: of Draw.
+2026-12-15 16:24:55	book	trying: To exert strength; to endeavor; to make an effort or an attempt; as, you must try hard if you wish to learn.
+2026-12-15 16:25:41	book	approbation: The act of approving; an assenting to the propriety of a thing with some degree of pleasure or satisfaction; approval; sanction; commendation.
+2026-12-15 16:26:50	book	cave: A hollow place in the earth, either natural or artificial; a subterraneous cavity; a cavern; a den.
+2026-12-15 16:27:13	book	horrid: Fitted to excite horror; dreadful; hideous; shocking; hence, very offensive.
+2026-12-15 16:27:57	book	poetry: Imaginative language or composition, whether expressed rhythmically or in prose.
+2026-12-15 16:29:49	book	double: Twofold; multiplied by two; increased by its equivalent; made twice as large or as much, etc.
+2026-12-15 16:34:12	book	thumb: The short, thick first digit of the human hand, differing from the other fingers in having but two phalanges; the pollex.
+2026-12-15 16:35:12	book	professor: One who professed, or makes open declaration of, his sentiments or opinions; especially, one who makes a public avowal of his belief in the Scriptures
+2026-12-15 16:35:31	book	correction: The act of correcting, or making that right which was wrong; change for the better; amendment; rectification, as of an erroneous statement.
+2026-12-15 16:35:51	book	churchyard: The ground adjoining a church, in which the dead are buried; a cemetery.
+2026-12-15 16:37:05	book	virtues: A love of the fine arts; a taste for curiosities.
+2026-12-15 16:38:02	book	watchman: One set to watch; a person who keeps guard; a guard; a sentinel.
+2026-12-15 16:38:21	book	yesterday: The day last past; the day next before the present.
+2026-12-15 16:38:40	book	prepared: To make one's self ready; to get ready; to take the necessary previous measures; as, to prepare for death.
+2026-12-15 16:39:18	book	concerning: Pertaining to; regarding; having relation to; respecting; as regards.
+2026-12-15 16:42:04	book	crying: The voice of him that crieth in the wilderness, Prepare ye the way of the Lord.
+2026-12-15 16:42:23	book	refused: To deny, as a request, demand, invitation, or command; to decline to do or grant.
+2026-12-15 16:42:43	book	rooks: Mist; fog.
+2026-12-15 16:43:20	book	plum: (Bot.) The edible drupaceous fruit of the Prunus domestica, and of several other species of Prunus; also, the tree itself, usually called plum tree.
+2026-12-15 16:45:11	book	pitied: A feeling for the sufferings or distresses of another or others; sympathy with the grief or misery of another; compassion; fellow- feeling; commiseration.
+2026-12-15 16:45:31	book	summit: The top; the highest point.
+2026-12-15 16:47:04	book	thread: A very small twist of flax, wool, cotton, silk, or other fibrous substance, drawn out to considerable length; a compound cord consisting of two or
+2026-12-15 16:47:42	book	academies: A school or place of training in which some special art is taught; as, the military academy at West Point; a riding academy; the Academy
+2026-12-15 16:51:23	book	event: That which comes, arrives, or happens; that which falls out; any incident, good or bad.
+2026-12-15 16:55:03	book	mayor: The chief magistrate of a city or borough; the chief officer of a municipal corporation.
+2026-12-15 16:55:41	book	yourself: An emphasized or reflexive form of the pronoun of the second person; -- used as a subject commonly with you; as, you yourself shall see
+2026-12-15 16:56:55	book	visit: The act of going to view or inspect; an official or formal inspection; examination; visitation; as, the visit of a trustee or inspector.
+2026-12-15 16:58:27	book	supper: A meal taken at the close of the day; the evening meal.
+2026-12-15 17:01:32	book	abandoned: Forsaken, deserted.
+2026-12-15 17:01:51	book	somebody: A person unknown or uncertain; a person indeterminate; some person.
+2026-12-15 17:02:29	book	town: Any number or collection of houses to which belongs a regular market, and which is not a city or the see of a bishop. [Eng.]
+2026-12-15 17:06:10	book	stretched: To draw out to the full length; to cause to extend in a straight line; as, to stretch a cord or rope.
+2026-12-15 17:06:48	book	constitute: To cause to stand; to establish; to enact.
+2026-12-15 17:08:02	book	listen: To give close attention with the purpose of hearing; to give ear; to hearken; to attend.
+2026-12-15 17:08:58	book	enjoy: To take pleasure or satisfaction in the possession or experience of; to feel or perceive with pleasure; to be delighted with; as, to enjoy the
+2026-12-15 17:09:18	book	kill: To deprive of life, animal or vegetable, in any manner or by any means; to render inanimate; to put to death; to slay.
+2026-12-15 17:10:14	book	sadly: Grievously; deeply; sorrowfully; miserably.
+2026-12-15 17:11:46	book	music: The science and the art of tones, or musical sounds, i.e., sounds of higher or lower pitch, begotten of uniform and synchronous vibrations, as of
+2026-12-15 17:12:06	book	sunshine: The light of the sun, or the place where it shines; the direct rays of the sun, the place where they fall, or the warmth
+2026-12-15 17:12:25	book	calculated: To adjust for purpose; to adapt by forethought or calculation; to fit or prepare by the adaptation of means to an end; as, to calculate
+2026-12-15 17:12:44	book	reindeer: Any ruminant of the genus Rangifer, of the Deer family, found in the colder parts of both the Eastern and Western hemispheres, and having long
+2026-12-15 17:13:59	book	dishes: A vessel, as a platter, a plate, a bowl, used for serving up food at the table.
+2026-12-15 17:14:18	book	concern: Our wars with France have affected us in our most tender interests, and concerned us more than those with any other nation.
+2026-12-15 17:15:32	book	shoes: A covering for the human foot, usually made of leather, having a thick and somewhat stiff sole and a lighter top.
+2026-12-15 17:15:52	book	laughing: To show mirth, satisfaction, or derision, by peculiar movement of the muscles of the face, particularly of the mouth, causing a lighting up of the
+2026-12-15 17:16:29	book	milk: An emulsion made by bruising seeds; as, the milk of almonds, produced by pounding almonds with sugar and water.
+2026-12-15 17:18:02	book	pewter: A hard, tough, but easily fusible, alloy, originally consisting of tin with a little lead, but afterwards modified by the addition of copper, antimony, or
+2026-12-15 17:18:22	book	miller: One who keeps or attends a flour mill or gristmill.
+2026-12-15 17:18:41	book	yards: A measure of length, equaling three feet, or thirty-six inches, being the standard of English and American measure.
+2026-12-15 17:19:55	book	ashore: On shore or on land; on the land adjacent to water; to the shore; to the land; aground (when applied to a ship); -- sometimes
+2026-12-15 17:20:52	book	grown: p. p. of Grow.
+2026-12-15 17:21:29	book	harp: A musical instrument consisting of a triangular frame furnished with strings and sometimes with pedals, held upright, and played with the fingers.
+2026-12-15 17:22:25	book	wishes: To have a desire or yearning; to long; to hanker.
+2026-12-15 17:22:45	book	greatly: In a great degree; much.
+2026-12-15 17:23:04	book	interfere: To come in collision; to be in opposition; to clash; as, interfering claims, or commands.
+2026-12-15 17:24:00	book	hill: A natural elevation of land, or a mass of earth rising above the common level of the surrounding land; an eminence less than a mountain.
+2026-12-15 17:24:20	book	dancing: from Dance.
+2026-12-15 17:26:11	book	molly: Same as Mollemoke.
+2026-12-15 17:26:48	book	castle: A fortified residence, especially that of a prince or nobleman; a fortress.
+2026-12-15 17:27:26	book	least: Smallest, either in size or degree; shortest; lowest; most unimportant; as, the least insect; the least mercy; the least space.
+2026-12-15 17:29:17	book	pecked: The fourth part of a bushel; a dry measure of eight quarts; as, a peck of wheat.
+2026-12-15 17:30:32	book	curtains: A hanging screen intended to darken or conceal, and admitting of being drawn back or up, and reclosed at pleasure; esp., drapery of cloth or
+2026-12-15 17:31:28	book	national: Of or pertaining to a nation; common to a whole people or race; public; general; as, a national government, language, dress, custom, calamity, etc.
+2026-12-15 17:32:24	book	dwarf: An animal or plant which is much below the ordinary size of its species or kind; especially, a diminutive human being.
+2026-12-15 17:33:57	book	advice: An opinion recommended or offered, as worthy to be followed; counsel.
+2026-12-15 17:37:01	book	whilst: While. [Archaic] Whilst the emperor lay at Antioch.
+2026-12-15 17:38:51	book	guards: A body of picked troops; as, "The Household Guards."
+2026-12-15 17:40:06	book	chatter: To utter sounds which somewhat resemble language, but are inarticulate and indistinct.
+2026-12-15 17:40:25	book	telling: To mention one by one, or piece by piece; to recount; to enumerate; to reckon; to number; to count; as, to tell money.
+2026-12-15 17:42:18	book	annoyed: A feeling of discomfort or vexation caused by what one dislikes; also, whatever causes such a feeling; as, to work annoy.
+2026-12-15 17:44:27	book	faces: (Mach.) (a) The principal dressed surface of a plate, disk, or pulley; the principal flat surface of a part or object.
+2026-12-15 17:45:24	book	astonished: To strike with sudden fear, terror, or wonder; to amaze; to surprise greatly, as with something unaccountable; to confound with some sudden emotion or passion.
+2026-12-15 17:49:42	book	served: To pass or spend, as time, esp. time of punishment; as, to serve a term in prison.
