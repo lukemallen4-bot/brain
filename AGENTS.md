@@ -45,6 +45,7 @@ Treat runtime data as stateful:
 - `attend.py` tags `library.txt` lines that `conversations.txt` logs as `book` (dictionary look-ups) as `<dict>`, the rest as `<you>`; of `thoughts.txt` it studies only lines graded `good`, as `<mine>`.
 - `reference/` holds look-up books (dictionary, encyclopedia). They are never studied: keep them out of `books/`, which both brains train on.
 - `attend.py study N` saves only when wrongness on held-back lines improves, and after `PATIENCE` batches with no gain it goes back to the best save and halves the learning rate (Step 11c), stopping once it would drop below `MIN_LR`. `attend.py study N LR` starts that run at learning rate `LR` instead of the saved one (Step 12: lets the widened 256-neuron thinking layer learn).
+- Step 13a/b: `attend.py think N` appends N generated lines to `rate.txt` as `- line`; you change `-` to `g`/`b` (on GitHub, from a phone). `attend.py grades` files those as good/bad in `conversations.txt` and keeps ungraded `-` lines. `end.ps1` runs `think 30`; `start.ps1` runs `grades`. Bad grades are not yet learned from by `attend.py` (13c).
 - `backups/` keeps one dated copy of `brain_words.npz` per day (last 7); it is not committed.
 
 Do not run `mind.py` for a routine validation unless persistent-state changes are intended. Before testing stateful behavior, preserve or isolate `library.txt`, `teach.txt`, `thoughts.txt`, and `brain.npz`. Never reset or regenerate these files merely to make validation pass.

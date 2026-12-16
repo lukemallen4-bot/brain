@@ -3,6 +3,10 @@
 Write-Host "`n=== Pulling latest ===" -ForegroundColor Cyan
 git pull
 
+# 13b: file the g/b grades you made on your phone in rate.txt
+Write-Host "`n=== Your grades ===" -ForegroundColor Cyan
+python attend.py grades
+
 Write-Host "`n=== Leftover changes ===" -ForegroundColor Cyan
 git status --short
 

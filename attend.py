@@ -20,6 +20,8 @@ OLD_BRAIN_FILE = "brain_attn_1head.npz"  # 11d: copy of the one-head brain, save
 LIBRARY_FILE  = "library.txt"
 THOUGHTS_FILE = "thoughts.txt"
 CONVO_FILE    = "conversations.txt"  # where your good/bad grades are logged
+RATE_FILE     = "rate.txt"           # 13a: thoughts waiting for a grade - edit it on your phone, like answers.txt
+RATE_HEADER   = "# change the - in front of a line to g (good) or b (bad), then save. Leave the - to skip it for now."
 BOOKS_DIR     = "books"
 MIN_COUNT     = 3                    # a book word must show up this many times to earn a slot
 
@@ -479,6 +481,35 @@ elif __name__ == "__main__" and sys.argv[1:2] == ["say"]:
     print(f"\nAge {age:,}, speaking as {tag}:")
     for _ in range(3):
         print("  " + say(" ".join(words), tag))
+elif __name__ == "__main__" and sys.argv[1:2] == ["think"]:
+    # 13a: say N lines into rate.txt, then walk away. You grade them later, whenever you have a minute.
+    n = int(sys.argv[2]) if len(sys.argv) > 2 else 20
+    waiting = [l for l in load(RATE_FILE).splitlines() if l.startswith("- ")]   # ungraded ones stay
+    new = []
+    for _ in range(n):
+        tag = TAGS[rng.integers(len(TAGS))]        # a different voice each time: alice, osha, mine...
+        line = say("", tag)
+        if line:
+            new.append(f"- {line}")
+    with open(RATE_FILE, "w", encoding="utf-8") as f:
+        f.write(RATE_HEADER + "\n" + "".join(l + "\n" for l in waiting + new))
+    print(f"\nAge {age:,}: wrote {len(new)} new thoughts to {RATE_FILE} ({len(waiting) + len(new)} waiting for a grade).")
+
+elif __name__ == "__main__" and sys.argv[1:2] == ["grades"]:
+    # 13b: file the g/b lines from rate.txt into conversations.txt, the same log mind.py's 'good'/'bad' use.
+    keep, got = [], {"good": 0, "bad": 0}
+    for l in load(RATE_FILE).splitlines():
+        if l[:2] in ("g ", "b "):
+            who = "good" if l[0] == "g" else "bad"
+            with open(CONVO_FILE, "a", encoding="utf-8") as f:
+                f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')}\t{who}\t{l[2:].strip()}\n")
+            got[who] += 1
+        elif l.startswith("- "):
+            keep.append(l)                         # not graded yet - leave it for next time
+    with open(RATE_FILE, "w", encoding="utf-8") as f:
+        f.write(RATE_HEADER + "\n" + "".join(l + "\n" for l in keep))
+    print(f"\nFiled {got['good']} good and {got['bad']} bad. {len(keep)} still waiting in {RATE_FILE}.")
+
 elif __name__ == "__main__":
     print(f"\n{len(LINES):,} lines, {len(SPOTS):,} spots to guess, {len(vocab):,} words. Tags: {' '.join(TAGS)}")
     lengths = np.array([len(ids) for ids in LINE_IDS])
