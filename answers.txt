@@ -1,9 +1,9 @@
 # write what each word means after its colon, then save. I learn them when I start, or type 'answers'.
-blefuscu: 
-michael: 
-tops: 
-says: 
-zizi: 
-falada: 
-trotted: 
-oxen: 
+blefuscu: an island in the book gulliver's travels. blefuscu is the enemy of lilliput, the land of tiny people.
+michael: a boy's name. michael faraday was an english scientist who found how electricity and magnets work together.
+tops: the highest parts of things, like the tops of trees. tops are also toys that spin on a point.
+says: tells in words. he says yes means he tells you yes. says comes from say.
+zizi: a princess in the fairy tale the enchanted canary. a witch kept her shut up in an orange as a canary.
+falada: the talking horse in the fairy tale the goose girl. its head was nailed over a gate and it still spoke.
+trotted: moved at a trot, with quick short steps, faster than walking. the horse trotted down the road.
+oxen: more than one ox. oxen are big strong cattle used to pull plows and carts.

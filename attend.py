@@ -327,11 +327,12 @@ def wrongness(probs, Y):
 # ---------- LEARNING (11b part 3) ----------
 PATIENCE = 5    # this many 1000-step batches with no gain on unseen lines = stuck at this learning rate
 BAD_ROWS   = 8     # 13c: of each 128-guess batch, this many come from lines you graded bad
-BAD_WEIGHT = 0.1   # 13c: a "don't" counts a tenth as much as a "do", so it can't unlearn grammar wholesale
+BAD_WEIGHT = 0.3   # 13f: was 0.1 (13c), to protect grammar when every word of a bad line was blamed. 13e blames only culprits
 BAD_SURE   = 0.9   # 13c: caps the push when it was very sure of a bad word (the push grows as p/(1-p))
 LR  = 0.2   # 1.0 got stuck bouncing around 2.9 on unseen lines; 0.2 settled to 2.49
 MIN_LR = 0.01   # when stuck, halve the learning rate and keep going - but below this, stop for good
 BAD_SLACK = 0.01   # 13d: a save may cost this much unseen wrongness if it got surer of "not this"
+BAD_GAIN  = 0.001  # 13f: "less bad" must drop at least this much to count (was 0.002 - too big once bad sat near 5%)
 age = 0     # how many learning steps it has taken
 
 def gradients(X, L, Y, bad=None):
@@ -522,7 +523,7 @@ if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
             best_saved = unseen
             save()
             mark = "saved"
-        elif len(BAD_SPOTS) and bad < best_bad - 0.002 and unseen < best_unseen + BAD_SLACK:
+        elif len(BAD_SPOTS) and bad < best_bad - BAD_GAIN and unseen < best_unseen + BAD_SLACK:
             best_bad, stale = bad, 0               # 13d: same grammar, fewer bad words - worth keeping too
             save()
             mark = "saved (less bad)"

@@ -1,31 +1,31 @@
 # change the - in front of a line to g (good) or b (bad), then save. Leave the - to skip it for now. On a b line, [bracket] the bad words; [<n>] = it shouldn't stop there.
-- then he went away in the garden , and beat him all the dwarf , and the boy saw a higher searched upon forward .
-- and as they were happy for many years , lit at the back of the table with which they draw beer at the door their
-- and she can t , if you were denied when i can only succeed ?
-- note when the employer lines used to the employee equipment is involved to inform the user .
-- the two heads get out out of the other side of the chimney ,
-- the brain thinks to be over a sigh , here's an unimportant of present and it ever
-- blue wire . 16 . 0 . 4 m 2 d 0 , d .
-- do , to buy the fairy of the princess , whose
-- the king said to her , i will soon be safely inside the end of this
-- snow white paper repeated again , and hid themselves upon the table
-- the meaning of doors , however , the poor king
-- chop off or noun means to send an ordinary title , or the society of an old tape or extent of the human power ,
-- the human and in progress at the middle of a side of a greater extent of all the subject of the sun locations w .
-- the control employee requires a determining which
-- you re dreadfully fond of soup !
-- where she asked where the princess was was the eye and was to be
-- and the yellow stripe will be right name ?
-- the matter , mechanical . the materials ! said the act of the men and a certain
-- in the mill , you must be eligible , and its master .
-- the requirements of removal of equipment grounding , environment .
-- the undervoltage device closed from removal of work .
-- the yellow stripe is past ? said the reply .
-- now , said the fisherman , what you are you ? then the king is the queen .
-- the isolating devices were toward the color of wanting , or a great weight of a snake .
-- note the employer shall identify the employee which the employee are used is equivalent to prevent persons or otherwise that comply with the flanges than
-- the authorized employee who shall be used to prevent electric parts of the machine or equipment or equipment shall be attached to the device or
-- the machine is putting a separate cards .
-- the dog , however , he was , who said he to himself , and
-- the exchequer , and two , may have been much more and by the
-- the lion
+b then he went away in the garden , and beat him [all] the dwarf , and the boy saw a [higher] [searched] upon forward .
+b and as they were happy for many years , [lit] at the back of the table with which they draw beer at the door [their]
+b and she can t , if you were [denied] when i can only [succeed] ?
+b note when the employer [lines] used to the employee equipment is [involved] to inform the user .
+b the two heads get out [out] of the other side of the chimney ,
+b the brain thinks to be over a [sigh] , here's an [unimportant] of present and it [ever]
+b blue wire . 16 . 0 . 4 [m] 2 [d] 0 , [d] .
+b do , to [buy] the fairy of the princess , whose [<n>]
+b the king said to her , i will soon be safely inside the end of this [<n>]
+b snow white [paper] [repeated] again , and hid themselves upon the table
+b the meaning of [doors] , however , the poor king [<n>]
+b chop off or [noun] means to send an ordinary title , or the society of an old [tape] or extent of the human power ,
+b the human and in [progress] at the middle of a side of a greater extent of all the subject of the sun [locations] [w] .
+b the control employee requires a [determining] which [<n>]
+g you re dreadfully fond of soup !
+b where she asked where the princess was [was] the [eye] and was to be
+b and the yellow stripe will be right [name] ?
+b the matter , [mechanical] . the [materials] ! said the [act] of the men and a certain
+b in the mill , you must be [eligible] , and its master .
+b the requirements of removal of equipment grounding , [environment] .
+b the undervoltage device [closed] from removal of work .
+b the yellow stripe is [past] ? said the [reply] .
+b now , said the fisherman , what you are [you] ? then the king is the [queen] .
+b the isolating devices were [toward] the color of [wanting] , or a great weight of a [snake] .
+b note the employer shall identify the employee [which] the employee [are] used is [equivalent] to prevent persons or otherwise that comply with the [flanges] than
+b the authorized employee who shall be [used] to prevent electric parts of the machine or equipment or [equipment] shall be attached to the device or [<n>]
+b the machine is [putting] a separate [cards] .
+b the dog , however , he was , [who] said he to himself , and [<n>]
+b the exchequer , and [two] , may have been much more and by the [<n>]
+b the lion [<n>]
