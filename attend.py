@@ -123,14 +123,20 @@ def from_dictionary():
             found.add(parts[2].strip().lower())
     return found
 
-def graded_good():
-    """Every line you graded 'good' in conversations.txt. If you graded a line twice, the latest grade wins."""
+def grades():
+    """Every line you graded in conversations.txt -> True (good) / False (bad). The latest grade wins."""
     verdict = {}
     for row in load(CONVO_FILE).splitlines():
         parts = row.split("\t")                      # time <tab> who <tab> text
         if len(parts) == 3 and parts[1] in ("good", "bad"):
             verdict[parts[2]] = parts[1] == "good"
-    return {line for line, good in verdict.items() if good}
+    return verdict
+
+def graded_good():
+    return {line for line, good in grades().items() if good}
+
+def graded_bad():
+    return {line for line, good in grades().items() if not good}
 
 LINES = read_all()
 TAGS  = sorted({tag for tag, _ in LINES})
@@ -155,6 +161,14 @@ held = [zlib.crc32(" ".join(words).encode()) % HOLD_OUT == 0 for tag, words in L
 # every (line, position) it could be asked to guess. position 0 is the tag itself, so guessing starts at 1
 SPOTS      = np.array([(i, t) for i, ids in enumerate(LINE_IDS) if not held[i] for t in range(1, len(ids))])
 HELD_SPOTS = np.array([(i, t) for i, ids in enumerate(LINE_IDS) if held[i] for t in range(1, len(ids))])
+
+# 13c: lines you graded bad. They go on the END of LINE_IDS but never into SPOTS or HELD_SPOTS -
+# they're never studied as "say this". study() mixes a few into every batch as "don't say this".
+# Tagged <mine> like the good ones: it's its own voice that shouldn't sound like this.
+BAD_START = len(LINE_IDS)
+LINE_IDS += [np.array([word_id[MINE_TAG]] + [word_id.get(w, unk) for w in tokenize(l)] + [word_id[NL]])
+             for l in sorted(graded_bad()) if tokenize(l)]
+BAD_SPOTS = np.array([(i, t) for i in range(BAD_START, len(LINE_IDS)) for t in range(1, len(LINE_IDS[i]))])
 
 # ---------- MEANING + PLACE ----------
 # E: what each word means (same idea as the old brain).
@@ -279,17 +293,28 @@ def wrongness(probs, Y):
 
 # ---------- LEARNING (11b part 3) ----------
 PATIENCE = 5    # this many 1000-step batches with no gain on unseen lines = stuck at this learning rate
+BAD_ROWS   = 8     # 13c: of each 128-guess batch, this many come from lines you graded bad
+BAD_WEIGHT = 0.1   # 13c: a "don't" counts a tenth as much as a "do", so it can't unlearn grammar wholesale
+BAD_SURE   = 0.9   # 13c: caps the push when it was very sure of a bad word (the push grows as p/(1-p))
 LR  = 0.2   # 1.0 got stuck bouncing around 2.9 on unseen lines; 0.2 settled to 2.49
 MIN_LR = 0.01   # when stuck, halve the learning rate and keep going - but below this, stop for good
 age = 0     # how many learning steps it has taken
 
-def gradients(X, L, Y):
+def gradients(X, L, Y, bad=None):
     """Guess, see how wrong, then send the blame backwards through every weight - down through
-    layer 2, then layer 1, into the word meanings and places. Returns (loss, {name: blame})."""
+    layer 2, then layer 1, into the word meanings and places. Returns (loss, {name: blame}).
+    bad (13c): True for rows from lines you graded bad. Those push the other way - see below."""
     n, rows = len(X), np.arange(len(X))
+    bad = np.zeros(n, dtype=bool) if bad is None else bad
     probs, _, (z, h, x0, caches) = forward(X, L)
-    loss = wrongness(probs, Y)
-    d = probs.copy(); d[rows, Y] -= 1; d /= n
+    loss = wrongness(probs[~bad], Y[~bad])          # the number it reports is still "how wrong on good lines"
+    d = probs.copy(); d[rows, Y] -= 1               # good rows: blame that makes the right word MORE likely
+    # bad rows: blame for -log(1 - p), "how sure it was of the word you said was bad".
+    # Its blame is the good-row blame flipped and scaled by p/(1-p): if it barely expected that word
+    # (p near 0) the push is almost nothing, so common words like "the" aren't punished just for showing up.
+    p = np.minimum(probs[rows, Y], BAD_SURE)
+    d[bad] *= -BAD_WEIGHT * (p / (1 - p))[bad, None]
+    d /= n
     g = {"W2": h.T @ d, "b2": d.sum(axis=0)}
     dh = (d @ W2.T) * (1 - h ** 2)
     g["W1"], g["b1"] = z.T @ dh, dh.sum(axis=0)
@@ -312,9 +337,9 @@ def weights():
         named.update({f"{k}{i + 1}": W[k] for k in W})
     return named
 
-def learn(X, L, Y, lr):
+def learn(X, L, Y, lr, bad=None):
     global age
-    loss, g = gradients(X, L, Y)
+    loss, g = gradients(X, L, Y, bad)
     named = weights()
     for name, dW in g.items():
         named[name] -= lr * dW
@@ -322,10 +347,20 @@ def learn(X, L, Y, lr):
     return loss
 
 def study(steps, n=128):
+    nb = BAD_ROWS if len(BAD_SPOTS) else 0
     for _ in range(steps):
-        X, L, Y = batch(n)
-        loss = learn(X, L, Y, LR)
+        X, L, Y = batch(n - nb)
+        bad = np.zeros(n, dtype=bool)
+        if nb:                                     # 13c: a few "don't say this" guesses in every batch
+            Xb, Lb, Yb = batch(nb, spots=BAD_SPOTS)
+            X, L, Y = np.concatenate([X, Xb]), np.concatenate([L, Lb]), np.concatenate([Y, Yb])
+            bad[-nb:] = True
+        loss = learn(X, L, Y, LR, bad)
     return loss
+
+def sureness_of_bad(BX, BL, BY):
+    """13c: how sure it is of the words in your bad lines, on average. Should go DOWN as it learns."""
+    return float(guess(BX, BL)[0][np.arange(len(BY)), BY].mean()) if len(BY) else 0.0
 
 def healthy(loss):
     """False if the math blew up: one 'nan' (not a number) spreads through every weight it touches."""
@@ -416,6 +451,7 @@ if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
         LR = float(sys.argv[3])                    # 'study 300000 0.1' = start this run at a faster learning rate
     SX, SL, SY = batch(2000)                       # fixed spots it studies, so the numbers are comparable
     CX, CL, CY = batch(2000, spots=HELD_SPOTS, seed=0)   # fixed spots it NEVER studies - the same ones every run
+    BX, BL, BY = batch(500, spots=BAD_SPOTS, seed=0) if len(BAD_SPOTS) else batch(0)   # 13c: spots from bad lines
     if CONVERTED:
         shutil.copy(ATTN_FILE, OLD_BRAIN_FILE)    # keep the one-head brain, in case the bigger one does worse
         save()                                     # write it as an 11d brain now, so 'go back to the best save' works
@@ -424,6 +460,8 @@ if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
           f"{len(HELD_SPOTS):,} spots held back as a test.")
     last_good = wrongness(guess(SX, SL)[0], SY)
     print(f"  wrongness: studied lines {last_good:.2f}, unseen lines {wrongness(guess(CX, CL)[0], CY):.2f}")
+    print(f"  {len(LINE_IDS) - BAD_START} lines you graded bad: {BAD_ROWS} of every 128 guesses say 'not this'."
+          f" Sureness of bad words: {sureness_of_bad(BX, BL, BY):.1%}")
     best_unseen = min(best_saved, wrongness(guess(CX, CL)[0], CY))   # the number that matters - and a restart can't lower the bar
     stale = 0                                        # how many 1000-step batches since unseen last got better
     for done in range(0, total, 1000):
@@ -452,7 +490,7 @@ if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
             stale += 1
             mark = f"not saved ({stale}/{PATIENCE})"
         print(f"  studied {min(done + 1000, total):>7,}/{total:,}   wrongness: studied {now:.2f}"
-              f"  unseen {unseen:.2f}   sharpest look {w.max(axis=1).mean():.0%}   age {age:,}   {mark}")
+              f"  unseen {unseen:.2f}   bad {sureness_of_bad(BX, BL, BY):.1%}   sharpest look {w.max(axis=1).mean():.0%}   age {age:,}   {mark}")
         if stale >= PATIENCE:                      # stuck: smaller steps can still settle into a better spot
             if LR / 2 < MIN_LR:
                 print(f"  unseen hasn't improved in {PATIENCE} batches, even at learning rate {LR:g}. Stopping.")
