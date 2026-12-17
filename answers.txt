@@ -1,11 +1,11 @@
 # write what each word means after its colon, then save. I learn them when I start, or type 'answers'.
-dapplegrim: 
-tweedledum: 
-dochter: 
-brighter: 
-aladdin: 
-lays: 
-rosse: 
-bags: 
-graciosa: 
-canst: 
+dapplegrim: a clever magic horse in a fairy tale who helps a poor young man win a princess
+tweedledum: one of two fat little twin brothers, tweedledum and tweedledee, in through the looking glass
+dochter: the scottish way of saying daughter
+brighter: more bright ; giving or showing more light , or more clever
+aladdin: a poor boy in the arabian nights who finds a magic lamp with a genie inside
+lays: puts something down gently ; a hen lays an egg . a lay is also an old song or poem
+rosse: the earl of rosse , an irish astronomer who built a giant telescope and led the royal society ; he helped babbage
+bags: sacks made of cloth , paper or leather for carrying things
+graciosa: a kind princess in a fairy tale , treated cruelly by her stepmother and saved by prince percinet
+canst: an old way of saying can , used with thou : thou canst means you can
