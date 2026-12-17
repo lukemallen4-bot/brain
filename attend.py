@@ -21,7 +21,7 @@ LIBRARY_FILE  = "library.txt"
 THOUGHTS_FILE = "thoughts.txt"
 CONVO_FILE    = "conversations.txt"  # where your good/bad grades are logged
 RATE_FILE     = "rate.txt"           # 13a: thoughts waiting for a grade - edit it on your phone, like answers.txt
-RATE_HEADER   = "# change the - in front of a line to g (good) or b (bad), then save. Leave the - to skip it for now."
+RATE_HEADER   = "# change the - in front of a line to g (good) or b (bad), then save. Leave the - to skip it for now. On a b line, [bracket] the bad words; [<n>] = it shouldn't stop there."
 BOOKS_DIR     = "books"
 MIN_COUNT     = 3                    # a book word must show up this many times to earn a slot
 
@@ -165,10 +165,43 @@ HELD_SPOTS = np.array([(i, t) for i, ids in enumerate(LINE_IDS) if held[i] for t
 # 13c: lines you graded bad. They go on the END of LINE_IDS but never into SPOTS or HELD_SPOTS -
 # they're never studied as "say this". study() mixes a few into every batch as "don't say this".
 # Tagged <mine> like the good ones: it's its own voice that shouldn't sound like this.
+#
+# 13e: only the words that made a line bad get blamed - not every word in it.
+# In rate.txt, put [brackets] around the bad word(s):  b the handle of all the [yellow] before his
+# [<n>] blames stopping there:                          b when he saw the [<n>]
+# A bad line with no brackets blames every word except punctuation and the BLAME_SKIP most common words.
+# "the", "of" and "and" are almost never what made a line bad, and pushing them down fights its grammar.
+BLAME_SKIP = 100
+COMMON = set(sorted(counts, key=counts.get, reverse=True)[:BLAME_SKIP]) | set(".,!?")
+
+def marked_words(line):
+    """'the [yellow] dog [<n>]' -> (['the', 'yellow', 'dog'], [False, True, False], True)
+    re.split keeps what was inside the brackets at the odd places in its list."""
+    words, marks, ends_bad = [], [], False
+    for k, part in enumerate(re.split(r"\[([^\]]*)\]", line)):
+        if k % 2 and part.strip() == NL:
+            ends_bad = True
+            continue
+        got = tokenize(part)
+        words += got
+        marks += [k % 2 == 1] * len(got)
+    return words, marks, ends_bad
+
 BAD_START = len(LINE_IDS)
-LINE_IDS += [np.array([word_id[MINE_TAG]] + [word_id.get(w, unk) for w in tokenize(l)] + [word_id[NL]])
-             for l in sorted(graded_bad()) if tokenize(l)]
-BAD_SPOTS = np.array([(i, t) for i in range(BAD_START, len(LINE_IDS)) for t in range(1, len(LINE_IDS[i]))])
+BAD_SPOTS, BAD_MARKED = [], 0
+for l in sorted(graded_bad()):
+    words, marks, ends_bad = marked_words(l)
+    if not words:
+        continue
+    i = len(LINE_IDS)
+    LINE_IDS.append(np.array([word_id[MINE_TAG]] + [word_id.get(w, unk) for w in words] + [word_id[NL]]))
+    if any(marks) or ends_bad:                     # you said which words: blame only those
+        BAD_MARKED += 1
+        blame = [k + 1 for k, m in enumerate(marks) if m] + ([len(words) + 1] if ends_bad else [])
+    else:                                          # no brackets: skip the everyday words
+        blame = [k + 1 for k, w in enumerate(words) if w not in COMMON]
+    BAD_SPOTS += [(i, t) for t in blame]           # t = place in LINE_IDS: word k sits at k + 1, after the tag
+BAD_SPOTS = np.array(BAD_SPOTS)
 
 # ---------- MEANING + PLACE ----------
 # E: what each word means (same idea as the old brain).
@@ -461,8 +494,8 @@ if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
           f"{len(HELD_SPOTS):,} spots held back as a test.")
     last_good = wrongness(guess(SX, SL)[0], SY)
     print(f"  wrongness: studied lines {last_good:.2f}, unseen lines {wrongness(guess(CX, CL)[0], CY):.2f}")
-    print(f"  {len(LINE_IDS) - BAD_START} lines you graded bad: {BAD_ROWS} of every 128 guesses say 'not this'."
-          f" Sureness of bad words: {sureness_of_bad(BX, BL, BY):.1%}")
+    print(f"  {len(LINE_IDS) - BAD_START} lines you graded bad ({BAD_MARKED} with [brackets]), {len(BAD_SPOTS)} words blamed:"
+          f" {BAD_ROWS} of every 128 guesses say 'not this'. Sureness of bad words: {sureness_of_bad(BX, BL, BY):.1%}")
     best_unseen = min(best_saved, wrongness(guess(CX, CL)[0], CY))   # the number that matters - and a restart can't lower the bar
     best_bad = sureness_of_bad(BX, BL, BY)           # 13d: the lowest sureness of bad words so far
     stale = 0                                        # how many 1000-step batches since unseen last got better
