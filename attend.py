@@ -298,6 +298,7 @@ BAD_WEIGHT = 0.1   # 13c: a "don't" counts a tenth as much as a "do", so it can'
 BAD_SURE   = 0.9   # 13c: caps the push when it was very sure of a bad word (the push grows as p/(1-p))
 LR  = 0.2   # 1.0 got stuck bouncing around 2.9 on unseen lines; 0.2 settled to 2.49
 MIN_LR = 0.01   # when stuck, halve the learning rate and keep going - but below this, stop for good
+BAD_SLACK = 0.01   # 13d: a save may cost this much unseen wrongness if it got surer of "not this"
 age = 0     # how many learning steps it has taken
 
 def gradients(X, L, Y, bad=None):
@@ -463,6 +464,7 @@ if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
     print(f"  {len(LINE_IDS) - BAD_START} lines you graded bad: {BAD_ROWS} of every 128 guesses say 'not this'."
           f" Sureness of bad words: {sureness_of_bad(BX, BL, BY):.1%}")
     best_unseen = min(best_saved, wrongness(guess(CX, CL)[0], CY))   # the number that matters - and a restart can't lower the bar
+    best_bad = sureness_of_bad(BX, BL, BY)           # 13d: the lowest sureness of bad words so far
     stale = 0                                        # how many 1000-step batches since unseen last got better
     for done in range(0, total, 1000):
         loss = study(min(1000, total - done))
@@ -481,16 +483,21 @@ if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
         last_good = now
         probs, w = guess(CX, CL)
         unseen = wrongness(probs, CY)
+        bad = sureness_of_bad(BX, BL, BY)
         if unseen < best_unseen:                   # better on new lines: this is the brain worth keeping
-            best_unseen, stale = unseen, 0
+            best_unseen, best_bad, stale = unseen, bad, 0
             best_saved = unseen
             save()
             mark = "saved"
+        elif len(BAD_SPOTS) and bad < best_bad - 0.002 and unseen < best_unseen + BAD_SLACK:
+            best_bad, stale = bad, 0               # 13d: same grammar, fewer bad words - worth keeping too
+            save()
+            mark = "saved (less bad)"
         else:                                      # better at its homework, not at new lines: don't save it
             stale += 1
             mark = f"not saved ({stale}/{PATIENCE})"
         print(f"  studied {min(done + 1000, total):>7,}/{total:,}   wrongness: studied {now:.2f}"
-              f"  unseen {unseen:.2f}   bad {sureness_of_bad(BX, BL, BY):.1%}   sharpest look {w.max(axis=1).mean():.0%}   age {age:,}   {mark}")
+              f"  unseen {unseen:.2f}   bad {bad:.1%}   sharpest look {w.max(axis=1).mean():.0%}   age {age:,}   {mark}")
         if stale >= PATIENCE:                      # stuck: smaller steps can still settle into a better spot
             if LR / 2 < MIN_LR:
                 print(f"  unseen hasn't improved in {PATIENCE} batches, even at learning rate {LR:g}. Stopping.")
