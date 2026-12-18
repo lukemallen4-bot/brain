@@ -46,6 +46,17 @@ BOOK_TAGS = {
     "osha_training.txt":   "<osha>",        # 1910.332, .334, .335 - the rest of the work-practice rules
     "osha_equipment.txt":  "<osha>",
     "osha_ppe.txt":        "<osha>",
+    # Dec 18: 10 more books from Gutenberg (get_books2.ps1). Untagged ones default to <book>.
+    "pride_prejudice.txt": "<book>",
+    "frankenstein.txt":    "<book>",
+    "moby_dick.txt":       "<book>",
+    "treasure_island.txt": "<book>",
+    "sherlock.txt":        "<book>",
+    "dracula.txt":         "<book>",
+    "time_machine.txt":    "<book>",
+    "peter_pan.txt":       "<fairy>",       # children's fairy-tale world
+    "jungle_book.txt":     "<fairy>",
+    "wizard_oz.txt":       "<alice>",       # like Alice: a child goes somewhere strange
 }
 YOU_TAG  = "<you>"     # what you told it (library.txt, minus the dictionary meanings)
 DICT_TAG = "<dict>"    # meanings it looked up in the dictionary (also in library.txt)
