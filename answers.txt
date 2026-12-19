@@ -1,11 +1,11 @@
 # write what each word means after its colon, then save. I learn them when I start, or type 'answers'.
-sons: more than one male child of a parent
-began: started to do something, the past tense of begin
-celia: a female first name, from Latin for heavenly
-travelled: went from one place to another, the past tense of travel
-beds: plots of ground in a garden, or places to sleep
-younger: less old, the comparative of young
-brynhild: a warrior woman in Norse legend
-delicia: a Latin word meaning delight, used as a girl's name
-thames: the major river of southern England, flowing through London
-occurred: happened, took place
+darcy: 
+pequod: 
+ahab: 
+bandar: 
+helsing: 
+queequeg: 
+wendy: 
+whalemen: 
+dorothy: 
+wrapped: 
