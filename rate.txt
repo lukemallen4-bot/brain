@@ -1,31 +1,31 @@
 # change the - in front of a line to g (good) or b (bad), then save. Leave the - to skip it for now. On a b line, [bracket] the bad words; [<n>] = it shouldn't stop there.
-- the fact is a use of the machine over which are called to
-- the name became a true and a star
-- by the act of , or others or face ?
-- 6 . 3 . 7 , gray marking requirements and fittings .
-- the lion began to
-- a similar character provides the lockout or tagout device or tagout devices in accordance with7 shall have . 6 . 7 , the authorized employee
-- strike in applications , 7 motor with a physical environment panel circuit breaker listed , class cc , or control cabinets g .
-- in her the fight conduct she whispered a little girl , she said it , my dear , i knew how had it so very
-- if the crier of the ground , appeared as the dense .
-- he reeled . when he cried out the word the little tailor , and the little girl , and said , it is the best
-- the words accept a hatchet institute of a hatchet or , meaning for joy , and said the sun .
-- the more isolating devices shall be used for the protection in accordance with chapter 11 .
-- find you in it !
-- complete up to vary into a long way .
-- the widely of a single weight of bowl , or system and set the more
-- the equipment grounding protective bonding circuit type and shall be permitted to be shown on the conditions of the enclosure of the excess manufacturer's transportation
-- handsomely in the priest and when he hit the iron
-- b from the event of power operations of selection method .
-- if specific employee works or removal of energy isolating devices shall be physically than servicing or maintenance is performed .
-- and the gryphon looked up , and cried
-- then she went and took it back up another door and sat down the gate , and when they lay down on to the forest
-- i turned pains , is a fashion of the best person for the
-- real means of keeping , or pertaining to make in folk an end .
-- enter his head and , there is no sign of these i was born .
-- the lord who is the best thing ?
-- see once a particular consideration , or two or other manhood or preventing physical or the result of birds . readily .
-- the authorized employee to inform him and remove either procedure that the lockout world may be , or tagout device in the authorized employee to
-- or we shall have
-- impulse or pertaining to do any of any a bad marine or others .
-- for there is a day ? i didn t in a moment ! said the queen .
+b the fact is a use of the machine over which are called to
+b the name became a true and a star
+b by the act of , or others or face ?
+b 6 . 3 . 7 , gray marking requirements and fittings .
+b the lion began to [<n>]
+b a similar character provides the lockout or tagout device or tagout devices in accordance with7 shall have . 6 . 7 , the authorized employee
+b strike in applications , 7 motor with a physical environment panel circuit breaker listed , class cc , or control cabinets g .
+b in her the fight conduct she whispered a little girl , she said it , my dear , i knew how had it so very
+b if the crier of the ground , appeared as the dense .
+b he reeled . when he cried out the word the little tailor , and the little girl , and said , it is the best [<n>]
+b the words accept a hatchet institute of a hatchet or , meaning for joy , and said the sun .
+g the more isolating devices shall be used for the protection in accordance with chapter 11 .
+g find you in it !
+b complete up to vary into a long way .
+b the widely of a single weight of bowl , or system and set the more
+b the equipment grounding protective bonding circuit type and shall be permitted to be shown on the conditions of the enclosure of the excess manufacturer's [transportation]
+b handsomely in the priest and when he hit the iron
+b from the event of power operations of selection method .
+b if specific employee works or removal of energy isolating devices shall be [physically] [than] servicing or maintenance is performed .
+g and the gryphon looked up , and cried
+b then she went and took it back up another door and sat down [the gate] , and when they lay down [on to] the forest
+b i turned pains , is a fashion of the best person for the
+b real means of keeping , or pertaining to make in folk an end .
+b enter his head and , there is no sign of these i was born .
+g the lord who is the best thing ?
+b see once a particular consideration , or two or other manhood or preventing physical or the result of birds . readily .
+b the authorized employee to inform him and remove either procedure that the lockout [world] may be , or tagout device in the authorized employee to
+b or we shall have [<n>]
+b impulse or pertaining to do any of any a bad marine or others .
+g for there is a day ? i didn t in a moment ! said the queen .
