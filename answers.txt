@@ -1,11 +1,11 @@
 # write what each word means after its colon, then save. I learn them when I start, or type 'answers'.
-darcy: Mr. Fitzwilliam Darcy, the proud, wealthy gentleman who becomes Elizabeth Bennet's husband in Pride and Prejudice.
-pequod: The whaling ship commanded by Ahab in Moby-Dick.
-ahab: Captain of the whaling ship Pequod, obsessed with hunting the white whale Moby Dick.
-bandar: Bandar-log, the chattering monkey people in Kipling's The Jungle Book.
-helsing: Van Helsing, the Dutch professor who hunts the vampire Count Dracula.
-queequeg: The harpooner from the South Seas who becomes Ishmael's friend in Moby-Dick.
-wendy: Wendy Darling, the girl who flies to Neverland with Peter Pan and tells the Lost Boys stories.
-whalemen: Sailors who hunt whales; plural of whaleman.
-dorothy: The girl from Kansas who is carried to Oz by a cyclone in The Wizard of Oz.
-wrapped: Covered by folding something around it; past tense of wrap.
+pesth: 
+jonathan: 
+harker: 
+dogs: 
+lucy: 
+gabriel: 
+gentlemen: 
+behaviour: 
+kala: 
+travellers: 
