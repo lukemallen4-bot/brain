@@ -1,31 +1,31 @@
 # change the - in front of a line to g (good) or b (bad), then save. Leave the - to skip it for now. On a b line, [bracket] the bad words; [<n>] = it shouldn't stop there.
-- do you hear the meat , was the little way , with mr
-- but the young man was to choose a lion .
-- the third many accompanied to me , i made for the
-- the best courage , the subject of the heart of the tree , the great queen
-- continued the plural x d wire panel builder which lead to enable her to the higher
-- golden pig . his dream .
-- he was , unable to speak the wolf , or he burnwell , the little tailor
-- silent , or letter , or pertaining to see , or a , or filling threw up , or one or his weight in
-- operation of the goods is a manner , or pertaining to answer to read as if the charge of one or twisted plot .
-- the princess was a wicked
-- tired to do .
-- and thus they were called the time .
-- a good deal of that he usually swimming round , and
-- the pig asked to see my son , she answered , but i am big , said the fish , i will allow you very
-- the history of their great kingdom .
-- rest at the same time to the king .
-- later the act of that the right line farther out of dreams , to express me .
-- however , the entire plan .
-- when the king could get , and his wife , the cook scolded him , she did not care not let her stay .
-- the most good man s coming to the limbs .
-- itself a whole place to one of a state of adding harmless , or extremity .
-- d road to chapter was active with the authorized employee equipment .
-- 11 . 4 . 4 . 1 the equipment grounding protective conductor terminal shall accommodate provided e . 3 actuator results . g . ,
-- note if any means of risk 79 for the employee apron .
-- where the negative of the number of the plural of electrical power of the plural of making a
-- so he kissed his bride .
-- on the other manner of the princess , he went on her , and
-- 3 general requirements for specific purpose and electronic systems , 2005 shall be permitted .
-- the reasoning of the tables , in fact , it was a broad
-- very sleepy and tried to be alone for the charming !
+b do you hear the meat , was the little way , with mr
+b but the young man was to choose a [lion] .
+b the third many accompanied to me , i made for the
+b the best courage , the subject of the heart of the tree , the great queen
+b continued the plural x d wire panel builder which lead to enable her to the higher
+b golden pig . his dream .
+b he was , unable to speak the wolf , or he [burnwell] , the little tailor
+b silent , or letter , or pertaining to see , or a , or filling threw up , or one or his weight in
+b operation of the goods is a manner , or pertaining to answer to read as if the charge of one or twisted plot .
+b the princess was a wicked [<n>]
+b tired to do .
+b and thus they were called the [time] .
+b a good deal of that he usually [swimming] round , and
+b the pig asked to see my son , she answered , but i am big , said the fish , i will allow you very
+g the history of their great kingdom .
+g rest at the same time to the king .
+b later the act of that the right line farther out of dreams , to express me .
+b however , the entire plan .
+b when the king could get , and his wife , the cook scolded him , she did not care [not] let her stay .
+b the most good man s coming to the limbs .
+b itself a whole place to one of a state of adding harmless , or extremity .
+b d road to chapter was active with the authorized employee equipment .
+b 11 . 4 . 4 . 1 the equipment grounding protective conductor terminal shall accommodate provided e . 3 actuator results . g . ,
+b note if any means of risk 79 for the employee apron .
+b where the negative of the number of the plural of electrical power of the plural of making a
+g so he kissed his bride .
+b on the other [manner] of the princess , he went on her , and
+b 3 general requirements for specific purpose and electronic systems , 2005 shall be permitted .
+b the reasoning of the tables , in fact , it was a broad
+b very sleepy and tried to be alone for the [charming] !
