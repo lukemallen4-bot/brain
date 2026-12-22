@@ -1,11 +1,11 @@
 # write what each word means after its colon, then save. I learn them when I start, or type 'answers'.
-pesth: An older name for the Hungarian city of Pest, which joined Buda to form Budapest; Harker's route passes through it in Dracula.
-jonathan: Jonathan Harker, the young English solicitor who travels to Count Dracula's castle in Bram Stoker's Dracula.
-harker: Jonathan Harker, the young English solicitor whose journal begins Bram Stoker's Dracula.
-dogs: Plural of dog; domesticated canines.
-lucy: Lucy Westenra, Mina's friend who is attacked by Count Dracula in Bram Stoker's Dracula.
-gabriel: A given name meaning "God is my strength," borne by the archangel who announces news in the Bible.
-gentlemen: Plural of gentleman; men of good breeding or courteous men.
-behaviour: The way a person acts or conducts themselves; British spelling of behavior.
-kala: Kala Nag, the old elephant in Kipling's The Jungle Book.
-travellers: Plural of traveller; people who make journeys; British spelling of travelers.
+bagheera: 
+transferred: 
+bingley: 
+blanchette: 
+hawkins: 
+mowgli: 
+awoke: 
+toto: 
+shere: 
+lestrade: 

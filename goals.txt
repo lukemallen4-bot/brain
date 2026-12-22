@@ -9,3 +9,4 @@
 2026-12-17: today it learns what not to say
 2026-12-18: today it learns to read ten new books and answer the words it does not know
 2026-12-19: today it learns to find the bad words in a line it grades
+2026-12-21: continue to learn good sentences
