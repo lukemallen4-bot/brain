@@ -1,11 +1,11 @@
 # write what each word means after its colon, then save. I learn them when I start, or type 'answers'.
-bagheera: 
-transferred: 
-bingley: 
-blanchette: 
-hawkins: 
-mowgli: 
-awoke: 
-toto: 
-shere: 
-lestrade: 
+bagheera: The black panther who teaches Mowgli the Law of the Jungle in Kipling's The Jungle Book.
+transferred: Moved from one place, person, or owner to another.
+bingley: Mr. Charles Bingley, the wealthy, good-natured young man who rents Netherfield in Pride and Prejudice.
+blanchette: The little white goat in Alphonse Daudet's story "The Little White Goat," from Letters from My Windmill.
+hawkins: Jim Hawkins, the boy narrator of Treasure Island; also a common English surname.
+mowgli: The boy raised by wolves in Kipling's The Jungle Book.
+awoke: Past tense of awake; woke up from sleep.
+toto: Dorothy's little dog in The Wonderful Wizard of Oz.
+shere: Shere Khan, the tiger who hunts Mowgli in Kipling's The Jungle Book.
+lestrade: Inspector Lestrade, the Scotland Yard detective who works alongside Sherlock Holmes in Conan Doyle's stories.
