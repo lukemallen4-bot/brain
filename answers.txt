@@ -1,11 +1,3 @@
 # write what each word means after its colon, then save. I learn them when I start, or type 'answers'.
-honour: Respect or high regard; the British spelling of honor.
-rikki: Short for Rikki-tikki-tavi, the brave mongoose who protects a family from cobras in Kipling's story.
-simon: A common given name of Hebrew origin, meaning "he has heard."
-humpty: Humpty Dumpty, the egg in the nursery rhyme who falls off a wall.
-teddy: A teddy bear, a stuffed toy bear; also a short form of the name Edward.
-didn: A contraction of "did not," written here without its apostrophe.
-marvellous: Causing wonder or astonishment; excellent; the British spelling of marvelous.
-greatest: Superlative of great; biggest, most important, or best.
-watson: Dr. John Watson, Sherlock Holmes's companion and the narrator of Conan Doyle's stories.
-learnt: Past tense of learn; the British form of learned.
+humboldt: 
+heidelburgh: 
