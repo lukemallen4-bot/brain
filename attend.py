@@ -165,13 +165,20 @@ word_id = {w: i for i, w in enumerate(vocab)}
 unk = word_id[UNK]
 LINE_IDS = [np.array([word_id[tag]] + [word_id.get(w, unk) for w in words] + [word_id[NL]])
             for tag, words in LINES]
-# about 1 line in 50 is held back and never studied: a test it can't have memorized.
-# picked by the line's own text (not its place in the file), so it's the same lines every run
-HOLD_OUT = 50
-held = [zlib.crc32(" ".join(words).encode()) % HOLD_OUT == 0 for tag, words in LINES]
+# the unseen test is one whole book it never studies, so 'unseen' means new text, not new lines from old books.
+HOLD_TAG = "<grimm>"
+# 1 graded line in 5 is held back from training too, so 'score' can check the brain's grades on lines it never saw.
+# picked by the line's own words, so it's the same lines every run
+def graded_test(text):
+    """True for the 1-in-5 graded lines kept back as a test. text = the line as written in rate.txt"""
+    words = tokenize(text.replace("[", " ").replace("]", " "))
+    return bool(words) and zlib.crc32(" ".join(words).encode()) % 5 == 0
+held = [tag == HOLD_TAG or (tag == MINE_TAG and graded_test(" ".join(words))) for tag, words in LINES]
 # every (line, position) it could be asked to guess. position 0 is the tag itself, so guessing starts at 1
 SPOTS      = np.array([(i, t) for i, ids in enumerate(LINE_IDS) if not held[i] for t in range(1, len(ids))])
 HELD_SPOTS = np.array([(i, t) for i, ids in enumerate(LINE_IDS) if held[i] for t in range(1, len(ids))])
+# the saved 'best' is only trusted if it was scored on this same test: same book, same number of spots
+TEST_KEY = f"{HOLD_TAG}:{len(HELD_SPOTS)}"
 
 # 13c: lines you graded bad. They go on the END of LINE_IDS but never into SPOTS or HELD_SPOTS -
 # they're never studied as "say this". study() mixes a few into every batch as "don't say this".
@@ -200,9 +207,13 @@ def marked_words(line):
 
 BAD_START = len(LINE_IDS)
 BAD_SPOTS, BAD_MARKED = [], 0
+TEST_BAD = []                                  # the held-back 1-in-5 bad lines: never trained on, kept for 'score'
 for l in sorted(graded_bad()):
     words, marks, ends_bad = marked_words(l)
     if not words:
+        continue
+    if graded_test(l):
+        TEST_BAD.append(l)
         continue
     i = len(LINE_IDS)
     LINE_IDS.append(np.array([word_id[MINE_TAG]] + [word_id.get(w, unk) for w in words] + [word_id[NL]]))
@@ -443,7 +454,7 @@ def load_brain():
                 W[k] = d[f"{k}{i + 1}"].copy()
         if "lr" in d:
             LR = float(d["lr"])           # if it ever had to slow down, it stays slowed down
-        if "best" in d and int(d.get("test", -1)) == len(HELD_SPOTS):
+        if "best" in d and str(d.get("test", "")) == TEST_KEY:
             best_saved = float(d["best"]) # the score to beat - but only if it was scored on this same test
     else:                                 # a one-head brain: its guessing layer still knows the newest word
         W1[:DIM, :h_old], b1[:h_old] = d["W1"][:DIM], d["b1"]
@@ -456,7 +467,7 @@ def save():
     never catches a half-written brain."""
     tmp = ATTN_FILE + ".tmp"
     with open(tmp, "wb") as f:
-        np.savez(f, vocab=np.array(vocab), age=age, lr=LR, best=best_saved, test=len(HELD_SPOTS),
+        np.savez(f, vocab=np.array(vocab), age=age, lr=LR, best=best_saved, test=TEST_KEY,
                  **{name: W for name, W in weights().items()})
     for tries in range(10):
         try:
@@ -571,6 +582,35 @@ elif __name__ == "__main__" and sys.argv[1:2] == ["say"]:
     print(f"\nAge {age:,}, speaking as {tag}:")
     for _ in range(3):
         print("  " + say(" ".join(words), tag))
+elif __name__ == "__main__" and sys.argv[1:2] == ["score"]:
+    # step 1 of self-grading: how surprised the brain is by each line you graded, on the held-back 1-in-5 it never trained on.
+    # agreement = chance a random good line is less surprising than a random bad one (0.5 = guessing, 1.0 = perfect)
+    def surprise(words):
+        """average -log chance it gave each word of the line, guessing each word from the words before it"""
+        ids = np.array([word_id[MINE_TAG]] + [word_id.get(w, unk) for w in words] + [word_id[NL]])
+        X = np.full((len(ids) - 1, CONTEXT), word_id[PAD])
+        L = np.zeros(len(ids) - 1, dtype=int)
+        for row, k in enumerate(range(1, len(ids))):
+            seen = window(ids, k)
+            X[row, :len(seen)] = seen
+            L[row] = len(seen)
+        probs = guess(X, L)[0]
+        return -np.log(probs[np.arange(len(ids) - 1), ids[1:]] + 1e-12).mean()
+    scored = []
+    for text, good in grades().items():
+        words, _, _ = marked_words(text)
+        if words and graded_test(text):
+            scored.append((surprise(words), good))
+    good_s = [s for s, g in scored if g]
+    bad_s = [s for s, g in scored if not g]
+    print(f"\nAge {age:,}: surprise on {len(good_s)} good and {len(bad_s)} bad graded lines")
+    if good_s and bad_s:
+        print(f"  mean surprise: good {np.mean(good_s):.2f}   bad {np.mean(bad_s):.2f}")
+        agree = np.mean([1.0 if g < b else 0.5 if g == b else 0.0 for g in good_s for b in bad_s])
+        print(f"  agreement with your grades: {agree:.2f}   (0.50 = no better than a coin, 1.00 = perfect)")
+    else:
+        print("  need both good and bad graded lines to measure agreement")
+
 elif __name__ == "__main__" and sys.argv[1:2] == ["think"]:
     # 13a: say N lines into rate.txt, then walk away. You grade them later, whenever you have a minute.
     n = int(sys.argv[2]) if len(sys.argv) > 2 else 20
