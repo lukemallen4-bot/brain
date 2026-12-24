@@ -1,0 +1,52 @@
+  read aesop.txt            as <fairy>   4,014 lines
+  read alice.txt            as <alice>   1,274 lines
+  read analytical_engine.txt as <computers>  1,081 lines
+  read andersen.txt         as <fairy>   5,254 lines
+  read babbage_life.txt     as <computers> 14,096 lines
+  read blue_fairy.txt       as <fairy>  12,272 lines
+  read book.txt             as <nfpa>    2,027 lines
+  read calculating_engine.txt as <computers>    716 lines
+  read dracula.txt          as <book>   15,420 lines
+  read english_fairy.txt    as <fairy>   5,643 lines
+  read frankenstein.txt     as <book>    7,168 lines
+  read giant_brains.txt     as <computers>  4,344 lines
+  read grimm.txt            as <grimm>   3,166 lines
+  read jungle_book.txt      as <fairy>   4,906 lines
+  read looking_glass.txt    as <alice>   3,024 lines
+  read moby_dick.txt        as <book>   20,421 lines
+  read osha_electrical.txt  as <osha>      112 lines
+  read osha_equipment.txt   as <osha>       39 lines
+  read osha_loto.txt        as <osha>      194 lines
+  read osha_ppe.txt         as <osha>       22 lines
+  read osha_training.txt    as <osha>       23 lines
+  read peter_pan.txt        as <fairy>   4,681 lines
+  read pride_prejudice.txt  as <book>   12,680 lines
+  read red_fairy.txt        as <fairy>  11,268 lines
+  read sherlock.txt         as <book>   10,430 lines
+  read time_machine.txt     as <book>    3,350 lines
+  read treasure_island.txt  as <book>    6,511 lines
+  read wizard_oz.txt        as <alice>   3,731 lines
+  read library.txt          as <you>       224 lines
+  read library.txt          as <dict>    1,148 lines
+  read your good grades     as <mine>      194 lines   (skipped 16,372 ungraded thoughts)
+
+Studying 20,000 steps from age 94,000 at learning rate 0.03. 118,709 spots held back as a test.
+  wrongness: studied lines 4.73, unseen lines 4.92
+  5346 lines you graded bad (70 with [brackets]), 29141 words blamed: 8 of every 128 guesses say 'not this'. Sureness of bad words: 0.5%
+  studied   1,000/20,000   wrongness: studied 4.73  unseen 4.94   bad 0.5%   sharpest look 27%   age 95,000   not saved (1/5)
+  studied   2,000/20,000   wrongness: studied 4.73  unseen 4.96   bad 0.5%   sharpest look 27%   age 96,000   not saved (2/5)
+  studied   3,000/20,000   wrongness: studied 4.73  unseen 4.92   bad 0.5%   sharpest look 27%   age 97,000   not saved (3/5)
+  studied   4,000/20,000   wrongness: studied 4.73  unseen 4.95   bad 0.5%   sharpest look 27%   age 98,000   not saved (4/5)
+  studied   5,000/20,000   wrongness: studied 4.72  unseen 4.94   bad 0.5%   sharpest look 27%   age 99,000   not saved (5/5)
+  stuck - back to the best save (age 94,000) and slowing down to 0.015
+  studied   6,000/20,000   wrongness: studied 4.73  unseen 4.95   bad 0.5%   sharpest look 27%   age 95,000   not saved (1/5)
+  studied   7,000/20,000   wrongness: studied 4.73  unseen 4.94   bad 0.5%   sharpest look 27%   age 96,000   not saved (2/5)
+  studied   8,000/20,000   wrongness: studied 4.73  unseen 4.93   bad 0.5%   sharpest look 27%   age 97,000   not saved (3/5)
+  studied   9,000/20,000   wrongness: studied 4.73  unseen 4.94   bad 0.5%   sharpest look 27%   age 98,000   not saved (4/5)
+  studied  10,000/20,000   wrongness: studied 4.72  unseen 4.96   bad 0.5%   sharpest look 27%   age 99,000   not saved (5/5)
+  unseen hasn't improved in 5 batches, even at learning rate 0.015. Stopping.
+  kept the brain at age 94,000, unseen wrongness 4.92
+
+After: <grimm> well , said the old witch , we have got the bird s heart , but not the wishing cloak yet  ->  ?
+  looked at: wishing 18%  cloak 15%  yet 12%  but 8%  , 5%
+  guessed:   , 20%  <n> 12%  to 10%  . 7%  the 4%   (answer: ,)
