@@ -1799,3 +1799,51 @@
 2026-12-23 11:47:01	bad	less subtracted in aspect to think of the number of the government upon the
 2026-12-23 11:47:01	bad	of english voltages to the river .
 2026-12-23 11:47:01	bad	tape that and be , but a crew , to be of being
+2026-12-23 12:03:13	book	problems: A question proposed for solution; a matter stated for examination or proof; hence, a matter difficult of solution or settlement; a doubtful case; a question
+2026-12-23 12:05:26	book	desperate: Beyond hope; causing despair; extremely perilous; irretrievable; past cure, or, at least, extremely dangerous; as, a desperate disease; desperate fortune.
+2026-12-23 12:06:34	book	bells: A hollow metallic vessel, usually shaped somewhat like a cup with a flaring mouth, containing a clapper or tongue, and giving forth a ringing sound
+2026-12-23 12:08:47	book	oblique: Not erect or perpendicular; neither parallel to, nor at right angles from, the base; slanting; inclined.
+2026-12-23 12:10:32	book	bundle: A number of things bound together, as by a cord or envelope, into a mass or package convenient for handling or conveyance; a loose package;
+2026-12-23 12:12:11	book	cart: A two-wheeled vehicle for the ordinary purposes of husbandry, or for transporting bulky and heavy articles.
+2026-12-23 12:13:25	book	fearful: inclined to fear; easily frightened; without courage; timid.
+2026-12-23 12:14:05	book	searched: To look over or through, for the purpose of finding something; to examine; to explore; as, to search the city.
+2026-12-23 12:16:27	book	infinite: Unlimited or boundless, in time or space; as, infinite duration or distance.
+2026-12-23 12:17:06	book	vicinity: The quality or state of being near, or not remote; nearness; propinquity; proximity; as, the value of the estate was increased by the vicinity of
+2026-12-23 12:18:50	book	illustrations: The act of illustrating; the act of making clear and distinct; education; also, the state of being illustrated, or of being made clear and distinct.
+2026-12-23 12:21:04	book	coils: To wind cylindrically or spirally; as, to coil a rope when not in use; the snake coiled itself before springing.
+2026-12-23 12:24:21	book	ceased: To come to an end; to stop; to leave off or give over; to desist; as, the noise ceased "To cease from strife." Prov. xx.
+2026-12-23 12:25:32	book	electrically: In the manner of electricity, or by means of it; thrillingly.
+2026-12-23 12:26:13	book	flung: imp. & p. p. of Fling.
+2026-12-23 12:26:53	book	masts: The fruit of the oak and beech, or other forest trees; nuts; acorns.
+2026-12-23 12:33:55	book	geology: A treatise on the science.
+2026-12-23 12:35:19	book	rude: Characterized by roughness; umpolished; raw; lacking delicacy or refinement; coarse.
+2026-12-23 12:35:59	book	firewood: Wood for fuel.
+2026-12-23 12:39:25	book	tucked: To inclose; to put within; to press into a close place; as, to tuck a child into a bed; to tuck a book under one's
+2026-12-23 12:41:04	book	devices: (a) An emblematic design, generally consisting of one or more figures with a motto, used apart from heraldic bearings to denote the historical situation, the
+2026-12-23 12:43:22	book	examined: To test by any appropriate method; to inspect carefully with a view to discover the real character or state of; to subject to inquiry or
+2026-12-23 12:46:28	book	whispered: To speak softly, or under the breath, so as to be heard only by one near at hand; to utter words without sonant breath; to
+2026-12-23 12:47:05	book	keel: Fig.: The whole ship.
+2026-12-23 12:51:30	book	gale: A strong current of air; a wind between a stiff breeze and a hurricane.
+2026-12-23 12:55:32	book	preparations: The state of being prepared or made ready; preparedness; readiness; fitness; as, a nation in good preparation for war.
+2026-12-23 12:57:42	book	spouting: To throw out forcibly and abudantly, as liquids through an office or a pipe; to eject in a jet; as, an elephant spouts water from
+2026-12-23 12:59:23	book	circumstance: An event; a fact; a particular incident.
+2026-12-23 13:01:33	book	sentry: Guard; watch, as by a sentinel.
+2026-12-23 13:02:13	book	problem: A question proposed for solution; a matter stated for examination or proof; hence, a matter difficult of solution or settlement; a doubtful case; a question
+2026-12-23 13:03:20	book	sorry: Grieved for the loss of some good; pained for some evil; feeling regret; -- now generally used to express light grief or affliction, but formerly
+2026-12-23 13:05:30	book	proceeded: To move, pass, or go forward or onward; to advance; to continue or renew motion begun; as, to proceed on a journey.
+2026-12-23 13:08:46	book	silence: The state of being silent; entire absence of sound or noise; absolute stillness.
+2026-12-23 13:11:34	book	wretched: A miserable person; one profoundly unhappy.
+2026-12-23 13:13:11	book	blazing: Burning with a blaze; as, a blazing fire; blazing torches.
+2026-12-23 13:15:52	book	signature: Especially, the name of any person, written with his own hand, employed to signify that the writing which precedes accords with his wishes or intentions;
+2026-12-23 13:18:30	book	objections: The act of objecting; as, to prevent agreement, or action, by objection.
+2026-12-23 13:21:12	book	gear: Clothing; garments; ornaments.
+2026-12-23 13:24:29	book	tragic: Of or pertaining to tragedy; of the nature or character of tragedy; as, a tragic poem; a tragic play or representation.
+2026-12-23 13:26:12	book	sank: imp. of Sink.
+2026-12-23 13:27:51	book	results: To come out, or have an issue; to terminate; to have consequences; -- followed by in; as, this measure will result in good or in
+2026-12-23 13:28:27	book	horn: A hard, projecting, and usually pointed organ, growing upon the heads of certain animals, esp. of the ruminants, as cattle, goats, and the like.
+2026-12-23 13:30:04	book	realize: To acquire as an actual possession; to obtain as the result of plans and efforts; to gain; to get; as, to realize large profits from
+2026-12-23 13:30:42	book	mine: Also, in the old style, used attributively, instead of my, before a noun beginning with a vowel.
+2026-12-23 13:31:17	book	dropt: imp. & p. p. of Drop, v. G. Eliot.
+2026-12-23 13:33:33	book	waters: The fluid which descends from the clouds in rain, and which forms rivers, lakes, seas, etc.
+2026-12-23 13:35:13	book	meet: To assemble together; to congregate; as, Congress meets on the first Monday of December.
+2026-12-23 13:36:20	book	bloody: Containing or resembling blood; of the nature of blood; as, bloody excretions; bloody sweat.

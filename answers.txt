@@ -1,3 +1,11 @@
 # write what each word means after its colon, then save. I learn them when I start, or type 'answers'.
 humboldt: 
 heidelburgh: 
+dearest: 
+swandam: 
+neighbours: 
+petted: 
+linn: 
+begged: 
+nearest: 
+favoured: 
