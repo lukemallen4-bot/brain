@@ -12,7 +12,7 @@ if ($running) {
 
 # 13a: fresh thoughts for you to grade on your phone (rate.txt), pushed with everything else
 Write-Host "`n=== New thoughts to grade ===" -ForegroundColor Cyan
-python attend.py think 0300
+python attend.py think 1000
 
 Write-Host "`n=== What changed ===" -ForegroundColor Cyan
 git status --short
