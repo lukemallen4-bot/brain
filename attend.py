@@ -15,7 +15,7 @@ import time
 import zlib
 import numpy as np
 
-ATTN_FILE     = "brain_attn.npz"     # the new brain's own file. mind.py's brain_words.npz is never touched
+ATTN_FILE     = os.environ.get("BRAIN_FILE", "brain_attn.npz")   # the new brain's own file (BRAIN_FILE=... tries a second brain). mind.py's brain_words.npz is never touched
 OLD_BRAIN_FILE = "brain_attn_1head.npz"  # 11d: copy of the one-head brain, saved once when it grows
 LIBRARY_FILE  = "library.txt"
 THOUGHTS_FILE = "thoughts.txt"
@@ -403,10 +403,36 @@ def learn(X, L, Y, lr, bad=None):
     age += 1
     return loss
 
+GRADED_STUDY = False   # 'study N LR graded': train mostly on your good lines, save on agreement with your grades
+GOOD_SPOTS = np.array([(i, t) for i in range(BAD_START) if LINES[i][0] == MINE_TAG and not held[i]
+                       for t in range(1, len(LINE_IDS[i]))]).reshape(-1, 2)
+
+def graded_agreement():
+    """Agreement with your grades on the held-back 1-in-5 graded lines (1.0 = perfect). Same test as 'score'."""
+    rows, goods = [], []
+    for text, good in grades().items():
+        words, _, _ = marked_words(text)
+        if words and graded_test(text):
+            ids = np.array([word_id[MINE_TAG]] + [word_id.get(w, unk) for w in words] + [word_id[NL]])
+            for k in range(1, len(ids)):
+                rows.append((ids, k))
+            goods.append((good, len(rows) - (len(ids) - 1), len(rows)))
+    X = np.full((len(rows), CONTEXT), word_id[PAD]); L = np.zeros(len(rows), dtype=int); Y = np.zeros(len(rows), dtype=int)
+    for r, (ids, k) in enumerate(rows):
+        seen = window(ids, k); X[r, :len(seen)] = seen; L[r] = len(seen); Y[r] = ids[k]
+    s = np.concatenate([-np.log(guess(X[a:a + 1000], L[a:a + 1000])[0][np.arange(len(Y[a:a + 1000])), Y[a:a + 1000]] + 1e-12)
+                        for a in range(0, len(Y), 1000)])   # in chunks: a full-size probability table is too big for memory
+    per = [(g, s[a:b].mean()) for g, a, b in goods]
+    good_s = [x for g, x in per if g]; bad_s = [x for g, x in per if not g]
+    return float(np.mean([1.0 if g < b else 0.5 if g == b else 0.0 for g in good_s for b in bad_s])) if good_s and bad_s else 0.0
+
 def study(steps, n=128):
     nb = BAD_ROWS if len(BAD_SPOTS) else 0
     for _ in range(steps):
-        X, L, Y = batch(n - nb)
+        X, L, Y = batch(n - nb) if not GRADED_STUDY or not len(GOOD_SPOTS) else batch(n - nb - (n - nb) // 2)
+        if GRADED_STUDY and len(GOOD_SPOTS):           # half the batch is your good lines, the rest keeps the English
+            Xg, Lg, Yg = batch((n - nb) // 2, spots=GOOD_SPOTS)
+            X, L, Y = np.concatenate([X, Xg]), np.concatenate([L, Lg]), np.concatenate([Y, Yg])
         bad = np.zeros(n, dtype=bool)
         if nb:                                     # 13c: a few "don't say this" guesses in every batch
             Xb, Lb, Yb = batch(nb, spots=BAD_SPOTS)
@@ -504,8 +530,10 @@ def say(start, tag=MINE_TAG, max_words=25, temperature=TEMPERATURE):
 # ---------- SHOW WHAT WE BUILT ----------
 if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
     total = int(sys.argv[2]) if len(sys.argv) > 2 else 1000
-    if len(sys.argv) > 3:
-        LR = float(sys.argv[3])                    # 'study 300000 0.1' = start this run at a faster learning rate
+    GRADED_STUDY = "graded" in sys.argv[3:]        # 'study 2000 0.03 graded': judge saves by agreement with your grades
+    nums = [a for a in sys.argv[3:] if a != "graded"]
+    if nums:
+        LR = float(nums[0])                        # 'study 300000 0.1' = start this run at a faster learning rate
     SX, SL, SY = batch(2000)                       # fixed spots it studies, so the numbers are comparable
     CX, CL, CY = batch(2000, spots=HELD_SPOTS, seed=0)   # fixed spots it NEVER studies - the same ones every run
     BX, BL, BY = batch(500, spots=BAD_SPOTS, seed=0) if len(BAD_SPOTS) else batch(0)   # 13c: spots from bad lines
@@ -519,7 +547,7 @@ if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
     print(f"  wrongness: studied lines {last_good:.2f}, unseen lines {wrongness(guess(CX, CL)[0], CY):.2f}")
     print(f"  {len(LINE_IDS) - BAD_START} lines you graded bad ({BAD_MARKED} with [brackets]), {len(BAD_SPOTS)} words blamed:"
           f" {BAD_ROWS} of every 128 guesses say 'not this'. Sureness of bad words: {sureness_of_bad(BX, BL, BY):.1%}")
-    best_unseen = min(best_saved, wrongness(guess(CX, CL)[0], CY))   # the number that matters - and a restart can't lower the bar
+    best_unseen = (1 - graded_agreement()) if GRADED_STUDY else min(best_saved, wrongness(guess(CX, CL)[0], CY))   # the number that matters - and a restart can't lower the bar
     best_bad = sureness_of_bad(BX, BL, BY)           # 13d: the lowest sureness of bad words so far
     stale = 0                                        # how many 1000-step batches since unseen last got better
     for done in range(0, total, 1000):
@@ -538,7 +566,7 @@ if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
             continue
         last_good = now
         probs, w = guess(CX, CL)
-        unseen = wrongness(probs, CY)
+        unseen = (1 - graded_agreement()) if GRADED_STUDY else wrongness(probs, CY)
         bad = sureness_of_bad(BX, BL, BY)
         if unseen < best_unseen:                   # better on new lines: this is the brain worth keeping
             best_unseen, best_bad, stale = unseen, bad, 0
