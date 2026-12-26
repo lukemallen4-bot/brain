@@ -61,6 +61,13 @@ BOOK_TAGS = {
 YOU_TAG  = "<you>"     # what you told it (library.txt, minus the dictionary meanings)
 DICT_TAG = "<dict>"    # meanings it looked up in the dictionary (also in library.txt)
 MINE_TAG = "<mine>"    # its own thoughts - only the ones you graded good
+# 14: part of speech. tags.txt (made by tag_rows.py with spaCy) gives each word of a graded line its tag.
+TAGS_FILE  = "tags.txt"
+TAG_SET    = ["ADJ", "ADP", "ADV", "AUX", "CCONJ", "DET", "INTJ", "NOUN", "NUM", "PART", "PRON",
+              "PROPN", "PUNCT", "SCONJ", "SYM", "VERB", "X"]
+TAG_ID     = {t: i for i, t in enumerate(TAG_SET)}
+NPOS       = len(TAG_SET)
+TAG_WEIGHT = 0.5   # how hard the part-of-speech blame pushes, next to the word blame
 
 CONTEXT = 24      # how many words it can look back at (the old brain: 6)
 DIM     = 32      # size of each word's meaning vector - matches the saved brain (64 would need its own grow step)
@@ -205,6 +212,24 @@ def marked_words(line):
         marks += [k % 2 == 1] * len(got)
     return words, marks, ends_bad
 
+def load_pos_tags():
+    """tags.txt -> {lowercase words of the row: its tags}. Keyed by content, so a row with no tag is simply skipped."""
+    out = {}
+    for row in load(TAGS_FILE).splitlines():
+        parts = row.split("\t")
+        if len(parts) == 4 and parts[3]:
+            out[tuple(marked_words(parts[2])[0])] = parts[3].split()
+    return out
+TAG_OF = load_pos_tags()
+
+def pos_for(words):
+    """Part of speech for each slot of a line: -1 for the tag slot, the <n> end, and any word with no tag."""
+    tags = TAG_OF.get(tuple(words))
+    if tags and len(tags) == len(words):
+        return np.array([-1] + [TAG_ID.get(t, -1) for t in tags] + [-1])
+    return np.full(len(words) + 2, -1)
+POS_LINE = [pos_for(words) for _, words in LINES]
+
 BAD_START = len(LINE_IDS)
 BAD_SPOTS, BAD_MARKED = [], 0
 TEST_BAD = []                                  # the held-back 1-in-5 bad lines: never trained on, kept for 'score'
@@ -217,6 +242,7 @@ for l in sorted(graded_bad()):
         continue
     i = len(LINE_IDS)
     LINE_IDS.append(np.array([word_id[MINE_TAG]] + [word_id.get(w, unk) for w in words] + [word_id[NL]]))
+    POS_LINE.append(pos_for(words))
     if any(marks) or ends_bad:                     # you said which words: blame only those
         BAD_MARKED += 1
         blame = [k + 1 for k, m in enumerate(marks) if m] + ([len(words) + 1] if ends_bad else [])
@@ -241,19 +267,21 @@ def window(ids, t):
     return seen
 
 def batch(n, spots=None, seed=None):
-    """n random guessing spots -> X (n, CONTEXT) word ids padded with PAD, L how many are real, Y the answer.
+    """n random guessing spots -> X (n, CONTEXT) word ids padded with PAD, L how many are real, Y the answer, T its part of speech (-1 = none).
     Studies from SPOTS; pass spots=HELD_SPOTS to test on lines it never studies."""
     spots = SPOTS if spots is None else spots
     r = rng if seed is None else np.random.default_rng(seed)   # a seed = the exact same spots every run
     X = np.full((n, CONTEXT), word_id[PAD])
     L = np.zeros(n, dtype=int)
     Y = np.zeros(n, dtype=int)
+    T = np.full(n, -1)
     for row, (i, t) in enumerate(spots[r.integers(len(spots), size=n)]):
         seen = window(LINE_IDS[i], t)
         X[row, :len(seen)] = seen
         L[row] = len(seen)
         Y[row] = LINE_IDS[i][t]
-    return X, L, Y
+        T[row] = POS_LINE[i][t]
+    return X, L, Y, T
 
 def embed(X):
     """word meaning + place in line. This sum is what attention will look at in 11b."""
@@ -325,6 +353,8 @@ W1 = rng.normal(0, 0.1, (DIM + DIM, HIDDEN))    # newest word + what it noticed 
 b1 = np.zeros(HIDDEN)
 W2 = rng.normal(0, 0.1, (HIDDEN, len(vocab)))   # hidden -> one score per word it knows
 b2 = np.zeros(len(vocab))
+W3 = rng.normal(0, 0.1, (HIDDEN, NPOS))   # 14: hidden -> one score per part of speech (the tag head)
+b3 = np.zeros(NPOS)
 
 def forward(X, L):
     noticed, look, (x0, caches) = attend(X, L)
@@ -334,12 +364,15 @@ def forward(X, L):
     scores = h @ W2 + b2
     probs = np.exp(scores - scores.max(axis=1, keepdims=True))   # softmax again: scores -> chances
     probs /= probs.sum(axis=1, keepdims=True)
-    return probs, look, (z, h, x0, caches)
+    tscores = h @ W3 + b3                                            # 14: the part of speech of the word being guessed
+    tprobs = np.exp(tscores - tscores.max(axis=1, keepdims=True))
+    tprobs /= tprobs.sum(axis=1, keepdims=True)
+    return probs, look, (z, h, x0, caches), tprobs
 
 def guess(X, L):
     """Newest word + what attention noticed -> hidden layer -> a chance for every word in its vocab.
     Returns probs (n, vocab) and where the newest word looked (n, CONTEXT), averaged over the heads."""
-    probs, look, _ = forward(X, L)
+    probs, look, _, _ = forward(X, L)
     return probs, look.mean(axis=1)
 
 def wrongness(probs, Y):
@@ -357,13 +390,14 @@ BAD_SLACK = 0.01   # 13d: a save may cost this much unseen wrongness if it got s
 BAD_GAIN  = 0.001  # 13f: "less bad" must drop at least this much to count (was 0.002 - too big once bad sat near 5%)
 age = 0     # how many learning steps it has taken
 
-def gradients(X, L, Y, bad=None):
+def gradients(X, L, Y, bad=None, T=None):
     """Guess, see how wrong, then send the blame backwards through every weight - down through
     layer 2, then layer 1, into the word meanings and places. Returns (loss, {name: blame}).
     bad (13c): True for rows from lines you graded bad. Those push the other way - see below."""
     n, rows = len(X), np.arange(len(X))
     bad = np.zeros(n, dtype=bool) if bad is None else bad
-    probs, _, (z, h, x0, caches) = forward(X, L)
+    probs, _, (z, h, x0, caches), tprobs = forward(X, L)
+    T = np.full(n, -1) if T is None else T          # -1 = no part of speech known: no tag blame for that row
     loss = wrongness(probs[~bad], Y[~bad])          # the number it reports is still "how wrong on good lines"
     d = probs.copy(); d[rows, Y] -= 1               # good rows: blame that makes the right word MORE likely
     # bad rows: blame for -log(1 - p), "how sure it was of the word you said was bad".
@@ -372,8 +406,12 @@ def gradients(X, L, Y, bad=None):
     p = np.minimum(probs[rows, Y], BAD_SURE)
     d[bad] *= -BAD_WEIGHT * (p / (1 - p))[bad, None]
     d /= n
-    g = {"W2": h.T @ d, "b2": d.sum(axis=0)}
-    dh = (d @ W2.T) * (1 - h ** 2)
+    has = T >= 0
+    dt = tprobs.copy(); dt[rows, np.maximum(T, 0)] -= 1   # blame that makes the right part of speech more likely
+    dt[~has] = 0
+    dt *= TAG_WEIGHT / n
+    g = {"W2": h.T @ d, "b2": d.sum(axis=0), "W3": h.T @ dt, "b3": dt.sum(axis=0)}
+    dh = (d @ W2.T + dt @ W3.T) * (1 - h ** 2)
     g["W1"], g["b1"] = z.T @ dh, dh.sum(axis=0)
     dz = dh @ W1.T
     dx = np.zeros_like(x0)
@@ -389,14 +427,14 @@ def gradients(X, L, Y, bad=None):
 
 def weights():
     """Every weight by name - the same names used in the save file."""
-    named = {"E": E, "P": P, "W1": W1, "b1": b1, "W2": W2, "b2": b2}
+    named = {"E": E, "P": P, "W1": W1, "b1": b1, "W2": W2, "b2": b2, "W3": W3, "b3": b3}
     for i, W in enumerate(LAYER):
         named.update({f"{k}{i + 1}": W[k] for k in W})
     return named
 
-def learn(X, L, Y, lr, bad=None):
+def learn(X, L, Y, lr, bad=None, T=None):
     global age
-    loss, g = gradients(X, L, Y, bad)
+    loss, g = gradients(X, L, Y, bad, T)
     named = weights()
     for name, dW in g.items():
         named[name] -= lr * dW
@@ -429,21 +467,29 @@ def graded_agreement():
 def study(steps, n=128):
     nb = BAD_ROWS if len(BAD_SPOTS) else 0
     for _ in range(steps):
-        X, L, Y = batch(n - nb) if not GRADED_STUDY or not len(GOOD_SPOTS) else batch(n - nb - (n - nb) // 2)
+        X, L, Y, T = batch(n - nb) if not GRADED_STUDY or not len(GOOD_SPOTS) else batch(n - nb - (n - nb) // 2)
         if GRADED_STUDY and len(GOOD_SPOTS):           # half the batch is your good lines, the rest keeps the English
-            Xg, Lg, Yg = batch((n - nb) // 2, spots=GOOD_SPOTS)
-            X, L, Y = np.concatenate([X, Xg]), np.concatenate([L, Lg]), np.concatenate([Y, Yg])
+            Xg, Lg, Yg, Tg = batch((n - nb) // 2, spots=GOOD_SPOTS)
+            X, L, Y, T = np.concatenate([X, Xg]), np.concatenate([L, Lg]), np.concatenate([Y, Yg]), np.concatenate([T, Tg])
         bad = np.zeros(n, dtype=bool)
         if nb:                                     # 13c: a few "don't say this" guesses in every batch
-            Xb, Lb, Yb = batch(nb, spots=BAD_SPOTS)
-            X, L, Y = np.concatenate([X, Xb]), np.concatenate([L, Lb]), np.concatenate([Y, Yb])
+            Xb, Lb, Yb, Tb = batch(nb, spots=BAD_SPOTS)
+            X, L, Y, T = np.concatenate([X, Xb]), np.concatenate([L, Lb]), np.concatenate([Y, Yb]), np.concatenate([T, Tb])
             bad[-nb:] = True
-        loss = learn(X, L, Y, LR, bad)
+        loss = learn(X, L, Y, LR, bad, T)
     return loss
 
 def sureness_of_bad(BX, BL, BY):
     """13c: how sure it is of the words in your bad lines, on average. Should go DOWN as it learns."""
     return float(guess(BX, BL)[0][np.arange(len(BY)), BY].mean()) if len(BY) else 0.0
+
+def tag_accuracy(X, L, T):
+    """14: how often the tag head names the right part of speech, on guessed words that have a tag."""
+    has = T >= 0
+    if not has.any():
+        return 0.0
+    tp = forward(X[has], L[has])[3]
+    return float((tp.argmax(axis=1) == T[has]).mean())
 
 def healthy(loss):
     """False if the math blew up: one 'nan' (not a number) spreads through every weight it touches."""
@@ -472,6 +518,8 @@ def load_brain():
     W2[h_old:, :] = 0                     # new neurons start with zero say, so the brain guesses exactly as before
     P = d["P"].copy()
     age = int(d["age"])
+    if "W3" in d and d["W3"].shape == W3.shape:   # 14: brains saved before the tag head start it fresh
+        W3[:] = d["W3"]; b3[:] = d["b3"]
     if "Wq1" in d:                  # an 11d brain: everything carries over
         W1[:, :h_old] = d["W1"]           # old neurons keep what they learned
         b1[:h_old] = d["b1"]              # new columns keep their fresh random start from the top
@@ -534,9 +582,9 @@ if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
     nums = [a for a in sys.argv[3:] if a not in ("graded", "ungraded")]
     if nums:
         LR = float(nums[0])                        # 'study 300000 0.1' = start this run at a faster learning rate
-    SX, SL, SY = batch(2000)                       # fixed spots it studies, so the numbers are comparable
-    CX, CL, CY = batch(2000, spots=HELD_SPOTS, seed=0)   # fixed spots it NEVER studies - the same ones every run
-    BX, BL, BY = batch(500, spots=BAD_SPOTS, seed=0) if len(BAD_SPOTS) else batch(0)   # 13c: spots from bad lines
+    SX, SL, SY, _ = batch(2000)                       # fixed spots it studies, so the numbers are comparable
+    CX, CL, CY, CT = batch(2000, spots=HELD_SPOTS, seed=0)   # fixed spots it NEVER studies - the same ones every run
+    BX, BL, BY, _ = batch(500, spots=BAD_SPOTS, seed=0) if len(BAD_SPOTS) else batch(0)   # 13c: spots from bad lines
     if CONVERTED:
         shutil.copy(ATTN_FILE, OLD_BRAIN_FILE)    # keep the one-head brain, in case the bigger one does worse
         save()                                     # write it as an 11d brain now, so 'go back to the best save' works
@@ -580,8 +628,9 @@ if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
         else:                                      # better at its homework, not at new lines: don't save it
             stale += 1
             mark = f"not saved ({stale}/{PATIENCE})"
+        tacc = tag_accuracy(CX, CL, CT)
         print(f"  studied {min(done + 1000, total):>7,}/{total:,}   wrongness: studied {now:.2f}"
-              f"  unseen {unseen:.2f}   bad {bad:.1%}   sharpest look {w.max(axis=1).mean():.0%}   age {age:,}   {mark}")
+              f"  unseen {unseen:.2f}   bad {bad:.1%}   sharpest look {w.max(axis=1).mean():.0%}   tags {tacc:.0%}   age {age:,}   {mark}")
         if stale >= PATIENCE:                      # stuck: smaller steps can still settle into a better spot
             if LR / 2 < MIN_LR:
                 print(f"  unseen hasn't improved in {PATIENCE} batches, even at learning rate {LR:g}. Stopping.")
@@ -676,9 +725,9 @@ elif __name__ == "__main__":
           f"{(lengths > CONTEXT).mean():.0%} longer than the new {CONTEXT}.")
 
     # one example guess, laid out the way the attention head will see it
-    X, L, Y = batch(1)
+    X, L, Y, _ = batch(1)
     while L[0] < 12:                     # pick one deep enough into a line to be interesting
-        X, L, Y = batch(1)
+        X, L, Y, _ = batch(1)
     seen = [vocab[k] for k in X[0, :L[0]]]
     print(f"\nExample: after these {L[0]} words it must guess '{vocab[Y[0]]}':")
     print("  " + " ".join(f"{p}:{w}" for p, w in enumerate(seen)))
@@ -699,7 +748,7 @@ elif __name__ == "__main__":
     top = np.argsort(-probs[0])[:5]
     print(f"\nguess() for the next word (right answer '{vocab[Y[0]]}'):  "
           + "  ".join(f"{vocab[k]} {probs[0, k]:.2%}" for k in top))
-    BX, BL, BY = batch(512)
+    BX, BL, BY, _ = batch(512)
     print(f"wrongness on 512 random spots: {wrongness(guess(BX, BL)[0], BY):.2f}   "
           f"(pure coin-flip over {len(vocab):,} words would be {np.log(len(vocab)):.2f})")
 
