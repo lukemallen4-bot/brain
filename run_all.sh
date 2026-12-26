@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
 # One command: file the graded lines, study, then score. The script exits when the last step is done.
-# usage: bash run_all.sh [steps]     (default 20000)
+# usage: bash run_all.sh [steps] [learning rate]     (defaults 20000 and the saved rate)
 set -e
 STEPS=${1:-20000}
+RATE=${2:-}
 python3 attend.py grades
-python3 attend.py study "$STEPS"
+if [ -n "$RATE" ]; then
+  python3 attend.py study "$STEPS" "$RATE"
+else
+  python3 attend.py study "$STEPS"
+fi
 python3 attend.py score
 echo "run_all finished"

@@ -9,6 +9,10 @@ on:
         description: "study steps (20000 takes roughly two hours)"
         required: false
         default: "20000"
+      rate:
+        description: "starting learning rate (0.05 restarts a stalled brain; blank = the saved rate)"
+        required: false
+        default: "0.05"
 
 # only one study at a time, so two runs can't overwrite each other's brain
 concurrency:
@@ -33,7 +37,7 @@ jobs:
         run: pip install numpy
 
       - name: Grades, study, score
-        run: bash run_all.sh "${{ inputs.steps }}"
+        run: bash run_all.sh "${{ inputs.steps }}" "${{ inputs.rate }}"
 
       - name: Save the new brain and grades
         run: |
@@ -43,6 +47,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "nothing new to save"
           else
-            git commit -m "Study run (${{ inputs.steps }} steps)"
+            git commit -m "Study run (${{ inputs.steps }} steps, rate ${{ inputs.rate }})"
             git push
           fi
