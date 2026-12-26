@@ -68,6 +68,14 @@ TAG_SET    = ["ADJ", "ADP", "ADV", "AUX", "CCONJ", "DET", "INTJ", "NOUN", "NUM",
 TAG_ID     = {t: i for i, t in enumerate(TAG_SET)}
 NPOS       = len(TAG_SET)
 TAG_WEIGHT = 0.5   # how hard the part-of-speech blame pushes, next to the word blame
+# 15: synthetic bad lines (synthetic_bad.txt, made by make_synth.py): good lines and book sentences with two
+# neighbouring words swapped and bracketed. Off unless USE_SYNTH=1, so the default study is unchanged.
+SYNTH_FILE = "synthetic_bad.txt"
+USE_SYNTH  = os.environ.get("USE_SYNTH") == "1"
+# 15b: synthetic good lines (synthetic_good.txt): the unswapped originals of the book-based bad lines.
+# Trained as your good voice (<mine>). Off unless USE_SYNTH_GOOD=1. Never used for scoring: score and the unseen test read only your grades.
+SYNTH_GOOD_FILE = "synthetic_good.txt"
+USE_SYNTH_GOOD  = os.environ.get("USE_SYNTH_GOOD") == "1"
 
 CONTEXT = 24      # how many words it can look back at (the old brain: 6)
 DIM     = 32      # size of each word's meaning vector - matches the saved brain (64 would need its own grow step)
@@ -129,6 +137,11 @@ def read_all():
     lines += got
     print(f"  read {'your good grades':<20} as {MINE_TAG:<8} {len(got):>6,} lines"
           f"   (skipped {len(load(THOUGHTS_FILE).splitlines()):,} ungraded thoughts)")
+    if USE_SYNTH_GOOD:
+        syn = [(MINE_TAG, tokenize(r.split("\t")[2])) for r in load(SYNTH_GOOD_FILE).splitlines()
+               if len(r.split("\t")) == 3 and tokenize(r.split("\t")[2])]
+        lines += syn
+        print(f"  read {SYNTH_GOOD_FILE:<20} as {MINE_TAG:<8} {len(syn):>6,} lines   (USE_SYNTH_GOOD=1)")
     return lines
 
 def from_dictionary():
@@ -222,6 +235,18 @@ def load_pos_tags():
     return out
 TAG_OF = load_pos_tags()
 
+def synth_bad_lines():
+    """15: the synthetic bad lines, if USE_SYNTH=1. Each is 'time<TAB>who<TAB>text' like conversations.txt."""
+    if not USE_SYNTH:
+        return []
+    out = []
+    for row in load(SYNTH_FILE).splitlines():
+        parts = row.split("\t")
+        if len(parts) == 3 and parts[2].strip():
+            out.append(parts[2])
+    print(f"  read {SYNTH_FILE:<20} as bad      {len(out):>6,} lines   (USE_SYNTH=1)")
+    return out
+
 def pos_for(words):
     """Part of speech for each slot of a line: -1 for the tag slot, the <n> end, and any word with no tag."""
     tags = TAG_OF.get(tuple(words))
@@ -233,7 +258,7 @@ POS_LINE = [pos_for(words) for _, words in LINES]
 BAD_START = len(LINE_IDS)
 BAD_SPOTS, BAD_MARKED = [], 0
 TEST_BAD = []                                  # the held-back 1-in-5 bad lines: never trained on, kept for 'score'
-for l in sorted(graded_bad()):
+for l in sorted(graded_bad()) + sorted(synth_bad_lines()):
     words, marks, ends_bad = marked_words(l)
     if not words:
         continue
