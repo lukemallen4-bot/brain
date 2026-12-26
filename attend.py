@@ -530,8 +530,8 @@ def say(start, tag=MINE_TAG, max_words=25, temperature=TEMPERATURE):
 # ---------- SHOW WHAT WE BUILT ----------
 if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
     total = int(sys.argv[2]) if len(sys.argv) > 2 else 1000
-    GRADED_STUDY = "graded" in sys.argv[3:]        # 'study 2000 0.03 graded': judge saves by agreement with your grades
-    nums = [a for a in sys.argv[3:] if a != "graded"]
+    GRADED_STUDY = "ungraded" not in sys.argv[3:]   # graded is the default: saves and stops follow your grades; "ungraded" restores the Grimm test
+    nums = [a for a in sys.argv[3:] if a not in ("graded", "ungraded")]
     if nums:
         LR = float(nums[0])                        # 'study 300000 0.1' = start this run at a faster learning rate
     SX, SL, SY = batch(2000)                       # fixed spots it studies, so the numbers are comparable
