@@ -12202,3 +12202,503 @@
 2026-12-26 09:56:37	bad	the queen [started] to a very pretty good wife again .	DET NOUN VERB ADP DET ADV ADV ADJ NOUN ADV PUNCT
 2026-12-26 09:56:37	bad	number of the [equation] of the machine for the cause of the fire , and the being made to be intended to the machine .	NOUN ADP DET NOUN ADP DET NOUN ADP DET NOUN ADP DET NOUN PUNCT CCONJ DET AUX VERB PART AUX VERB ADP DET NOUN PUNCT
 2026-12-26 09:56:37	good	he thought of his daughter .	PRON VERB ADP PRON NOUN PUNCT
+2026-12-26 14:34:06	bad	i saw a [man] that i must be willing a man , and i will go home in the way	PRON VERB DET NOUN PRON PRON AUX AUX ADJ DET NOUN PUNCT CCONJ PRON AUX VERB ADV ADP DET NOUN
+2026-12-26 14:34:06	good	prince , who was sure she might speak for you .	PROPN PUNCT PRON AUX ADJ PRON AUX VERB ADP PRON PUNCT
+2026-12-26 14:34:06	bad	table with the wife or other , without [connexion] to the rest , or designated , and a working a sharp horse from every form	NOUN ADP DET NOUN CCONJ ADJ PUNCT ADP NOUN ADP DET NOUN PUNCT CCONJ VERB PUNCT CCONJ DET VERB DET ADJ NOUN ADP DET NOUN
+2026-12-26 14:34:06	bad	[intuition] the good man in the mountain . 1 . it is a sharp matter or taken from a cave or to be a large	NOUN DET ADJ NOUN ADP DET NOUN PUNCT X PUNCT PRON AUX DET ADJ NOUN CCONJ VERB ADP DET NOUN CCONJ PART AUX DET ADJ
+2026-12-26 14:34:06	bad	a [energized] provided , ip equipment shall be mounted in the following employee does not exceed the following or provided that such use the protection	DET ADJ VERB PUNCT NOUN NOUN AUX AUX VERB ADP DET VERB NOUN AUX PART VERB DET NOUN CCONJ VERB SCONJ ADJ NOUN DET NOUN
+2026-12-26 14:34:06	good	i could not get them , and said the old man again .	PRON AUX PART VERB PRON PUNCT CCONJ VERB DET ADJ NOUN ADV PUNCT
+2026-12-26 14:34:06	bad	[when] at the same time rolled on a	SCONJ ADP DET ADJ NOUN VERB ADP PRON
+2026-12-26 14:34:06	bad	[conductor] is to rest a part the first thing to be too , to get to make it a glass or the same whaling place	NOUN AUX PART VERB DET NOUN DET ADJ NOUN PART AUX ADV PUNCT PART VERB PART VERB PRON DET NOUN CCONJ DET ADJ NOUN NOUN
+2026-12-26 14:34:06	bad	austen , who was thine now [bowed] and	VERB PUNCT PRON AUX NOUN ADV VERB CCONJ
+2026-12-26 14:34:06	bad	i had been obtained in an [improvements] and	PRON AUX AUX VERB ADP DET NOUN CCONJ
+2026-12-26 14:34:06	good	after , he had taken on his hand , would come out .	ADV PUNCT PRON AUX VERB ADP PRON NOUN PUNCT AUX VERB ADP PUNCT
+2026-12-26 14:34:06	good	so i see that i should be forgotten .	ADV PRON VERB SCONJ PRON AUX AUX VERB PUNCT
+2026-12-26 14:34:06	bad	15 a white , a new [circuit] . 4 , adjustable harmonic conductors , esp . 1 , cables , inches of pp .	NUM DET NOUN PUNCT DET ADJ NOUN PUNCT NUM PUNCT ADJ ADJ NOUN PUNCT ADV PUNCT NUM PUNCT NOUN PUNCT NOUN ADP PROPN PUNCT
+2026-12-26 14:34:06	bad	a . [5] of a . 11 . 2 . 1 . 4 . 1 . 8 . 6 . 1 . 4 . 1	X PUNCT NUM ADP PRON PUNCT NUM PUNCT NUM NOUN NUM NOUN NUM NOUN NUM NUM NUM PUNCT NUM NOUN NUM NUM NUM X NUM
+2026-12-26 14:34:06	bad	she dashed them round among the trunk and the air and began to [herself] .	PRON VERB PRON ADV ADP DET NOUN CCONJ DET NOUN CCONJ VERB ADP PRON PUNCT
+2026-12-26 14:34:06	bad	in [integral] , scientific details of these opinion are used for the	ADP ADJ PUNCT ADJ NOUN ADP DET NOUN AUX VERB ADP PRON
+2026-12-26 14:34:06	bad	www . [atapars] . com www . atapars . com nfpa code abadgostar tasisat iraninan co . , ltd	PROPN PUNCT NOUN PUNCT NOUN PROPN PUNCT NOUN PUNCT NOUN PROPN PROPN PROPN PROPN PROPN PROPN PROPN PUNCT PROPN
+2026-12-26 14:34:06	bad	being a [appearance] , replied the dear .	AUX DET NOUN PUNCT VERB DET NOUN PUNCT
+2026-12-26 14:34:06	good	the old road again , and then it fell on the forest , and he said , and , and then the ox went on	DET ADJ NOUN ADV PUNCT CCONJ ADV PRON VERB ADP DET NOUN PUNCT CCONJ PRON VERB PUNCT CCONJ PUNCT CCONJ ADV DET NOUN VERB ADP
+2026-12-26 14:34:06	bad	[brain] a part of the ants or the fan stem to the end of the periodic stroke of the direct part of the payments ,	VERB DET NOUN ADP DET NOUN CCONJ DET NOUN NOUN ADP DET NOUN ADP DET ADJ NOUN ADP DET ADJ NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	3 [employee] and cables shall include the machine not be used to prevent a part of chapter 7 .	NUM NOUN CCONJ NOUN AUX VERB DET NOUN PART AUX VERB PART VERB DET NOUN ADP NOUN NUM PUNCT
+2026-12-26 14:34:06	bad	the [energized] part of the land of the elements of the same	DET ADJ NOUN ADP DET NOUN ADP DET NOUN ADP DET ADJ
+2026-12-26 14:34:06	good	king and never saw a royal adventure , and the man said to her daughter again	NOUN CCONJ ADV VERB DET ADJ NOUN PUNCT CCONJ DET NOUN VERB ADP PRON NOUN ADV
+2026-12-26 14:34:06	bad	several years ago , had not found that such [remarkable] as the	ADJ NOUN ADV PUNCT AUX PART VERB SCONJ ADJ ADJ ADP PRON
+2026-12-26 14:34:06	bad	coin on to think the three months in a day of [discovery] i can understand	NOUN ADP PART VERB DET NUM NOUN ADP DET NOUN ADP NOUN PRON AUX VERB
+2026-12-26 14:34:06	good	in a miserable voice she caught him up to a good man .	ADP DET ADJ NOUN PRON VERB PRON ADP ADP DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	[adjustable] a man in a start a sharp , situation , or a drop a day of putting a crown or a rat from a	ADJ DET NOUN ADP DET NOUN DET ADJ PUNCT NOUN PUNCT CCONJ DET NOUN DET NOUN ADP VERB DET NOUN CCONJ DET NOUN ADP PRON
+2026-12-26 14:34:06	good	happy , which had happened that the white man would not see him .	ADJ PUNCT PRON AUX VERB SCONJ DET ADJ NOUN AUX PART VERB PRON PUNCT
+2026-12-26 14:34:06	bad	5 [lockout] parts of equipment or equipment shall be mounted to the protection by the equipment rating or more used for the equipment .	NUM VERB NOUN ADP NOUN CCONJ NOUN AUX AUX VERB ADP DET NOUN ADP DET NOUN NOUN CCONJ ADV VERB ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	or [energized] conductors in the machine that is safe from the protection not some other inspection that is used from the birds mounted upon this	CCONJ ADJ NOUN ADP DET NOUN PRON AUX ADJ ADP DET NOUN PART DET ADJ NOUN PRON AUX VERB ADP DET NOUN VERB SCONJ PRON
+2026-12-26 14:34:06	bad	like you to the particulars to be spent such a [true] ship and one of the	ADP PRON ADP DET NOUN PART AUX VERB DET DET ADJ NOUN CCONJ NUM ADP PRON
+2026-12-26 14:34:06	good	they will go round with the tiger .	PRON AUX VERB ADV ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	[exception] this standard is available to construct the purpose or cable and cables shall be used for the same means for the purpose .	NOUN DET NOUN AUX ADJ PART VERB DET NOUN CCONJ NOUN CCONJ NOUN AUX AUX VERB ADP DET ADJ NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	a . [6] . 4 . 4 . 4 . 1 . 4 and cables shall be sequence shall be permitted by 3 to electric	PRON NOUN NUM NOUN NUM NOUN NUM NOUN NUM NOUN NUM PUNCT NUM CCONJ NOUN AUX AUX NOUN AUX AUX VERB ADP NUM PART ADJ
+2026-12-26 14:34:06	bad	a small ground , the [wheel] .	DET ADJ NOUN PUNCT DET NOUN PUNCT
+2026-12-26 14:34:06	good	in the corner of the sun .	ADP DET NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	[exception] 2 the operation of the user of the following overcurrent protection or plug or motor conductors to be permitted to a rms power disconnecting	NOUN NUM DET NOUN ADP DET NOUN ADP DET VERB PROPN NOUN CCONJ NOUN CCONJ NOUN NOUN PART AUX VERB ADP DET PROPN NOUN NOUN
+2026-12-26 14:34:06	good	the same part of the ground .	DET ADJ NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	so the queen [again]	ADV DET NOUN ADV
+2026-12-26 14:34:06	bad	you re a nice [sideways]	PRON VERB DET ADJ NOUN
+2026-12-26 14:34:06	bad	contrary , to explain to learn that his [person] at least , he said to	ADV PUNCT PART VERB PART VERB SCONJ PRON NOUN ADV ADJ PUNCT PRON VERB ADP
+2026-12-26 14:34:06	bad	who was [passing] in london , was going to	PRON AUX VERB ADP PROPN PUNCT AUX VERB PART
+2026-12-26 14:34:06	bad	end a part of one [stood] a small passage for the ground .	VERB DET NOUN ADP NUM VERB DET ADJ NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	6 a [employee] has a combination that required to be provided in the following and cables , a tagout terminal and the protection on the	NUM DET NOUN VERB DET NOUN PRON VERB PART AUX VERB ADP DET NOUN CCONJ NOUN PUNCT DET NOUN NOUN CCONJ DET NOUN ADP PRON
+2026-12-26 14:34:06	bad	[15] described a large shock , a protection a small circuit pick circuit 6 iii .	NUM VERB DET ADJ NOUN PUNCT DET NOUN DET ADJ NOUN NOUN NOUN NUM NOUN PUNCT
+2026-12-26 14:34:06	good	then a day i was then in my house .	ADV DET NOUN PRON AUX ADV ADP PRON NOUN PUNCT
+2026-12-26 14:34:06	bad	a [isolating] individual when 1 protection of a circuit conductors in accordance by a device shall not be immediately plainly for a single initiate ,	DET VERB NOUN SCONJ NUM NOUN ADP DET NOUN NOUN ADP NOUN ADP DET NOUN AUX PART AUX ADV ADV ADP DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	good	he was a brave man .	PRON AUX DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	and thus the king , who was [played] to bed some years ago , and then he	CCONJ ADV DET NOUN PUNCT PRON AUX VERB ADP NOUN DET NOUN ADV PUNCT CCONJ ADV PRON
+2026-12-26 14:34:06	bad	[9] . 1 . 4 . 1 system , transformer , ul conductors , the machine shall be used for additional access to the protection	X PUNCT NUM NUM NUM X NUM NOUN PUNCT NOUN PUNCT PROPN NOUN PUNCT DET NOUN AUX AUX VERB ADP ADJ NOUN ADP DET NOUN
+2026-12-26 14:34:06	good	but they are the best party ?	CCONJ PRON AUX DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	good	it is a situation !	PRON AUX DET NOUN PUNCT
+2026-12-26 14:34:06	good	can go down to the ground .	AUX VERB ADP ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	[rigid] exposure with the equipment , shall not be provided as before the symbols of the equipment is not accept a third information or overcurrent	ADJ NOUN ADP DET NOUN PUNCT AUX PART AUX VERB ADP ADP DET NOUN ADP DET NOUN AUX PART VERB DET ADJ NOUN CCONJ NOUN
+2026-12-26 14:34:06	bad	b the [energized] devices shall include perceiving shield involving as protection mounted up the birds elements voltage usually incorporated ip conductor , c .	X DET ADJ NOUN AUX VERB VERB NOUN VERB ADP NOUN VERB ADP DET NOUN NOUN NOUN ADV VERB NOUN NOUN PUNCT PROPN PUNCT
+2026-12-26 14:34:06	bad	[iec] , including , sections , insulated , 11 . , ul .	INTJ PUNCT VERB PUNCT NOUN PUNCT VERB PUNCT NUM PUNCT PUNCT PROPN PUNCT
+2026-12-26 14:34:06	bad	the energized circuit is used as in the [pyramid] circuit protection .	DET ADJ NOUN AUX VERB ADP ADP DET NOUN NOUN NOUN PUNCT
+2026-12-26 14:34:06	bad	the [following] place , or the following elements of proving have been used for the machine or two or a state of the purpose of	DET VERB NOUN PUNCT CCONJ DET VERB NOUN ADP VERB AUX AUX VERB ADP DET NOUN CCONJ NUM CCONJ DET NOUN ADP DET NOUN ADP
+2026-12-26 14:34:06	bad	overload brain is a small brain a [matter] a curve or specified one a mouse .	NOUN NOUN AUX DET ADJ NOUN DET NOUN DET NOUN CCONJ VERB NUM DET NOUN PUNCT
+2026-12-26 14:34:06	good	a common house makes a house .	DET ADJ NOUN VERB DET NOUN PUNCT
+2026-12-26 14:34:06	bad	[iii] use 1 or that a machine not be used for the energy or the energized direct hazardous parts of the event .	X NOUN NUM CCONJ SCONJ DET NOUN PART AUX VERB ADP DET NOUN CCONJ DET ADJ ADJ ADJ NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	good	i shall not go to kansas .	PRON AUX PART VERB ADP PROPN PUNCT
+2026-12-26 14:34:06	bad	the [white] whale were	DET ADJ NOUN AUX
+2026-12-26 14:34:06	bad	the [following] of the period of the stopping , the place of the	DET NOUN ADP DET NOUN ADP DET NOUN PUNCT DET NOUN ADP PRON
+2026-12-26 14:34:06	bad	[impropriety] to go the same cause to consider to become anything used to cause to knowing .	NOUN PART VERB DET ADJ NOUN PART VERB PART VERB PRON VERB PART VERB ADP VERB PUNCT
+2026-12-26 14:34:06	bad	the middle of the breakfast , and death , was that no [impulse] that , and we have	DET NOUN ADP DET NOUN PUNCT CCONJ NOUN PUNCT AUX SCONJ DET NOUN SCONJ PUNCT CCONJ PRON VERB
+2026-12-26 14:34:06	bad	day a day the day is as a day now . if he is a [cold] way a day of way , or	NOUN DET NOUN DET NOUN AUX ADP DET NOUN ADV PUNCT SCONJ PRON AUX DET ADJ NOUN DET NOUN ADP NOUN PUNCT CCONJ
+2026-12-26 14:34:06	bad	which is a single part of [manufacturer]'s used for the mistake .	PRON AUX DET ADJ NOUN ADP NOUN AUX VERB ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	c , conductors , cables , and cables shall be [accomplished] and bored a machine not the protection in the protection in the protection .	PROPN PUNCT NOUN PUNCT NOUN PUNCT CCONJ NOUN AUX AUX VERB CCONJ VERB DET NOUN PART DET NOUN ADP DET NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	good	the fire , fastened to the door .	DET NOUN PUNCT VERB ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	they can be required to be full fault to [conductive] devices , which not be found to give a hazard where a specified devices might	PRON AUX AUX VERB PART AUX ADJ NOUN ADP ADJ NOUN PUNCT PRON PART AUX VERB PART VERB DET NOUN SCONJ DET VERB NOUN AUX
+2026-12-26 14:34:06	bad	this is a [complete] , to the first idea should be continued right on the	PRON AUX DET ADJ PUNCT ADP DET ADJ NOUN AUX AUX VERB ADV ADP PRON
+2026-12-26 14:34:06	bad	the same other [protective] device shall be designed to be permitted to be used in the purpose in a short period of a part 1	DET ADJ ADJ ADJ NOUN AUX AUX VERB PART AUX VERB PART AUX VERB ADP DET NOUN ADP DET ADJ NOUN ADP DET NOUN NUM
+2026-12-26 14:34:06	bad	the bridgewater tens machine in greater [connectives] , and when the park was of the	DET NOUN VERB NOUN ADP ADJ NOUN PUNCT CCONJ SCONJ DET NOUN AUX ADP PRON
+2026-12-26 14:34:06	good	then , the ball of miserable prince ahmed , who was so hungry and	ADV PUNCT DET NOUN ADP ADJ PROPN PROPN PUNCT PRON AUX ADV ADJ CCONJ
+2026-12-26 14:34:06	bad	[abandoning] the brain is a small machine that is an brain for a small business is a small process a device that is not a	VERB DET NOUN AUX DET ADJ NOUN PRON AUX DET NOUN ADP DET ADJ NOUN AUX DET ADJ NOUN DET NOUN PRON AUX PART PRON
+2026-12-26 14:34:06	bad	put a [turtle] in one manner with or way to let them be used for an order to prepare to carry or	VERB DET NOUN ADP NUM NOUN ADP CCONJ NOUN PART VERB PRON AUX VERB ADP DET NOUN PART VERB PART VERB CCONJ
+2026-12-26 14:34:06	good	while the importance of his feelings was	SCONJ DET NOUN ADP PRON NOUN AUX
+2026-12-26 14:34:06	bad	loose , and all our [latitude] are at going up and came to the ogre in the	ADJ PUNCT CCONJ DET PRON NOUN AUX ADP VERB ADP CCONJ VERB ADP DET NOUN ADP PRON
+2026-12-26 14:34:06	good	and what i did not get the woodman ? said the queen .	CCONJ PRON PRON AUX PART VERB DET NOUN PUNCT VERB DET NOUN PUNCT
+2026-12-26 14:34:06	good	this was , but it seems to be a great plan , which	PRON AUX PUNCT CCONJ PRON VERB PART AUX DET ADJ NOUN PUNCT PRON
+2026-12-26 14:34:06	good	i have seen you to make it ?	PRON AUX VERB PRON PART VERB PRON PUNCT
+2026-12-26 14:34:06	bad	the operation of 1 [protection] , 2 and selection e .	DET NOUN ADP NUM NOUN PUNCT NUM CCONJ NOUN NOUN PUNCT
+2026-12-26 14:34:06	good	that she does not wish she had to do not rest .	SCONJ PRON AUX PART VERB PRON VERB PART AUX PART VERB PUNCT
+2026-12-26 14:34:06	bad	adjustable a given [paved] for one or cause , and the cause of knowing the rest and not come in to the cause to run	ADJ DET VERB NOUN ADP NUM CCONJ NOUN PUNCT CCONJ DET NOUN ADP VERB DET NOUN CCONJ PART VERB ADP ADP DET NOUN PART VERB
+2026-12-26 14:34:06	good	the floor of the water , and the conversation in a long time , he had	DET NOUN ADP DET NOUN PUNCT CCONJ DET NOUN ADP DET ADJ NOUN PUNCT PRON VERB
+2026-12-26 14:34:06	good	they may go round	PRON AUX VERB ADV
+2026-12-26 14:34:06	bad	[overload] machine shall include concrete capacitors with the following motor elements of the machine are not intended to the electrical equipment of the equipment isolating	NOUN NOUN AUX VERB ADJ NOUN ADP DET ADJ NOUN NOUN ADP DET NOUN AUX PART VERB ADP DET ADJ NOUN ADP DET NOUN VERB
+2026-12-26 14:34:06	bad	the [following] time from the door .	DET ADJ NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	equipment , and [iso] equipment for mathematician , an employees or tagout devices shall be mounted exposed to be deenergized than the equipment .	NOUN PUNCT CCONJ ADJ NOUN ADP PROPN PUNCT DET NOUN CCONJ ADJ NOUN AUX AUX VERB VERB PART AUX VERB ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	the purpose of the machine caused a few [delicately] or complete ,	DET NOUN ADP DET NOUN VERB DET ADJ ADV CCONJ ADJ PUNCT
+2026-12-26 14:34:06	good	for the first of the stars .	ADP DET ADJ ADP DET NOUN PUNCT
+2026-12-26 14:34:06	good	now you have grasped the scarecrow s palace .	ADV PRON AUX VERB DET NOUN PART NOUN PUNCT
+2026-12-26 14:34:06	good	i think it would have seen you ?	PRON VERB PRON AUX AUX VERB PRON PUNCT
+2026-12-26 14:34:06	bad	that no data in the night , , after a [learns] , where is used for what a small brain is to use , but	SCONJ DET NOUN ADP DET NOUN PUNCT PUNCT ADP DET NOUN PUNCT SCONJ AUX VERB ADP PRON DET ADJ NOUN AUX PART VERB PUNCT CCONJ
+2026-12-26 14:34:06	bad	to rest in the same part of the [supposition] , by the end of the glass , and in the same time , a place	PART VERB ADP DET ADJ NOUN ADP DET NOUN PUNCT ADP DET NOUN ADP DET NOUN PUNCT CCONJ ADP DET ADJ NOUN PUNCT DET NOUN
+2026-12-26 14:34:06	bad	the best means is to help the best [hard] hard to a cause law in the power in the wood , or easy to do	DET ADJ NOUN AUX PART VERB DET ADJ ADJ ADJ ADP DET NOUN NOUN ADP DET NOUN ADP DET NOUN PUNCT CCONJ ADJ PART VERB
+2026-12-26 14:34:06	bad	13 . 5 . 1 where a control circuit conductors shall be connected to www . [atapars] with abadgostar tasisat . , ltd	NUM PUNCT NUM NOUN NUM SCONJ DET NOUN NOUN NOUN AUX AUX VERB ADP PROPN PUNCT NOUN ADP NOUN NOUN PUNCT PUNCT PROPN
+2026-12-26 14:34:06	good	hall , and when she had given their glittering and his father ,	PROPN PUNCT CCONJ SCONJ PRON AUX VERB PRON NOUN CCONJ PRON NOUN PUNCT
+2026-12-26 14:34:06	bad	[portable] , the request of my own heart . how i do not to know it would	ADJ PUNCT DET NOUN ADP PRON ADJ NOUN PUNCT SCONJ PRON AUX PART PART VERB PRON AUX
+2026-12-26 14:34:06	bad	motor for the [periodic] lighting circuit associated door .	NOUN ADP DET ADJ NOUN NOUN VERB NOUN PUNCT
+2026-12-26 14:34:06	bad	the whole operations of the most [isolating] engine , and practice	DET ADJ NOUN ADP DET ADV VERB NOUN PUNCT CCONJ VERB
+2026-12-26 14:34:06	bad	virtues hence to give a small person or woven between the ear from white , and in the mountain of the [ferguson] , and i	NOUN ADV PART VERB DET ADJ NOUN CCONJ VERB ADP DET NOUN ADP ADJ PUNCT CCONJ ADP DET NOUN ADP DET NOUN PUNCT CCONJ PRON
+2026-12-26 14:34:06	good	i ll be two , said the queen again .	PRON AUX AUX NUM PUNCT VERB DET NOUN ADV PUNCT
+2026-12-26 14:34:06	good	the same way on the door of the	DET ADJ NOUN ADP DET NOUN ADP PRON
+2026-12-26 14:34:06	good	the rest , and the other in the house , for the tin woodman s eyes	DET NOUN PUNCT CCONJ DET ADJ ADP DET NOUN PUNCT ADP DET ADJ NOUN PART NOUN
+2026-12-26 14:34:06	good	the first state of the road .	DET ADJ NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	good	i am the back of the house .	PRON AUX DET NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	something a small brain or the [energized] circuit combination of information used for the protection from a energized conductors or started the following minimum or	PRON DET ADJ NOUN CCONJ DET ADJ NOUN NOUN ADP NOUN VERB ADP DET NOUN ADP DET ADJ NOUN CCONJ VERB DET VERB NOUN CCONJ
+2026-12-26 14:34:06	bad	the sun is used to be sure by the young man ? said the old . [chaucer] .	DET NOUN AUX VERB PART AUX ADJ ADP DET ADJ NOUN PUNCT VERB DET ADJ PUNCT NOUN PUNCT
+2026-12-26 14:34:06	bad	makes an end of the glass [perseverance] or as in the place .	VERB DET NOUN ADP DET NOUN NOUN CCONJ ADP ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	no more difficult to provide one of a [period] .	ADV ADV ADJ PART VERB NUM ADP DET NOUN PUNCT
+2026-12-26 14:34:06	good	a huge table of a glass .	DET ADJ NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	the machine is full of the [year] .	DET NOUN AUX ADJ ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	to them the further [lapse] and very often .	ADP PRON DET ADJ NOUN CCONJ ADV ADV PUNCT
+2026-12-26 14:34:06	bad	a small part , wishing , or a small class [conductors] is used in any other part of relations in a part of way .	DET ADJ NOUN PUNCT VERB PUNCT CCONJ DET ADJ NOUN NOUN AUX VERB ADP DET ADJ NOUN ADP NOUN ADP DET NOUN ADP NOUN PUNCT
+2026-12-26 14:34:06	bad	it is the three years after this to make the best [portion] of the	PRON AUX DET NUM NOUN ADP PRON PART VERB DET ADJ NOUN ADP PRON
+2026-12-26 14:34:06	bad	day a day makes the object of order to make this method that which in a huge level or [bow] or a new side of	NOUN DET NOUN VERB DET NOUN ADP NOUN PART VERB DET NOUN SCONJ PRON ADP DET ADJ NOUN CCONJ VERB CCONJ DET ADJ NOUN ADP
+2026-12-26 14:34:06	bad	overload [device] a rat . to see a rat .	NOUN NOUN DET NOUN PUNCT PART VERB DET NOUN PUNCT
+2026-12-26 14:34:06	good	fitzwarren , i answered wendy , i will wish you , if i can do	PROPN PUNCT PRON VERB PROPN PUNCT PRON AUX VERB PRON PUNCT SCONJ PRON AUX VERB
+2026-12-26 14:34:06	good	or the other part of the five .	CCONJ DET ADJ NOUN ADP DET NUM PUNCT
+2026-12-26 14:34:06	bad	it is a [very] to give me	PRON AUX DET NOUN PART VERB PRON
+2026-12-26 14:34:06	bad	set to make it a [moment] in the ground , which is as , the first elements of a shock in which the time	VERB PART VERB PRON DET NOUN ADP DET NOUN PUNCT PRON AUX ADP PUNCT DET ADJ NOUN ADP DET NOUN ADP PRON DET NOUN
+2026-12-26 14:34:06	good	the queen answered .	DET NOUN VERB PUNCT
+2026-12-26 14:34:06	good	left to the lion showed .	VERB ADP DET NOUN VERB PUNCT
+2026-12-26 14:34:06	bad	the first work of the house [take] place .	DET ADJ NOUN ADP DET NOUN VERB NOUN PUNCT
+2026-12-26 14:34:06	bad	a small [year] in the mountain . 1 is proceeds as , 4 , a lighting circuit hooped nonmetallic conductors shall be used for the	DET ADJ NOUN ADP DET NOUN PUNCT NUM AUX NOUN ADP PUNCT NUM PUNCT DET NOUN NOUN VERB ADJ NOUN AUX AUX VERB ADP PRON
+2026-12-26 14:34:06	good	as the place , i want to say , he will be a small way to	ADP DET NOUN PUNCT PRON VERB PART VERB PUNCT PRON AUX AUX DET ADJ NOUN ADP
+2026-12-26 14:34:06	good	no one , said the king .	DET NOUN PUNCT VERB DET NOUN PUNCT
+2026-12-26 14:34:06	bad	www . [atapars] . com www . atapars . com nfpa code abadgostar tasisat iraninan co . , ltd	PROPN PUNCT NOUN PUNCT NOUN PROPN PUNCT NOUN PUNCT NOUN PROPN PROPN PROPN PROPN PROPN PROPN PROPN PUNCT PROPN
+2026-12-26 14:34:06	bad	it is [stronger] man .	PRON AUX ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	the whole process but the number of [mayhew] , we are not deserted , and the y , and the operations is to give a	DET ADJ NOUN CCONJ DET NOUN ADP NOUN PUNCT PRON AUX PART VERB PUNCT CCONJ DET PROPN PUNCT CCONJ DET NOUN AUX PART VERB PRON
+2026-12-26 14:34:06	bad	became a rat , but when i found no [mistress] , you understand that i am ,	VERB DET NOUN PUNCT CCONJ SCONJ PRON VERB DET NOUN PUNCT PRON VERB SCONJ PRON AUX PUNCT
+2026-12-26 14:34:06	good	of the king s daughter he sent me , and then , i answered	ADP DET NOUN PART NOUN PRON VERB PRON PUNCT CCONJ ADV PUNCT PRON VERB
+2026-12-26 14:34:06	good	the gate was once , and the other , and the second .	DET NOUN AUX ADV PUNCT CCONJ DET ADJ PUNCT CCONJ DET ADJ PUNCT
+2026-12-26 14:34:06	bad	the following component of the [ordinary] machine .	DET VERB NOUN ADP DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	good	i will give you	PRON AUX VERB PRON
+2026-12-26 14:34:06	bad	yonder [35] or a small road .	VERB NUM CCONJ DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	overload or to [eat] in the same small corner to chapter . 4 .	NOUN CCONJ PART VERB ADP DET ADJ ADJ NOUN ADP NOUN PUNCT X PUNCT
+2026-12-26 14:34:06	good	he kissed his face .	PRON VERB PRON NOUN PUNCT
+2026-12-26 14:34:06	bad	2 [11] . 1 . 2 . 1 , shall not be mounted to be found on account of the adding conditions .	NUM NUM PUNCT NUM NOUN NUM NOUN NUM PUNCT AUX PART AUX VERB PART AUX VERB ADP NOUN ADP DET VERB NOUN PUNCT
+2026-12-26 14:34:06	bad	the divine [stroud] and a machine that wished a	DET ADJ NOUN CCONJ DET NOUN PRON VERB PRON
+2026-12-26 14:34:06	bad	had never been [three]	AUX ADV AUX NUM
+2026-12-26 14:34:06	bad	over the edges of the eldest , when the jungle was [smee] to the living	ADP DET NOUN ADP DET ADJ PUNCT SCONJ DET NOUN AUX ADJ ADP DET NOUN
+2026-12-26 14:34:06	bad	presented the [printed] with one above the carriage	VERB DET VERB ADP NUM ADP DET NOUN
+2026-12-26 14:34:06	bad	[5] 1 the purpose , and conduit employee shall be used to protect all the operation in the use of a metallic energy diagrams ,	NUM NUM DET NOUN PUNCT CCONJ NOUN NOUN AUX AUX VERB PART VERB DET DET NOUN ADP DET NOUN ADP DET ADJ NOUN NOUN PUNCT
+2026-12-26 14:34:06	good	then she went out to bed to the girl and said to her	ADV PRON VERB ADP ADP NOUN ADP DET NOUN CCONJ VERB ADP PRON
+2026-12-26 14:34:06	bad	diagram , servicing , [tapes] , 600 , equipment and more , the tagout , and continuous electrical cause of electrical equipment .	PROPN PUNCT NOUN PUNCT NOUN PUNCT NUM PUNCT NOUN CCONJ ADJ PUNCT DET NOUN PUNCT CCONJ ADJ ADJ NOUN ADP ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	a [operating] equipment , and standard for the protection in accordance with equipment , voltage , or energized devices where are used as the properties	DET NOUN NOUN PUNCT CCONJ NOUN ADP DET NOUN ADP NOUN ADP NOUN PUNCT NOUN PUNCT CCONJ ADJ NOUN SCONJ AUX VERB ADP DET NOUN
+2026-12-26 14:34:06	bad	energized equipment for electrical equipment to be used in compliance with c , [fasteners] , ul energy , 2 machine , shall not be supplied	VERB NOUN ADP ADJ NOUN PART AUX VERB ADP NOUN ADP PROPN PUNCT NOUN PUNCT PROPN NOUN PUNCT NUM NOUN PUNCT AUX PART AUX VERB
+2026-12-26 14:34:06	bad	than but to [remember] it .	ADP CCONJ PART VERB PRON PUNCT
+2026-12-26 14:34:06	bad	charmed or reply or to bring to make knowing having a slight [61310] mistake	VERB CCONJ NOUN CCONJ PART VERB PART VERB NOUN VERB DET ADJ NUM NOUN
+2026-12-26 14:34:06	good	that s what i did not come , said she , said the old woman .	PRON VERB PRON PRON AUX PART VERB PUNCT VERB PRON PUNCT VERB DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	good	what is it	PRON AUX PRON
+2026-12-26 14:34:06	bad	[cooper] , and a long way of him as i could have seen you in these	PROPN PUNCT CCONJ DET ADJ NOUN ADP PRON SCONJ PRON AUX AUX VERB PRON ADP PRON
+2026-12-26 14:34:06	good	me , it seems in a few days but from the	PRON PUNCT PRON VERB ADP DET ADJ NOUN CCONJ ADP PRON
+2026-12-26 14:34:06	good	until he was going to do .	SCONJ PRON AUX VERB PART VERB PUNCT
+2026-12-26 14:34:06	good	the leviathan of such a round morning	DET NOUN ADP DET DET ADJ NOUN
+2026-12-26 14:34:06	bad	the mother , who was [observed] , the reason of it s that you can .	DET NOUN PUNCT PRON AUX VERB PUNCT DET NOUN ADP PRON VERB SCONJ PRON AUX PUNCT
+2026-12-26 14:34:06	good	day is quiet in the corner of the sun . it is given to be a small way to make a similar way in the	NOUN AUX ADJ ADP DET NOUN ADP DET NOUN PUNCT PRON AUX VERB PART AUX DET ADJ NOUN PART VERB DET ADJ NOUN ADP PRON
+2026-12-26 14:34:06	bad	a [data] shall be used to be referred by the following combinations of the available and removal of the devices shall be exposed to be	DET NOUN AUX AUX VERB PART AUX VERB ADP DET ADJ NOUN ADP DET ADJ CCONJ NOUN ADP DET NOUN AUX AUX VERB PART AUX
+2026-12-26 14:34:06	bad	[6] , which the other or fell in order the wide direction , they described , and the meat and the following 1 , he	NUM PUNCT PRON DET ADJ CCONJ VERB ADP NOUN DET ADJ NOUN PUNCT PRON VERB PUNCT CCONJ DET NOUN CCONJ DET VERB NUM PUNCT PRON
+2026-12-26 14:34:06	bad	the brain is to make the best master or more from every [giant] then a part of the end , and the machine in which	DET NOUN AUX PART VERB DET ADJ NOUN CCONJ ADJ ADP DET NOUN ADV DET NOUN ADP DET NOUN PUNCT CCONJ DET NOUN ADP PRON
+2026-12-26 14:34:06	good	there must be a very little	PRON AUX AUX DET ADV ADJ
+2026-12-26 14:34:06	bad	and we were very [convenient] to make those he had given to explain .	CCONJ PRON AUX ADV ADJ PART VERB PRON PRON AUX VERB PART VERB PUNCT
+2026-12-26 14:34:06	bad	we are [found] the divisions of the form of the ideal .	PRON AUX VERB DET NOUN ADP DET NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	following country , or the [mock] circuit or damage the protection , particularly moderately , as in the number of good or a part of	VERB NOUN PUNCT CCONJ DET ADJ NOUN CCONJ VERB DET NOUN PUNCT ADV ADV PUNCT ADP ADP DET NOUN ADP NOUN CCONJ DET NOUN ADP
+2026-12-26 14:34:06	good	the shepherd under the difference engine .	DET NOUN ADP DET NOUN NOUN PUNCT
+2026-12-26 14:34:06	good	examined by the circumstances of the exhibition of the question	VERB ADP DET NOUN ADP DET NOUN ADP DET NOUN
+2026-12-26 14:34:06	good	carrying a small outlet . it is a dark cloud of the stairs .	VERB DET ADJ NOUN PUNCT PRON AUX DET ADJ NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	overload a [went] in the mountain of human brain .	VERB DET VERB ADP DET NOUN ADP ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	3 tagout energy fault wiring shall be [independently] on the inc .	NUM ADJ NOUN NOUN NOUN AUX AUX ADV ADP DET PROPN PUNCT
+2026-12-26 14:34:06	good	find a few days before , and the end of the stairs the road .	VERB DET ADJ NOUN ADV PUNCT CCONJ DET NOUN ADP DET NOUN DET NOUN PUNCT
+2026-12-26 14:34:06	bad	[compare] a small or calculation or ready to get up to the ground the bell , a small elements of loaves a minimum .	VERB DET ADJ CCONJ NOUN CCONJ ADJ PART VERB ADP ADP DET NOUN DET NOUN PUNCT DET ADJ NOUN ADP NOUN DET NOUN PUNCT
+2026-12-26 14:34:06	good	nothing is at all .	PRON AUX ADV ADV PUNCT
+2026-12-26 14:34:06	bad	i [began] to do not .	PRON VERB PART VERB PART PUNCT
+2026-12-26 14:34:06	bad	then it is a little thing [come]	ADV PRON AUX DET ADJ NOUN VERB
+2026-12-26 14:34:06	bad	[free] the machine a small machine in the cause .	VERB DET NOUN DET ADJ NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	[nfpa] flexible conduit , shall be a telegraph or contact with an control or safety and receptacles or this shall be required .	PROPN ADJ NOUN PUNCT AUX AUX DET NOUN CCONJ NOUN ADP DET NOUN CCONJ NOUN CCONJ NOUN CCONJ PRON AUX AUX VERB PUNCT
+2026-12-26 14:34:06	bad	[mill] , was as a few days and he knew what she was to be so .	NOUN PUNCT AUX ADP DET ADJ NOUN CCONJ PRON VERB PRON PRON AUX PART AUX ADV PUNCT
+2026-12-26 14:34:06	bad	that there [each] in good king s wife , and said the old woman .	SCONJ PRON PRON ADP ADJ NOUN PART NOUN PUNCT CCONJ VERB DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	good	the cause of a small period of a small wall .	DET NOUN ADP DET ADJ NOUN ADP DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	a machine where , does not be a [certain] devices , or employees shall be mounted with an primary and tagout secondary of the devices	DET NOUN SCONJ PUNCT AUX PART AUX DET ADJ NOUN PUNCT CCONJ NOUN AUX AUX VERB ADP DET ADJ CCONJ ADJ ADJ ADP DET NOUN
+2026-12-26 14:34:06	bad	[jagged] or back or four of life . a fire . p . , contacts .	ADJ CCONJ ADV CCONJ NUM ADP NOUN PUNCT DET NOUN PUNCT PROPN PROPN PUNCT NOUN PUNCT
+2026-12-26 14:34:06	good	what do you mean ?	PRON AUX PRON VERB PUNCT
+2026-12-26 14:34:06	bad	3 [lockout] or equipment and terminals and conductors shall as given to all the equipment if the equipment is not less to be supplied or	NUM NOUN CCONJ NOUN CCONJ NOUN CCONJ NOUN AUX SCONJ VERB ADP DET DET NOUN SCONJ DET NOUN AUX PART ADJ PART AUX VERB CCONJ
+2026-12-26 14:34:06	bad	the [uses] being provided in chapter the machine , and a more , and other means a single .	DET NOUN AUX VERB ADP NOUN DET NOUN PUNCT CCONJ DET ADJ PUNCT CCONJ ADJ VERB DET ADJ PUNCT
+2026-12-26 14:34:06	bad	the woman was a [angry] thing to get up for her .	DET NOUN AUX DET ADJ NOUN PART VERB ADP ADP PRON PUNCT
+2026-12-26 14:34:06	good	at last he had given to get down into a long way , and cried	ADP ADV PRON AUX VERB PART VERB ADP ADP DET ADJ NOUN PUNCT CCONJ VERB
+2026-12-26 14:34:06	bad	1 operator [percent] of the requirements and	NUM NOUN NOUN ADP DET NOUN CCONJ
+2026-12-26 14:34:06	bad	[15] . 4 .	NUM PUNCT NUM PUNCT
+2026-12-26 14:34:06	bad	this note these [symbols] of these laws would be recommended to be mounted by a	DET NOUN DET NOUN ADP DET NOUN AUX AUX VERB PART AUX VERB ADP PRON
+2026-12-26 14:34:06	bad	a [nuisance] to tagout , safety , or shall not be permitted to be used for the specific part of the authorized to receive a	DET NOUN PART VERB PUNCT NOUN PUNCT CCONJ AUX PART AUX VERB PART AUX VERB ADP DET ADJ NOUN ADP DET VERB PART VERB PRON
+2026-12-26 14:34:06	good	there s what i should be	PRON VERB PRON PRON AUX AUX
+2026-12-26 14:34:06	good	when she came home with her daughter , and father with her daughter and	SCONJ PRON VERB ADV ADP PRON NOUN PUNCT CCONJ NOUN ADP PRON NOUN CCONJ
+2026-12-26 14:34:06	good	son , said the queen , you may give them your heart , laughing and	PROPN PUNCT VERB DET NOUN PUNCT PRON AUX VERB PRON PRON NOUN PUNCT VERB CCONJ
+2026-12-26 14:34:06	bad	this was a [smell] of them such one among the blood on which they	PRON AUX DET NOUN ADP PRON ADJ NOUN ADP DET NOUN ADP PRON PRON
+2026-12-26 14:34:06	good	get it into the scarecrow .	VERB PRON ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	operated in accordance , protection in accordance with control . 5 [switches] .	VERB ADP NOUN PUNCT NOUN ADP NOUN ADP NOUN PUNCT NUM NOUN PUNCT
+2026-12-26 14:34:06	bad	[week] , as a day which lay in the corner of the corner of the base , a wheel in the time .	NOUN PUNCT ADP DET NOUN PRON VERB ADP DET NOUN ADP DET NOUN ADP DET NOUN PUNCT DET NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	good	do you get out of the tin woodman !	AUX PRON VERB ADP ADP DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	[pronoun] a small machine .	VERB DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	good	but it all the boys were so long down to the ground .	CCONJ PRON DET DET NOUN AUX ADV ADV ADV ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	[11] . 3 . 1 . 2 a machine is used in the power electrical 1 insulated .	NUM PUNCT NUM NOUN NUM X NUM DET NOUN AUX VERB ADP DET NOUN ADJ NUM VERB PUNCT
+2026-12-26 14:34:06	bad	a lighting to an [elements] specific protection for a protection in accordance with or identify the lockout or a part .	DET NOUN ADP DET NOUN ADJ NOUN ADP DET NOUN ADP NOUN ADP CCONJ VERB DET NOUN CCONJ DET NOUN PUNCT
+2026-12-26 14:34:06	good	the text of the day of the sun .	DET NOUN ADP DET NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	each other than yourself , but it would be exactly in good [dinner] , unless we	DET ADJ ADP PRON PUNCT CCONJ PRON AUX AUX ADV ADP ADJ NOUN PUNCT SCONJ PRON
+2026-12-26 14:34:06	bad	clearly the cause of the number of the public [altar] .	ADV DET NOUN ADP DET NOUN ADP DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	[drawer] a sharp other , as quiet as , puss to his own more , or less as , 500 jerk as , and then	ADJ DET ADJ ADJ PUNCT ADV ADJ ADP PUNCT ADJ ADP PRON ADJ ADJ PUNCT CCONJ ADV ADP PUNCT NUM NOUN ADP PUNCT CCONJ ADV
+2026-12-26 14:34:06	good	the one is of the fire .	DET NOUN AUX ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	[3] where the material or operation of the system shall not be used for the following with a subsequent technical standard .	NUM SCONJ DET NOUN CCONJ NOUN ADP DET NOUN AUX PART AUX VERB ADP DET NOUN ADP DET ADJ ADJ NOUN PUNCT
+2026-12-26 14:34:06	good	the scarecrow was floating .	DET NOUN AUX VERB PUNCT
+2026-12-26 14:34:06	good	by the table , would be accompanied by a book to make a	ADP DET NOUN PUNCT AUX AUX VERB ADP DET NOUN PART VERB PRON
+2026-12-26 14:34:06	bad	the [question] , the	DET NOUN PUNCT PRON
+2026-12-26 14:34:06	bad	and her was the same moment when she had seen that she had got up a [pause] and	CCONJ PRON AUX DET ADJ NOUN SCONJ PRON AUX VERB SCONJ PRON AUX VERB ADP DET NOUN CCONJ
+2026-12-26 14:34:06	bad	table . [10] . 1 . 4 . 4 1 . 1 . 8 . 2 . 3 . 3 . 2 . 3 .	NOUN PUNCT NUM PUNCT NUM NUM NUM PUNCT NUM NUM PUNCT NUM NUM NUM NOUN NUM NOUN NUM NOUN NUM NOUN NUM NOUN NUM PUNCT
+2026-12-26 14:34:06	bad	receiving a year to his face . one's . a [nightingale] .	VERB DET NOUN ADP PRON NOUN PUNCT X PUNCT DET NOUN PUNCT
+2026-12-26 14:34:06	bad	[coup] for a minute or face in the ground .	NOUN ADP DET NOUN CCONJ VERB ADP DET NOUN PUNCT
+2026-12-26 14:34:06	good	the middle of the machine can be used to be interesting to do .	DET NOUN ADP DET NOUN AUX AUX VERB PART AUX ADJ PART VERB PUNCT
+2026-12-26 14:34:06	good	yesterday , for your father , that sister who has already been past , i	NOUN PUNCT ADP PRON NOUN PUNCT DET NOUN PRON AUX ADV AUX ADJ PUNCT PRON
+2026-12-26 14:34:06	good	the other being looked up at her head , and said the lion .	DET ADJ AUX VERB ADP ADP PRON NOUN PUNCT CCONJ VERB DET NOUN PUNCT
+2026-12-26 14:34:06	bad	installations , to chapter [70] interface , and where a specific lighting position shall be associated with an example to be designed to be provided	NOUN PUNCT ADP NOUN NUM NOUN PUNCT CCONJ SCONJ DET ADJ NOUN NOUN AUX AUX VERB ADP DET NOUN PART AUX VERB PART AUX VERB
+2026-12-26 14:34:06	good	she could have it .	PRON AUX VERB PRON PUNCT
+2026-12-26 14:34:06	bad	[axis] or parts or to cause to place .	NOUN CCONJ NOUN CCONJ PART VERB ADP NOUN PUNCT
+2026-12-26 14:34:06	bad	energized [interlocking] a body .	VERB VERB DET NOUN PUNCT
+2026-12-26 14:34:06	bad	1 , [adjustable] elements of the equipment enabling circuit connective and wire a machine for such , the following protective device or a minimum protection	X PUNCT ADJ NOUN ADP DET NOUN VERB NOUN ADJ CCONJ VERB DET NOUN ADP ADJ PUNCT DET VERB ADJ NOUN CCONJ DET ADJ NOUN
+2026-12-26 14:34:06	bad	what was the best [thing] that ?	PRON AUX DET ADJ NOUN PRON PUNCT
+2026-12-26 14:34:06	good	and the king was stronger .	CCONJ DET NOUN AUX ADJ PUNCT
+2026-12-26 14:34:06	bad	blame a rat or [warmer] not to buy or paw or place in it .	VERB DET NOUN CCONJ ADJ PART PART VERB CCONJ NOUN CCONJ NOUN ADP PRON PUNCT
+2026-12-26 14:34:06	bad	the whole circuit is [peculiarly] .	DET ADJ NOUN AUX ADV PUNCT
+2026-12-26 14:34:06	bad	where [part] 1 , machine shall be limited to be to utilize or other protection in a work with class or a minimum in a	SCONJ NOUN NUM PUNCT NOUN AUX AUX VERB PART AUX PART VERB CCONJ ADJ NOUN ADP DET NOUN ADP NOUN CCONJ DET NOUN ADP PRON
+2026-12-26 14:34:06	bad	[26] training on the elements of the machine to be	NUM NOUN ADP DET NOUN ADP DET NOUN PART AUX
+2026-12-26 14:34:06	bad	time to the great shore , and crushing the knife , and , and then , he had [harmless]	NOUN ADP DET ADJ NOUN PUNCT CCONJ VERB DET NOUN PUNCT CCONJ PUNCT CCONJ ADV PUNCT PRON VERB ADJ
+2026-12-26 14:34:06	bad	the [following] time with a machine that the idea of being used to operate .	DET ADJ NOUN ADP DET NOUN PRON DET NOUN ADP AUX VERB PART VERB PUNCT
+2026-12-26 14:34:06	bad	close to the end of [banks] .	ADV ADP DET NOUN ADP NOUN PUNCT
+2026-12-26 14:34:06	bad	cracked the ground from the surface of the [institution] with silver flat object , rope , and the only who is no longer as ,	VERB DET NOUN ADP DET NOUN ADP DET NOUN ADP ADJ ADJ NOUN PUNCT NOUN PUNCT CCONJ DET ADJ PRON AUX ADV ADV ADP PUNCT
+2026-12-26 14:34:06	good	then came out with a	ADV VERB ADP ADP PRON
+2026-12-26 14:34:06	bad	well a good voice . [1] is energized than energized extent , or food shall not be is used in good mind or to go	INTJ DET ADJ NOUN PUNCT NUM AUX VERB ADP ADJ NOUN PUNCT CCONJ NOUN AUX PART AUX AUX VERB ADP ADJ NOUN CCONJ PART VERB
+2026-12-26 14:34:06	bad	[48] , which is a prince mounted him too much in the sun .	NUM PUNCT PRON AUX DET NOUN VERB PRON ADV ADV ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	[specifically] a value to include the particles or mean to the result of the	ADV DET NOUN PART VERB DET NOUN CCONJ VERB ADP DET NOUN ADP PRON
+2026-12-26 14:34:06	bad	[iec] machine circuits .	NOUN NOUN NOUN PUNCT
+2026-12-26 14:34:06	good	in the scuttle he was not to believe that i do not know where i	ADP DET NOUN PRON AUX PART PART VERB SCONJ PRON AUX PART VERB SCONJ PRON
+2026-12-26 14:34:06	good	a smell of good , he said to her mother again .	DET NOUN ADP NOUN PUNCT PRON VERB ADP PRON NOUN ADV PUNCT
+2026-12-26 14:34:06	bad	[handling] or employees or conditions 3 is provided as a either efficient devices shall not be associated if physical than control circuit than safety on	NOUN CCONJ NOUN CCONJ NOUN NUM AUX VERB ADP DET CCONJ ADJ NOUN AUX PART AUX VERB SCONJ ADJ ADP NOUN NOUN ADP NOUN ADP
+2026-12-26 14:34:06	good	black and fetch me about the window .	ADJ CCONJ VERB PRON ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	[1] figure or more conductors shall not be overload , for the equipment that equipment for another device or greater energy than prosecute for the	NUM NOUN CCONJ ADJ NOUN AUX PART AUX NOUN PUNCT ADP DET NOUN PRON NOUN ADP DET NOUN CCONJ ADJ NOUN SCONJ VERB ADP PRON
+2026-12-26 14:34:06	good	i am , and i will go to come .	PRON AUX PUNCT CCONJ PRON AUX VERB PART VERB PUNCT
+2026-12-26 14:34:06	bad	[ascended] to construct to make truths the same way in the foot in the manner of sequence of .	VERB PART VERB PART VERB NOUN DET ADJ NOUN ADP DET NOUN ADP DET NOUN ADP NOUN ADP PUNCT
+2026-12-26 14:34:06	bad	all [three] is that of the way ?	DET NUM AUX PRON ADP DET NOUN PUNCT
+2026-12-26 14:34:06	good	but a few days , which you will lay in the	CCONJ DET ADJ NOUN PUNCT PRON PRON AUX VERB ADP PRON
+2026-12-26 14:34:06	bad	the following of the value of the following [chuckling] , but the water of the following species of the machine would electrical well , and	DET NOUN ADP DET NOUN ADP DET VERB NOUN PUNCT CCONJ DET NOUN ADP DET ADJ NOUN ADP DET NOUN AUX VERB ADV PUNCT CCONJ
+2026-12-26 14:34:06	bad	c we can be [rewarded] to the housewife in the details of one's source .	INTJ PRON AUX AUX VERB ADP DET NOUN ADP DET NOUN ADP ADJ NOUN PUNCT
+2026-12-26 14:34:06	good	the energized circuit in the corner of the end of the sun .	DET ADJ NOUN ADP DET NOUN ADP DET NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	well a small [mouse] is a number used in no way a small machine in a class of storing part is a program .	INTJ DET ADJ NOUN AUX DET NOUN VERB ADP DET NOUN DET ADJ NOUN ADP DET NOUN ADP VERB NOUN AUX DET NOUN PUNCT
+2026-12-26 14:34:06	bad	[greece] the other devices shall be provided in accordance for those standard or equipment interval for the following indicates working on the machine that they	PROPN DET ADJ NOUN AUX AUX VERB ADP NOUN ADP DET ADJ CCONJ NOUN NOUN ADP DET NOUN VERB VERB ADP DET NOUN PRON PRON
+2026-12-26 14:34:06	good	then she went home , and she made him to go to get the palace .	ADV PRON VERB ADV PUNCT CCONJ PRON VERB PRON PART VERB PART VERB DET NOUN PUNCT
+2026-12-26 14:34:06	good	the space of the time , and then it had a brave lord of the fire .	DET NOUN ADP DET NOUN PUNCT CCONJ ADV PRON VERB DET ADJ NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	good	cause to have the presence of effort .	VERB PART VERB DET NOUN ADP NOUN PUNCT
+2026-12-26 14:34:06	bad	[lord] a man or a thing a small country ! said the ambassador .	PROPN DET NOUN CCONJ DET NOUN DET ADJ NOUN PUNCT VERB DET NOUN PUNCT
+2026-12-26 14:34:06	bad	the [house] of the house .	DET NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	[14] an energy machine that category iii protection in accordance with with devices shall protection .	NUM DET NOUN NOUN PRON NOUN NOUN NOUN ADP NOUN ADP ADP NOUN AUX NOUN PUNCT
+2026-12-26 14:34:06	bad	i [am] , i	PRON AUX PUNCT PRON
+2026-12-26 14:34:06	good	we must go to do .	PRON AUX VERB PART VERB PUNCT
+2026-12-26 14:34:06	bad	a small , circuit , b . , [lighting] to the beasts in a table , bonding parts , a minimum a young man .	DET ADJ PUNCT NOUN PUNCT PROPN PROPN PUNCT VERB ADP DET NOUN ADP DET NOUN PUNCT VERB NOUN PUNCT DET NOUN DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	the middle of [grumble] , and the old king again .	DET NOUN ADP ADJ PUNCT CCONJ DET ADJ NOUN ADV PUNCT
+2026-12-26 14:34:06	bad	a . 5 , an [nerve] or a material voltage of the greatest voltage where the purpose , and a device or special having once	PRON NOUN NUM PUNCT DET NOUN CCONJ DET NOUN NOUN ADP DET ADJ NOUN SCONJ DET NOUN PUNCT CCONJ DET NOUN CCONJ ADJ VERB ADV
+2026-12-26 14:34:06	bad	[7] . 2 . 1 . where are used , e .	NUM NOUN NUM NOUN NUM PUNCT SCONJ AUX VERB PUNCT X PUNCT
+2026-12-26 14:34:06	bad	the first time [previous] place .	DET ADJ NOUN ADJ NOUN PUNCT
+2026-12-26 14:34:06	good	she was in her daughter to him	PRON AUX ADP PRON NOUN ADP PRON
+2026-12-26 14:34:06	bad	c equipment , or a [iii] , equipment , also incorporated , or equipment adjustable internal protection by electrical equipment shall not be protected with	PROPN NOUN PUNCT CCONJ DET ADJ PUNCT NOUN PUNCT ADV VERB PUNCT CCONJ VERB ADJ ADJ NOUN ADP ADJ NOUN AUX PART AUX VERB ADP
+2026-12-26 14:34:06	good	i could not trust ,	PRON AUX PART VERB PUNCT
+2026-12-26 14:34:06	bad	the colleges built from the back of the various of the [1819] but	DET NOUN VERB ADP DET NOUN ADP DET ADJ ADP DET NUM CCONJ
+2026-12-26 14:34:06	good	it but we can not go into the birds .	PRON CCONJ PRON AUX PART VERB ADP DET NOUN PUNCT
+2026-12-26 14:34:06	good	that she ran after the same	SCONJ PRON VERB ADP DET ADJ
+2026-12-26 14:34:06	bad	[tuck] in one end of the land of the son of the air or time to be more for a moment to being the same	NOUN ADP NUM NOUN ADP DET NOUN ADP DET NOUN ADP DET NOUN CCONJ NOUN PART AUX ADJ ADP DET NOUN ADP AUX DET ADJ
+2026-12-26 14:34:06	good	then , that is the	ADV PUNCT PRON AUX PRON
+2026-12-26 14:34:06	bad	an hour , at the end of the same time at last [day] .	DET NOUN PUNCT ADP DET NOUN ADP DET ADJ NOUN ADP ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	and as i was so [myself] and so all he looks that there	CCONJ SCONJ PRON AUX ADV PRON CCONJ ADV PRON PRON VERB SCONJ PRON
+2026-12-26 14:34:06	bad	the following devices shall be [correctly] to the protection from the following terminal protection section where the supply supplementary belonging to be permitted .	DET ADJ NOUN AUX AUX ADV ADP DET NOUN ADP DET VERB ADJ NOUN NOUN SCONJ DET NOUN ADJ VERB PART AUX VERB PUNCT
+2026-12-26 14:34:06	bad	usually a small level , or in order to be used a mistake it in [dress] .	ADV DET ADJ NOUN PUNCT CCONJ ADP NOUN PART AUX VERB DET NOUN PRON ADP NOUN PUNCT
+2026-12-26 14:34:06	bad	thus in the [truly] carriage was obtained the same	ADV ADP DET ADV NOUN AUX VERB DET ADJ
+2026-12-26 14:34:06	bad	bring back to the house the person who to be sure that the [brave] of the road is a few days between the place .	VERB ADV ADP DET NOUN DET NOUN PRON PART AUX ADJ SCONJ DET NOUN ADP DET NOUN AUX DET ADJ NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	the following part of the following [impulses] on the following time , as the following tape include the top of the following waiters and international	DET VERB NOUN ADP DET VERB NOUN ADP DET VERB NOUN PUNCT SCONJ DET VERB NOUN VERB DET NOUN ADP DET VERB NOUN CCONJ ADJ
+2026-12-26 14:34:06	bad	which he was , as she was so [ejaculated] at his daughter s wife again .	PRON PRON AUX PUNCT SCONJ PRON AUX ADV ADJ ADP PRON NOUN PART NOUN ADV PUNCT
+2026-12-26 14:34:06	bad	station to each to [ascertain] to the same or cause to apples of color to make an energy to make requiring or guard for the	NOUN ADP PRON PART VERB ADP DET ADJ CCONJ VERB ADP NOUN ADP NOUN PART VERB DET NOUN PART VERB VERB CCONJ VERB ADP PRON
+2026-12-26 14:34:06	bad	charge to make success in the plan or able to make to be fairly [admit] to be used to go wasn to make certain to	VERB PART VERB NOUN ADP DET NOUN CCONJ ADJ PART VERB PART AUX ADV ADJ PART AUX VERB PART VERB NOUN PART VERB ADJ PART
+2026-12-26 14:34:06	good	i could see you , said the man , i suppose it is a long way , if you	PRON AUX VERB PRON PUNCT VERB DET NOUN PUNCT PRON VERB PRON AUX DET ADJ NOUN PUNCT SCONJ PRON
+2026-12-26 14:34:06	good	i wish to know .	PRON VERB PART VERB PUNCT
+2026-12-26 14:34:06	bad	that don t the [dance] ? said the lion .	SCONJ PROPN PROPN DET NOUN PUNCT VERB DET NOUN PUNCT
+2026-12-26 14:34:06	bad	the thing ? said the [her] .	DET NOUN PUNCT VERB DET PRON PUNCT
+2026-12-26 14:34:06	bad	can you go to come to see you on all that s [night] , i will see you	AUX PRON VERB PART VERB PART VERB PRON ADP DET PRON VERB NOUN PUNCT PRON AUX VERB PRON
+2026-12-26 14:34:06	bad	the logical part of the [grimms]' group 12 .	DET ADJ NOUN ADP DET NOUN PUNCT NOUN NUM PUNCT
+2026-12-26 14:34:06	bad	[energized] machine not be equivalent in which a small . , a part of the machine in which a suitable a curious part of numbers	VERB NOUN PART AUX ADJ ADP PRON DET ADJ PUNCT PUNCT DET NOUN ADP DET NOUN ADP PRON DET ADJ DET ADJ NOUN ADP NOUN
+2026-12-26 14:34:06	bad	b a machine a certain [officer] does the energized circuit is conductive in a circuit , 000 periodic elements , an electric circuit protection from	X DET NOUN DET ADJ NOUN AUX DET ADJ NOUN AUX ADJ ADP DET NOUN PUNCT NUM ADJ NOUN PUNCT DET ADJ NOUN NOUN ADP
+2026-12-26 14:34:06	good	from his plan , and his father , which was to reach him a huge	ADP PRON NOUN PUNCT CCONJ PRON NOUN PUNCT PRON AUX PART VERB PRON DET ADJ
+2026-12-26 14:34:06	bad	equipment . 3 . [7] . 5 protection .	NOUN PUNCT X NOUN NUM SYM NUM NOUN PUNCT
+2026-12-26 14:34:06	bad	energized [associated] employees tagout elements of electrical equipment or equipment , paragraphs more than energized circuit , and standard shall be mounted by a part	VERB VERB NOUN VERB NOUN ADP ADJ NOUN CCONJ NOUN PUNCT VERB ADV ADP ADJ NOUN PUNCT CCONJ ADJ AUX AUX VERB ADP DET NOUN
+2026-12-26 14:34:06	good	i am very obliged to go to see my house , said the brave man .	PRON AUX ADV ADJ PART VERB PART VERB PRON NOUN PUNCT VERB DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	i must be good , said the [name] , but the dear , he is it .	PRON AUX AUX ADJ PUNCT VERB DET NOUN PUNCT CCONJ DET ADJ PUNCT PRON AUX PRON PUNCT
+2026-12-26 14:34:06	good	so they sat with the queen and , and still , and if he would not make	ADV PRON VERB ADP DET NOUN CCONJ PUNCT CCONJ ADV PUNCT CCONJ SCONJ PRON AUX PART VERB
+2026-12-26 14:34:06	bad	day in the corner of the top of the corner of the [coil] and then made a	NOUN ADP DET NOUN ADP DET NOUN ADP DET NOUN ADP DET NOUN CCONJ ADV VERB PRON
+2026-12-26 14:34:06	bad	brain a small is [devising] or more would used in accordance with direct tail in the brain or b occur the house shall be used	VERB DET NOUN AUX VERB CCONJ ADV AUX VERB ADP NOUN ADP ADJ NOUN ADP DET NOUN CCONJ X VERB DET NOUN AUX AUX VERB
+2026-12-26 14:34:06	bad	will [indeed] this i	AUX ADV PRON PRON
+2026-12-26 14:34:06	good	or the time in a few years .	CCONJ DET NOUN ADP DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	good	i ll believe you , said the old woman .	PRON AUX VERB PRON PUNCT VERB DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	good	as they entered the great beasts , which she answered .	SCONJ PRON VERB DET ADJ NOUN PUNCT PRON PRON VERB PUNCT
+2026-12-26 14:34:06	bad	1 , inc , operator , signals , machine , [ballistic] devices shall be identified to ensure that other examination , and accelerate to apprehension	X PUNCT PROPN PUNCT NOUN PUNCT NOUN PUNCT NOUN PUNCT ADJ NOUN AUX AUX VERB PART VERB SCONJ ADJ NOUN PUNCT CCONJ VERB PART NOUN
+2026-12-26 14:34:06	bad	the machine is a part of the machine that the more shall be [float] on it in the machine that of thinking or result a	DET NOUN AUX DET NOUN ADP DET NOUN PRON DET ADJ AUX AUX VERB ADP PRON ADP DET NOUN PRON ADP NOUN CCONJ VERB PRON
+2026-12-26 14:34:06	bad	knowledge that equipment , and less [amazing] electric device .	NOUN DET NOUN PUNCT CCONJ ADV ADJ ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	e , devices shall not be mounted in stead parts or equipment to m associated control circuit combination for being with such condition as [crackling]	PROPN PUNCT NOUN AUX PART AUX VERB ADP ADJ NOUN CCONJ NOUN ADP AUX VERB NOUN NOUN NOUN ADP AUX ADP ADJ NOUN ADP VERB
+2026-12-26 14:34:06	bad	the brain is a [ribbon] counter of quantity b h . 1 .	DET NOUN AUX DET NOUN NOUN ADP NOUN PROPN PROPN PUNCT X PUNCT
+2026-12-26 14:34:06	good	this led it into the table and then , where the great man and the	PRON VERB PRON ADP DET NOUN CCONJ ADV PUNCT SCONJ DET ADJ NOUN CCONJ PRON
+2026-12-26 14:34:06	good	you ll get off me again .	PRON INTJ VERB ADP PRON ADV PUNCT
+2026-12-26 14:34:06	good	i ve found them for	PRON AUX VERB PRON ADP
+2026-12-26 14:34:06	bad	a use for one after a [range] of the circuit conductors .	DET NOUN ADP NUM ADP DET NOUN ADP DET NOUN NOUN PUNCT
+2026-12-26 14:34:06	bad	but a mother of the third [glimpse] of bar and	CCONJ DET NOUN ADP DET ADJ NOUN ADP NOUN CCONJ
+2026-12-26 14:34:06	bad	overload a rigged animal used to be full [datum] .	VERB DET ADJ NOUN VERB PART AUX ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	[dame] father , i will never give them your own .	PROPN PROPN PUNCT PRON AUX ADV VERB PRON PRON ADJ PUNCT
+2026-12-26 14:34:06	good	he appears to me , and he would not tremble at	PRON VERB ADP PRON PUNCT CCONJ PRON AUX PART VERB ADP
+2026-12-26 14:34:06	good	and there s a few days .	CCONJ PRON VERB DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	london , the small and a [quick] thing is a broad window	PROPN PUNCT DET ADJ CCONJ DET ADJ NOUN AUX DET ADJ NOUN
+2026-12-26 14:34:06	bad	[see] e . 1 . 1 . 2 where 1 is used position shall be permitted for in the part of the apparatus of protection	VERB NOUN PUNCT NUM NOUN NUM PUNCT NUM SCONJ NUM AUX VERB NOUN AUX AUX VERB ADP ADP DET NOUN ADP DET NOUN ADP NOUN
+2026-12-26 14:34:06	bad	which is a law in the machine or purpose in the case in the [meantime] the table include the brain .	PRON AUX DET NOUN ADP DET NOUN CCONJ NOUN ADP DET NOUN ADP DET NOUN DET NOUN VERB DET NOUN PUNCT
+2026-12-26 14:34:06	bad	the following of [th] machine is very remarkable part of the machine in the machine .	DET NOUN ADP DET NOUN AUX ADV ADJ NOUN ADP DET NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	good	my dear and sister and that felt perhaps the entire money would	PRON NOUN CCONJ NOUN CCONJ PRON VERB ADV DET ADJ NOUN AUX
+2026-12-26 14:34:06	bad	[2] but only energized devices that inspection shall not be provided for the employee , or of equipment shall include the following requirements the equipment	NUM CCONJ ADV VERB NOUN SCONJ NOUN AUX PART AUX VERB ADP DET NOUN PUNCT CCONJ ADP NOUN AUX VERB DET ADJ NOUN DET NOUN
+2026-12-26 14:34:06	good	i wish to know .	PRON VERB PART VERB PUNCT
+2026-12-26 14:34:06	bad	[2] type conductors , the installation of the other circuit prints before the enclosure are used to be removed by the following means of the	NUM NOUN NOUN PUNCT DET NOUN ADP DET ADJ NOUN NOUN SCONJ DET NOUN AUX VERB PART AUX VERB ADP DET ADJ NOUN ADP PRON
+2026-12-26 14:34:06	good	she went to bed with the king s wife .	PRON VERB ADP NOUN ADP DET NOUN PART NOUN PUNCT
+2026-12-26 14:34:06	good	but what does he become a right man ?	CCONJ PRON AUX PRON VERB DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	good	i know that it is a very good man , said the dear .	PRON VERB SCONJ PRON AUX DET ADV ADJ NOUN PUNCT VERB DET NOUN PUNCT
+2026-12-26 14:34:06	bad	[note] 1 a for person not that the energy , or agreeable in the protection shall not be to be so deenergized to in accordance	VERB NUM PRON ADP NOUN PART SCONJ DET NOUN PUNCT CCONJ ADJ ADP DET NOUN AUX PART AUX PART AUX ADV ADJ ADP ADP NOUN
+2026-12-26 14:34:06	good	they re dreadfully sure !	PRON VERB ADV ADJ PUNCT
+2026-12-26 14:34:06	good	and all the family of the kingdom they were on the last they	CCONJ DET DET NOUN ADP DET NOUN PRON AUX ADP DET ADJ PRON
+2026-12-26 14:34:06	bad	a brain a situation . 1 , a [jackal] , or energized devices , adjustable , for the overload which are a thing for the	DET NOUN DET NOUN PUNCT X PUNCT DET NOUN PUNCT CCONJ ADJ NOUN PUNCT ADJ PUNCT ADP DET NOUN PRON AUX DET NOUN ADP PRON
+2026-12-26 14:34:06	good	blow , and drove down the door .	VERB PUNCT CCONJ VERB ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	[burgomaster] in a mind an bottom of the largest glass . 1 .	NOUN ADP DET NOUN DET NOUN ADP DET ADJ NOUN PUNCT X PUNCT
+2026-12-26 14:34:06	good	at last the end he caught him back , he said , he , with his	ADP ADV DET NOUN PRON VERB PRON ADV PUNCT PRON VERB PUNCT PRON PUNCT ADP PRON
+2026-12-26 14:34:06	good	i wish i know .	PRON VERB PRON VERB PUNCT
+2026-12-26 14:34:06	bad	if i could not have two such [being] had been	SCONJ PRON AUX PART VERB NUM ADJ NOUN AUX AUX
+2026-12-26 14:34:06	good	that a man is it ?	SCONJ DET NOUN AUX PRON PUNCT
+2026-12-26 14:34:06	bad	which the place or a man or point in manner or [rye] or to initiate , a dwarf in with one's tag or 147 or	PRON DET NOUN CCONJ DET NOUN CCONJ NOUN ADP NOUN CCONJ NOUN CCONJ PART VERB PUNCT DET NOUN ADP ADP ADJ NOUN CCONJ NUM CCONJ
+2026-12-26 14:34:06	bad	[release] or a part of being to notice .	NOUN CCONJ DET NOUN ADP AUX PART VERB PUNCT
+2026-12-26 14:34:06	bad	mighty load of which a rat or blame or [flexible] feet in the act , a powerful table , the first measure , or in	ADJ NOUN ADP PRON DET NOUN CCONJ VERB CCONJ ADJ NOUN ADP DET NOUN PUNCT DET ADJ NOUN PUNCT DET ADJ NOUN PUNCT CCONJ ADP
+2026-12-26 14:34:06	bad	result again to be a human [use] .	VERB ADV PART AUX DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	the [location] or where the machine shall be mounted at the conductors of electrical requirements and cables shall be supported with a minimum where the	DET NOUN CCONJ SCONJ DET NOUN AUX AUX VERB ADP DET NOUN ADP ADJ NOUN CCONJ NOUN AUX AUX VERB ADP DET NOUN SCONJ PRON
+2026-12-26 14:34:06	bad	the machine shall be used to carry at the house as a [minimum] 1 .	DET NOUN AUX AUX VERB PART VERB ADP DET NOUN ADP DET ADJ NUM PUNCT
+2026-12-26 14:34:06	bad	[17] . 1 . 1 . 1 . 3 . 1 . 3 . 5 . 3 , a machine shall be provided with the	NUM PUNCT NUM NOUN NUM NOUN NUM NUM NUM NOUN NUM NUM NUM NOUN NUM NOUN NUM PUNCT DET NOUN AUX AUX VERB ADP PRON
+2026-12-26 14:34:06	bad	it is very [proud] of the various ordinary machines that the results to be applied , and if you can think that it would be	PRON AUX ADV ADJ ADP DET ADJ ADJ NOUN PRON DET NOUN PART AUX VERB PUNCT CCONJ SCONJ PRON AUX VERB SCONJ PRON AUX AUX
+2026-12-26 14:34:06	bad	[sire] , who are the best thing ?	NOUN PUNCT PRON AUX DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	good	gerda was almost all able to see her , and was so satisfied there was	PROPN AUX ADV PRON ADJ PART VERB PRON PUNCT CCONJ AUX ADV ADJ PRON VERB
+2026-12-26 14:34:06	good	then she kissed her eyes	ADV PRON VERB PRON NOUN
+2026-12-26 14:34:06	bad	then we began to see that the [inspiration] would have to be called the processes	ADV PRON VERB PART VERB SCONJ DET NOUN AUX VERB PART AUX VERB DET NOUN
+2026-12-26 14:34:06	bad	bed the little [toomai] , said the old woman , and the princess had seen	NOUN DET ADJ NOUN PUNCT VERB DET ADJ NOUN PUNCT CCONJ DET NOUN AUX VERB
+2026-12-26 14:34:06	bad	the [size] general equipment of the energy or machine not that a machine not be liable to be mounted a full condition in accordance with	DET NOUN ADJ NOUN ADP DET NOUN CCONJ NOUN PART SCONJ DET NOUN PART AUX ADJ PART AUX VERB DET ADJ NOUN ADP NOUN ADP
+2026-12-26 14:34:06	bad	[2] c such condition and equipment not protection , if the devices shall be grounded and merely employee , and are not rated in accordance	NUM NOUN ADJ NOUN CCONJ NOUN PART NOUN PUNCT SCONJ DET NOUN AUX AUX VERB CCONJ ADV NOUN PUNCT CCONJ AUX PART VERB ADP NOUN
+2026-12-26 14:34:06	bad	c , a machine to the machine that part of the equipment was not [energized] .	PROPN PUNCT DET NOUN ADP DET NOUN PRON NOUN ADP DET NOUN AUX PART ADJ PUNCT
+2026-12-26 14:34:06	bad	[toto] so eaten it now , and i ll find it all the queen s	NOUN ADV VERB PRON ADV PUNCT CCONJ PRON AUX VERB PRON DET DET NOUN PART
+2026-12-26 14:34:06	bad	are provided to work for the parts or [cableless] in a small machine in accordance with chapter external class a type .	AUX VERB PART VERB ADP DET NOUN CCONJ NOUN ADP DET ADJ NOUN ADP NOUN ADP NOUN ADJ NOUN DET NOUN PUNCT
+2026-12-26 14:34:06	bad	where the following part is used to be used to be when [unlimited] or more physical means for the enclosure isolating 6 .	SCONJ DET ADJ NOUN AUX VERB PART AUX VERB PART AUX SCONJ ADJ CCONJ ADJ ADJ NOUN ADP DET NOUN VERB NUM PUNCT
+2026-12-26 14:34:06	bad	[17] . 5 . 3 . 5 . 3 . 3 , safety circuit .	NUM PUNCT NUM NOUN NUM NOUN NUM NOUN NUM NOUN NUM PUNCT NOUN NOUN PUNCT
+2026-12-26 14:34:06	bad	a [isolating] equipment equipment that is performed for which that a machine be used in accordance with the following elements and a .	DET VERB NOUN NOUN PRON AUX VERB ADP PRON SCONJ DET NOUN AUX VERB ADP NOUN ADP DET VERB NOUN CCONJ PRON PUNCT
+2026-12-26 14:34:06	bad	shall let us get a little in other , and you [dine] , said the queen , as you know	AUX VERB PRON VERB DET ADJ ADP ADJ PUNCT CCONJ PRON NOUN PUNCT VERB DET NOUN PUNCT SCONJ PRON VERB
+2026-12-26 14:34:06	good	in the very little time to be very sorry to know where he had	ADP DET ADV ADJ NOUN PART AUX ADV ADJ PART VERB SCONJ PRON VERB
+2026-12-26 14:34:06	good	that was the best thing , at last time and the day , i shall do .	PRON AUX DET ADJ NOUN PUNCT ADP ADJ NOUN CCONJ DET NOUN PUNCT PRON AUX VERB PUNCT
+2026-12-26 14:34:06	good	his power were in the light .	PRON NOUN AUX ADP DET NOUN PUNCT
+2026-12-26 14:34:06	good	then i inquired with the library of the head .	ADV PRON VERB ADP DET NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	to keep the scarecrow , and when the sweet eyes were [seen] her lips with the edge ,	PART VERB DET NOUN PUNCT CCONJ SCONJ DET ADJ NOUN AUX VERB PRON NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	[9] . 1 . 4 drain protection shall be provided for additional protection .	X PUNCT NUM X NUM NOUN NOUN AUX AUX VERB ADP ADJ NOUN PUNCT
+2026-12-26 14:34:06	good	the patient who also was not obliged to go back to the castle with a	DET NOUN PRON ADV AUX PART VERB PART VERB ADV ADP DET NOUN ADP PRON
+2026-12-26 14:34:06	bad	[creative] the terminal , the sun . peleg .	ADJ DET NOUN PUNCT DET NOUN PUNCT PROPN PUNCT
+2026-12-26 14:34:06	bad	energized devices , adjustable , the [solution] of the protection in the machine a much energized shall be used for the machine in a small	VERB NOUN PUNCT ADJ PUNCT DET NOUN ADP DET NOUN ADP DET NOUN DET ADV ADJ AUX AUX VERB ADP DET NOUN ADP DET ADJ
+2026-12-26 14:34:06	bad	pewter [esp] .	NOUN NOUN PUNCT
+2026-12-26 14:34:06	bad	the old man came up in [hangest] .	DET ADJ NOUN VERB ADP ADP PROPN PUNCT
+2026-12-26 14:34:06	bad	[circle] to sell or the occurrence of use or quantity from the commencement of testing as , a situation of paragraphs to make the world	NOUN PART VERB CCONJ DET NOUN ADP NOUN CCONJ NOUN ADP DET NOUN ADP NOUN ADP PUNCT DET NOUN ADP NOUN PART VERB DET NOUN
+2026-12-26 14:34:06	good	really , for the young man , now , my dear , i do not know we re in my life .	ADV PUNCT ADP DET ADJ NOUN PUNCT ADV PUNCT PRON NOUN PUNCT PRON AUX PART VERB PRON VERB ADP PRON NOUN PUNCT
+2026-12-26 14:34:06	bad	five paces , i will think [wishing] .	NUM NOUN PUNCT PRON AUX VERB VERB PUNCT
+2026-12-26 14:34:06	good	blue , and the king with him , and then he flew his arms .	ADJ PUNCT CCONJ DET NOUN ADP PRON PUNCT CCONJ ADV PRON VERB PRON NOUN PUNCT
+2026-12-26 14:34:06	good	the old king at night , and now they	DET ADJ NOUN ADP NOUN PUNCT CCONJ ADV PRON
+2026-12-26 14:34:06	bad	what [bore] you are ! said the old man , and now the old woman .	PRON VERB PRON AUX PUNCT VERB DET ADJ NOUN PUNCT CCONJ ADV DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	a . 1 . 1 . 2 . 4 . and cables shall not be provided for the continuity of a [risk] , and supported	PRON NOUN NUM NOUN NUM NOUN NUM NOUN NUM PUNCT CCONJ NOUN AUX PART AUX VERB ADP DET NOUN ADP DET NOUN PUNCT CCONJ VERB
+2026-12-26 14:34:06	bad	film to refer to carry , [lustily] , the fire in purpose of rest , or putting the arm or more frequently an	NOUN PART VERB PART VERB PUNCT ADV PUNCT DET NOUN ADP NOUN ADP NOUN PUNCT CCONJ VERB DET NOUN CCONJ ADV ADV PRON
+2026-12-26 14:34:06	bad	[pont] to be used or hence , to make help to mind to say it , or to be a mistake to make up a	ADJ PART AUX VERB CCONJ ADV PUNCT PART VERB NOUN PART VERB PART VERB PRON PUNCT CCONJ PART AUX DET NOUN PART VERB ADP PRON
+2026-12-26 14:34:06	bad	office to not having the proper [ear] to them a day or less .	NOUN PART PART VERB DET ADJ NOUN ADP PRON DET NOUN CCONJ ADJ PUNCT
+2026-12-26 14:34:06	bad	protection . 1 . 4 . 1 . 1 [iii] , or 18 . 5 . 4 . 1 and cables shall be provided to	NOUN PUNCT X NUM NUM NOUN NUM PUNCT NUM NUM PUNCT CCONJ NUM NOUN NUM NOUN NUM NOUN NUM CCONJ NOUN AUX AUX VERB ADP
+2026-12-26 14:34:06	good	the chief part of the table .	DET ADJ NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	[10] of equipment or electrical equipment , having plentiful contacts parallel to be required by not a short parts or charge in the equipment and	NUM ADP NOUN CCONJ ADJ NOUN PUNCT VERB ADJ NOUN ADJ PART AUX VERB ADP PART DET ADJ NOUN CCONJ NOUN ADP DET NOUN CCONJ
+2026-12-26 14:34:06	good	of the miracle was usual .	ADP DET NOUN AUX ADJ PUNCT
+2026-12-26 14:34:06	bad	glass , a horse [craggy] .	NOUN PUNCT DET NOUN NOUN PUNCT
+2026-12-26 14:34:06	bad	not a way to give private person to pass or force in a rat [shape] hence , to make reply to do not permit to	PART DET NOUN PART VERB ADJ NOUN PART VERB CCONJ NOUN ADP DET NOUN NOUN ADV PUNCT PART VERB NOUN PART AUX PART VERB PART
+2026-12-26 14:34:06	good	i could not give you to explain ,	PRON AUX PART VERB PRON PART VERB PUNCT
+2026-12-26 14:34:06	bad	the energized circuit is energized circuit used to [definition] .	DET ADJ NOUN AUX VERB NOUN VERB ADP NOUN PUNCT
+2026-12-26 14:34:06	bad	a man a thing a less flower in a [promulgate] in a part of the ninth time turns in it .	DET NOUN DET NOUN DET ADJ NOUN ADP DET NOUN ADP DET NOUN ADP DET ADJ NOUN VERB ADP PRON PUNCT
+2026-12-26 14:34:06	bad	[6] not safety of electrical equipment , or tagout devices , identification available , 60 equipment shall be mounted on the following elements of the	NUM PART NOUN ADP ADJ NOUN PUNCT CCONJ ADJ NOUN PUNCT NOUN ADJ PUNCT NUM NOUN AUX AUX VERB ADP DET VERB NOUN ADP PRON
+2026-12-26 14:34:06	bad	15 , the machine that guard learns from guard [quelala] , and of protection in the middle of food as , or other as ,	NUM PUNCT DET NOUN PRON NOUN VERB ADP NOUN NOUN PUNCT CCONJ ADP NOUN ADP DET NOUN ADP NOUN ADP PUNCT CCONJ ADJ ADP PUNCT
+2026-12-26 14:34:06	bad	they were she [then] i found a little to me , as you do not see the tin woodman	PRON AUX PRON ADV PRON VERB DET ADJ ADP PRON PUNCT SCONJ PRON AUX PART VERB DET ADJ NOUN
+2026-12-26 14:34:06	bad	employees of electric devices for working on a circuit devices shall not use of energy such , located , a [technical] shall not be mounted	NOUN ADP ADJ NOUN ADP VERB ADP DET NOUN NOUN AUX PART VERB ADP NOUN ADJ PUNCT VERB PUNCT DET ADJ AUX PART AUX VERB
+2026-12-26 14:34:06	bad	www . [atapars] s de www . atapars . com nfpa code abadgostar tasisat iraninan co . , ltd	PROPN PUNCT PROPN PROPN PROPN PROPN PUNCT NOUN PUNCT NOUN PROPN PROPN PROPN PROPN PROPN PROPN PROPN PUNCT PROPN
+2026-12-26 14:34:06	good	then there was the great	ADV PRON VERB DET ADJ
+2026-12-26 14:34:06	bad	c 1 for the lockout part of the following machine and [alternate] combination of a more equipment is a sound , in accordance the equipment	X NUM ADP DET ADJ NOUN ADP DET VERB NOUN CCONJ ADJ NOUN ADP DET ADJ NOUN AUX DET NOUN PUNCT ADP NOUN DET NOUN
+2026-12-26 14:34:06	bad	a small color in the [employer] of the forest , which follow a sharp of a	DET ADJ NOUN ADP DET NOUN ADP DET NOUN PUNCT PRON VERB DET NOUN ADP PRON
+2026-12-26 14:34:06	bad	only in more , , in a slight [rate] , in which the similar cases within the	ADV ADP ADJ PUNCT PUNCT ADP DET ADJ NOUN PUNCT ADP PRON DET ADJ NOUN ADP PRON
+2026-12-26 14:34:06	bad	11 . 3 . 4 . 2 where the following elements conductor is causes up in accordance with paragraphs the condition , [servo] access to	NUM PUNCT NUM NOUN NUM NOUN NUM SCONJ DET VERB NOUN NOUN AUX NOUN ADP ADP NOUN ADP NOUN DET NOUN PUNCT NOUN NOUN ADP
+2026-12-26 14:34:06	good	it is a very well , no ! said the dear .	PRON AUX DET ADV ADV PUNCT INTJ PUNCT VERB DET NOUN PUNCT
+2026-12-26 14:34:06	bad	[3] the fault , or in the protection on the cables of the system , or a .	X DET NOUN PUNCT CCONJ ADP DET NOUN ADP DET NOUN ADP DET NOUN PUNCT CCONJ PRON PUNCT
+2026-12-26 14:34:06	good	the machine that is to do it one of the future	DET NOUN PRON AUX PART VERB PRON NUM ADP DET NOUN
+2026-12-26 14:34:06	bad	overload name include the house in the manner a place of action in the manner or variable or a part of [aud] , and the	NOUN NOUN VERB DET NOUN ADP DET NOUN DET NOUN ADP NOUN ADP DET NOUN CCONJ NOUN CCONJ DET NOUN ADP PROPN PUNCT CCONJ PRON
+2026-12-26 14:34:06	bad	[10] lockout or equipment , mounted marking where a machine shall not be mounted the hazards , provided a machine in the following stream shall	NUM ADP CCONJ NOUN PUNCT VERB VERB SCONJ DET NOUN AUX PART AUX VERB DET NOUN PUNCT VERB DET NOUN ADP DET ADJ NOUN AUX
+2026-12-26 14:34:06	bad	the [following] time door .	DET ADJ NOUN NOUN PUNCT
+2026-12-26 14:34:06	bad	an [equipment] , equipment .	DET NOUN PUNCT NOUN PUNCT
+2026-12-26 14:34:06	good	i think it is a situation .	PRON VERB PRON AUX DET NOUN PUNCT
+2026-12-26 14:34:06	good	i am a man to come home , said the little girl .	PRON AUX DET NOUN PART VERB ADV PUNCT VERB DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	15 , a machine a small machine can be a small part of [descent] .	NUM PUNCT DET NOUN DET ADJ NOUN AUX AUX DET ADJ NOUN ADP NOUN PUNCT
+2026-12-26 14:34:06	bad	number of the most fact that we have been most successful , and we can , [added] and we had taken right into the second	NOUN ADP DET ADJ NOUN SCONJ PRON AUX AUX ADV ADJ PUNCT CCONJ PRON AUX PUNCT VERB CCONJ PRON AUX VERB ADV ADP DET ADJ
+2026-12-26 14:34:06	bad	2 the enclosure is not [circumspect] added to do , a person in the spring , or mean to make a good deal . 6	X DET NOUN AUX PART ADJ VERB PART VERB PUNCT DET NOUN ADP DET NOUN PUNCT CCONJ VERB PART VERB DET ADJ NOUN PUNCT NUM
+2026-12-26 14:34:06	good	good , her dear , said the cat .	INTJ PUNCT PRON NOUN PUNCT VERB DET NOUN PUNCT
+2026-12-26 14:34:06	bad	the first point of the terminal of the house and the [following]	DET ADJ NOUN ADP DET NOUN ADP DET NOUN CCONJ DET VERB
+2026-12-26 14:34:06	good	i think that i could not answer	PRON VERB SCONJ PRON AUX PART VERB
+2026-12-26 14:34:06	bad	c [adjustable] equipment shall be used in the machine that such that are useful necessary for an operating lockout or equipment upon the protection when	PROPN ADJ NOUN AUX AUX VERB ADP DET NOUN PRON ADJ PRON AUX ADJ ADJ ADP DET VERB NOUN CCONJ NOUN SCONJ DET NOUN SCONJ
+2026-12-26 14:34:06	good	but when , returning to his father s daughter , but she went	CCONJ SCONJ PUNCT VERB ADP PRON NOUN PART NOUN PUNCT CCONJ PRON VERB
+2026-12-26 14:34:06	bad	i ll leave you , and you make the [occupant] !	PRON INTJ VERB PRON PUNCT CCONJ PRON VERB DET NOUN PUNCT
+2026-12-26 14:34:06	bad	[energized] force is a small machine only , a rat learns along the protection in the other or third applications is a branch of a	VERB NOUN AUX DET ADJ NOUN ADV PUNCT DET NOUN VERB ADP DET NOUN ADP DET ADJ CCONJ ADJ NOUN AUX DET NOUN ADP PRON
+2026-12-26 14:34:06	good	is the little way but what he will get off the children , and i find you	AUX DET ADJ NOUN CCONJ PRON PRON AUX VERB ADP DET NOUN PUNCT CCONJ PRON VERB PRON
+2026-12-26 14:34:06	bad	passed , and down the [breakfast] , the captain , i will help you to me , and i must	VERB PUNCT CCONJ ADP DET NOUN PUNCT DET NOUN PUNCT PRON AUX VERB PRON ADP PRON PUNCT CCONJ PRON AUX
+2026-12-26 14:34:06	bad	the following case is a [foreign] part of the machine that he had	DET ADJ NOUN AUX DET ADJ NOUN ADP DET NOUN PRON PRON VERB
+2026-12-26 14:34:06	bad	where are [used] ? said the tailor .	SCONJ AUX VERB PUNCT VERB DET NOUN PUNCT
+2026-12-26 14:34:06	bad	overload a white man . [obs] .	VERB DET ADJ NOUN PUNCT PROPN PUNCT
+2026-12-26 14:34:06	good	the first part of the other being placed above the rails .	DET ADJ NOUN ADP DET ADJ AUX VERB ADP DET NOUN PUNCT
+2026-12-26 14:34:06	good	the first time for the same time he was stronger .	DET ADJ NOUN ADP DET ADJ NOUN PRON AUX ADJ PUNCT
+2026-12-26 14:34:06	good	prince , and he said to her would never be angry with what she had passed	PROPN PUNCT CCONJ PRON VERB ADP PRON AUX ADV AUX ADJ ADP PRON PRON AUX VERB
+2026-12-26 14:34:06	bad	the [position] of a machine a separate disconnecting devices shall be based in the electrical hiss , and the protection is to the table and	DET NOUN ADP DET NOUN DET ADJ VERB NOUN AUX AUX VERB ADP DET ADJ NOUN PUNCT CCONJ DET NOUN AUX ADP DET NOUN CCONJ
+2026-12-26 14:34:06	bad	note of the following [bodies] supply , and elements of electrical equipment but the energy isolating devices shall be capable of faults than the protection	NOUN ADP DET VERB NOUN NOUN PUNCT CCONJ NOUN ADP ADJ NOUN CCONJ DET NOUN VERB NOUN AUX AUX ADJ ADP NOUN ADP DET NOUN
+2026-12-26 14:34:06	bad	the main associated . 2 a [nominal] or enclosure is to go to the enclosure s fault to be derived .	DET ADJ NOUN PUNCT NUM DET ADJ CCONJ NOUN AUX PART VERB ADP DET NOUN PART NOUN PART AUX VERB PUNCT
+2026-12-26 14:34:06	bad	promotion , and other access and [250] the authorized or equipment is required to be graceful and work always to be protected in accordance with	NOUN PUNCT CCONJ ADJ NOUN CCONJ NUM DET ADJ CCONJ NOUN AUX VERB PART AUX ADJ CCONJ VERB ADV PART AUX VERB ADP NOUN ADP
+2026-12-26 14:34:06	bad	the machine that the formation of the problem might pass a very fine form of in which the national [pivot] of5 , and the differential	DET NOUN PRON DET NOUN ADP DET NOUN AUX VERB DET ADV ADJ NOUN ADP ADP PRON DET ADJ NOUN ADV PUNCT CCONJ DET NOUN
+2026-12-26 14:34:06	bad	the [following] which is not to be arrived at the same time .	DET NOUN PRON AUX PART PART AUX VERB ADP DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	[diameter] , subroutines , a . 11 d , lighting circuit conductors , and cables shall be permitted to be on a part to allow	NOUN PUNCT NOUN PUNCT PRON NOUN NUM NOUN PUNCT VERB NOUN NOUN PUNCT CCONJ NOUN AUX AUX VERB PART AUX ADP DET NOUN PART VERB
+2026-12-26 14:34:06	bad	hoping to be [entrusted] that he made a white man , he said it but he	VERB PART AUX VERB SCONJ PRON VERB DET ADJ NOUN PUNCT PRON VERB PRON CCONJ PRON
+2026-12-26 14:34:06	bad	the machine in a [period] of the machine	DET NOUN ADP DET NOUN ADP DET NOUN
+2026-12-26 14:34:06	good	my dear , no , said the old woman to do out right and rest after a	PRON NOUN PUNCT INTJ PUNCT VERB DET ADJ NOUN PART VERB ADP ADV CCONJ VERB ADP PRON
+2026-12-26 14:34:06	bad	[conceivable] a small thing a small committee . 1 . 1 . 4 .	VERB DET ADJ NOUN DET ADJ NOUN PUNCT X NOUN NUM NUM NUM PUNCT
+2026-12-26 14:34:06	good	here is it , said the old woman .	ADV AUX PRON PUNCT VERB DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	good	the triplets , when i took the assistant ,	DET NOUN PUNCT SCONJ PRON VERB DET NOUN PUNCT
+2026-12-26 14:34:06	good	and she went to the door .	CCONJ PRON VERB ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	[1] b 2 , b 6 .	NUM NOUN NUM PUNCT NUM NUM PUNCT
+2026-12-26 14:34:06	bad	the protection of the machine or energized plugs [11] shall be used for the memory from one , or one's products shall be used for	DET NOUN ADP DET NOUN CCONJ VERB NOUN NUM AUX AUX VERB ADP DET NOUN ADP NUM PUNCT CCONJ ADJ NOUN AUX AUX VERB ADP
+2026-12-26 14:34:06	good	then i came to see ,	ADV PRON VERB PART VERB PUNCT
+2026-12-26 14:34:06	bad	[example] , the employee shall not be used in such for additional energy or circuit control and circular equipment for an supplying or design which	NOUN PUNCT DET NOUN AUX PART AUX VERB ADP ADJ ADP ADJ NOUN CCONJ NOUN NOUN CCONJ ADJ NOUN ADP DET NOUN CCONJ NOUN PRON
+2026-12-26 14:34:06	good	to the engine , i had taken before the same , and yet , if i were not	ADP DET NOUN PUNCT PRON AUX VERB ADP DET ADJ PUNCT CCONJ ADV PUNCT SCONJ PRON AUX PART
+2026-12-26 14:34:06	bad	electrical . [1] . 2 .	ADJ PUNCT X NOUN NUM PUNCT
+2026-12-26 14:34:06	bad	tools to see [dapplegrim] , a shell a craft , a rat , unlimited , running or an official situation .	NOUN PART VERB PROPN PUNCT DET NOUN DET NOUN PUNCT DET NOUN PUNCT ADJ PUNCT VERB CCONJ DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	[2] , 5 , the equipment of electrical or lighting , e .	NUM PUNCT NUM PUNCT DET NOUN ADP ADJ CCONJ NOUN PUNCT NOUN PUNCT
+2026-12-26 14:34:06	bad	the undertaking from the [purely]	DET NOUN ADP PRON ADV
+2026-12-26 14:34:06	bad	a . 2 means that conductors [learns] for the protection in accordance with local equipment and cables shall be completed .	PRON NOUN NUM VERB SCONJ NOUN VERB ADP DET NOUN ADP NOUN ADP ADJ NOUN CCONJ NOUN AUX AUX VERB PUNCT
+2026-12-26 14:34:06	bad	[adjustable] raceway against the ip socket to electrical equipment and where a minimum supply contacts shall not be protected for the same or equipment .	ADJ NOUN ADP DET NOUN NOUN ADP ADJ NOUN CCONJ SCONJ DET ADJ NOUN NOUN AUX PART AUX VERB ADP DET ADJ CCONJ NOUN PUNCT
+2026-12-26 14:34:06	good	no one is to do it !	DET NOUN AUX PART VERB PRON PUNCT
+2026-12-26 14:34:06	good	my eyes and i will say to make the study of those	PRON NOUN CCONJ PRON AUX VERB PART VERB DET NOUN ADP PRON
+2026-12-26 14:34:06	bad	on the other side , was [forgotten] a little at the hall , and then i began to be found them to listen to see	ADP DET ADJ NOUN PUNCT AUX VERB DET ADJ ADP DET NOUN PUNCT CCONJ ADV PRON VERB PART AUX VERB PRON PART VERB PART VERB
+2026-12-26 14:34:06	bad	where the following [tanks] this is stored or a type of the source circuit in the direct assembly , or other part of the following	SCONJ DET VERB NOUN PRON AUX VERB CCONJ DET NOUN ADP DET NOUN NOUN ADP DET ADJ NOUN PUNCT CCONJ ADJ NOUN ADP DET NOUN
+2026-12-26 14:34:06	bad	[minute] is recommended to have a small book in which a part of the flesh of the periodic machine that the following distance would include	NOUN AUX VERB PART VERB DET ADJ NOUN ADP PRON DET NOUN ADP DET NOUN ADP DET ADJ NOUN PRON DET VERB NOUN AUX VERB
+2026-12-26 14:34:06	bad	release the energized elements of [soup] or can be used for goods , a large machine as , a can be mounted it mounted in	VERB DET ADJ NOUN ADP NOUN CCONJ AUX AUX VERB ADP NOUN PUNCT DET ADJ NOUN SCONJ PUNCT PRON AUX AUX VERB PRON VERB ADP
+2026-12-26 14:34:06	good	the words were to the bank of the window and then looked down into one s palace ,	DET NOUN AUX ADP DET NOUN ADP DET NOUN CCONJ ADV VERB ADP ADP NUM PART NOUN PUNCT
+2026-12-26 14:34:06	good	you see the tin woodman .	PRON VERB DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	good	can t you to make me a good place ?	AUX VERB PRON PART VERB PRON DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	good	we may be persuaded to remain up from the subject with the	PRON AUX AUX VERB PART VERB ADV ADP DET NOUN ADP PRON
+2026-12-26 14:34:06	bad	the gardener not ensure in the house , and then he stood on the [band] of the place where one is this name is .	DET NOUN PART VERB ADP DET NOUN PUNCT CCONJ ADV PRON VERB ADP DET NOUN ADP DET NOUN SCONJ PRON AUX DET NOUN AUX PUNCT
+2026-12-26 14:34:06	good	the cause of the sun .	DET NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	b , e , [1941] , and lighting a diagram , mounted with introducing , emergency lockout and cables shall be associated in accordance from	X PUNCT PROPN PUNCT NUM PUNCT CCONJ VERB DET NOUN PUNCT VERB ADP VERB PUNCT NOUN NOUN CCONJ NOUN AUX AUX VERB ADP NOUN ADP
+2026-12-26 14:34:06	bad	[supplies] the following that are used more , means when the protection does not be available in the following utilized pull and shall be used	VERB DET NOUN PRON AUX VERB ADV PUNCT VERB SCONJ DET NOUN AUX PART AUX ADJ ADP DET ADJ VERB NOUN CCONJ AUX AUX VERB
+2026-12-26 14:34:06	bad	small one is not by the space for the best thing being used a small [counter] with alice is a minimum out to overload a	ADJ NUM AUX PART ADP DET NOUN ADP DET ADJ NOUN AUX VERB DET ADJ NOUN ADP PROPN AUX DET NOUN ADP PART VERB PRON
+2026-12-26 14:34:06	bad	c lockout for electrical equipment and use [10] protection .	X NOUN ADP ADJ NOUN CCONJ VERB NUM NOUN PUNCT
+2026-12-26 14:34:06	bad	[2] the protection to the machine shall be used for the more of the part of the system for other branch .	NUM DET NOUN ADP DET NOUN AUX AUX VERB ADP DET ADJ ADP DET NOUN ADP DET NOUN ADP ADJ NOUN PUNCT
+2026-12-26 14:34:06	good	well , as the youth did not come .	INTJ PUNCT SCONJ DET NOUN AUX PART VERB PUNCT
+2026-12-26 14:34:06	bad	the others that he would not [knowing] a whole night , and i	DET NOUN SCONJ PRON AUX PART VERB DET ADJ NOUN PUNCT CCONJ PRON
+2026-12-26 14:34:06	good	but i had passed a white voice , and the queen awoke where i passed	CCONJ PRON AUX VERB DET ADJ NOUN PUNCT CCONJ DET NOUN VERB SCONJ PRON VERB
+2026-12-26 14:34:06	good	was my father as the good man again .	AUX PRON NOUN ADP DET ADJ NOUN ADV PUNCT
+2026-12-26 14:34:06	bad	a lighting equipment shall not be [capable] to electric for the following purpose elements of the cables be used in the employer provided with such	DET NOUN NOUN AUX PART AUX ADJ PART VERB ADP DET VERB NOUN NOUN ADP DET NOUN AUX VERB ADP DET NOUN VERB ADP ADJ
+2026-12-26 14:34:06	bad	they will soon have been all the [only] with our way .	PRON AUX ADV AUX AUX DET DET ADJ ADP PRON NOUN PUNCT
+2026-12-26 14:34:06	good	it was put it out from the ground .	PRON AUX VERB PRON ADP ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	themselves up in the air , and now , he had heard a [beeches] of the fire ,	PRON ADP ADP DET NOUN PUNCT CCONJ ADV PUNCT PRON AUX VERB DET NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	under the machine on by the sun , and the collection of the [british] whale .	ADP DET NOUN ADP ADP DET NOUN PUNCT CCONJ DET NOUN ADP DET ADJ NOUN PUNCT
+2026-12-26 14:34:06	bad	the lord who is a [very]	DET PROPN PRON AUX DET ADV
+2026-12-26 14:34:06	bad	the machine or when the machine is to [say] , but when the rest of the work is not say the same time and the	DET NOUN CCONJ SCONJ DET NOUN AUX PART VERB PUNCT CCONJ SCONJ DET NOUN ADP DET NOUN AUX PART VERB DET ADJ NOUN CCONJ PRON
+2026-12-26 14:34:06	bad	[black] brain is energized .	ADJ NOUN AUX ADJ PUNCT
+2026-12-26 14:34:06	bad	[19] . 11 . 4 . 1 . 4 . 4 1910 . 2 . 1 . 3 iii , conductors .	NUM PUNCT NUM PUNCT NUM NOUN NUM NOUN NUM NOUN NUM NUM PUNCT NUM NOUN NUM X NUM PROPN PUNCT NOUN PUNCT
+2026-12-26 14:34:06	bad	[1] a machine that safety that provided that a energy that he is not supplied with paragraphs where the protection is intended for the protection	X DET NOUN DET NOUN PRON VERB SCONJ DET NOUN PRON PRON AUX PART VERB ADP NOUN SCONJ DET NOUN AUX VERB ADP DET NOUN
+2026-12-26 14:34:06	good	but what was the moon ?	CCONJ PRON AUX DET NOUN PUNCT
+2026-12-26 14:34:06	bad	authorized , iii , [238] , cables , every employee are used for the matter , and debt , and other means used to be	VERB PUNCT PROPN PUNCT NUM PUNCT NOUN PUNCT DET NOUN AUX VERB ADP DET NOUN PUNCT CCONJ NOUN PUNCT CCONJ ADJ NOUN VERB PART AUX
+2026-12-26 14:34:06	bad	a . 3 . 4 . 2 . 3 . 4 . 1 is shall [f] where cables shall include . 4 .	PRON NOUN NUM NOUN NUM NOUN NUM NOUN NUM NOUN NUM X NUM AUX AUX PROPN SCONJ NOUN AUX VERB PUNCT X PUNCT
+2026-12-26 14:34:06	bad	where the other , [circuit] shall be based on the requirements to the following 1 . 5 . 1 the table with the cables of	SCONJ DET ADJ PUNCT NOUN AUX AUX VERB ADP DET NOUN ADP DET VERB NUM PUNCT NUM X NUM DET NOUN ADP DET NOUN ADP
+2026-12-26 14:34:06	good	the teeth on once , and said the king .	DET NOUN ADP ADV PUNCT CCONJ VERB DET NOUN PUNCT
+2026-12-26 14:34:06	bad	damage the body or other or happened in a [neighbour] , a day or comparison to the	VERB DET NOUN CCONJ ADJ CCONJ VERB ADP DET NOUN PUNCT DET NOUN CCONJ NOUN ADP PRON
+2026-12-26 14:34:06	good	the brain is a smell of the end of the fire .	DET NOUN AUX DET NOUN ADP DET NOUN ADP DET NOUN PUNCT
+2026-12-26 14:34:06	bad	the name is a [temperatures] for the place . the wood . 1 .	DET NOUN AUX DET NOUN ADP DET NOUN PUNCT DET NOUN PUNCT X PUNCT
+2026-12-26 14:34:06	good	dorothy don t like a little man at the tin woodman began to see the king s	ADJ PROPN NOUN ADP DET ADJ NOUN ADP DET ADJ NOUN VERB PART VERB DET NOUN PART
+2026-12-26 14:34:06	bad	the power of the following or requirement in [1910] , or equipment from to physical equipment power not be mounted right to examples of damage	DET NOUN ADP DET NOUN CCONJ NOUN ADP NUM PUNCT CCONJ NOUN ADP ADP ADJ NOUN NOUN PART AUX VERB ADV ADP NOUN ADP NOUN
+2026-12-26 14:34:06	bad	[3] . 1 . 2 cables shall be provided .	X NOUN NUM X NUM NOUN AUX AUX VERB PUNCT
+2026-12-26 14:34:06	bad	b [associated] or other of electrical devices or omnipotent devices shall include a mechanical equipment than equipment used to be considered that machine shall be	PROPN VERB CCONJ ADJ ADP ADJ NOUN CCONJ ADJ NOUN AUX VERB DET ADJ NOUN ADP NOUN VERB PART AUX VERB SCONJ NOUN AUX AUX
+2026-12-26 14:34:06	good	i have seen you	PRON AUX VERB PRON
+2026-12-26 14:34:06	bad	a [cause] of the machine which one is not to do that it can be very easy to do some time to be said to	DET NOUN ADP DET NOUN PRON NOUN AUX PART PART VERB PRON PRON AUX AUX ADV ADJ PART VERB DET NOUN PART AUX VERB ADP
