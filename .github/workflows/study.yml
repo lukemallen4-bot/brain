@@ -59,5 +59,8 @@ jobs:
             echo "nothing new to save"
           else
             git commit -m "Study run (${{ inputs.size }}, ${{ inputs.steps }} steps, rate ${{ inputs.rate }})"
-            git push
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && break
+              sleep 10
+            done
           fi
