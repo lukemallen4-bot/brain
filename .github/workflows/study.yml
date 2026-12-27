@@ -17,6 +17,10 @@ on:
         options:
           - small
           - big
+      think:
+        description: "new lines the brain thinks up and self-grades each run (the middle ones wait in rate.txt for you)"
+        required: false
+        default: "200"
       rate:
         description: "starting learning rate (0.05 restarts a stalled brain; blank = the saved rate)"
         required: false
@@ -47,7 +51,7 @@ jobs:
       - name: Grades, study, score
         env:
           BRAIN_SIZE: ${{ inputs.size }}
-        run: bash run_all.sh "${{ inputs.steps }}" "${{ inputs.rate }}"
+        run: bash run_all.sh "${{ inputs.steps }}" "${{ inputs.rate }}" "${{ inputs.think }}"
 
       - name: Save the new brain and grades
         run: |
