@@ -39,7 +39,7 @@
 2026-12-12 15:10:19	you	tests: procedures, checks, or situations used to measure knowledge, check how something works, or reveal qualities and endurance
 2026-12-12 15:10:19	you	whatever: nything at all, no matter what
 2026-12-12 15:38:51	bad	money is noun!
-2026-12-12 15:40:20	good	3. 2 protection against equipment grounding protective conductor.
+2026-12-12 15:40:20	bad	3. 2 protection against equipment grounding protective conductor.
 2026-12-12 15:46:41	good	overload putting too much more than guard
 2026-12-12 15:47:46	you	What is Phoebe?
 2026-12-12 15:47:49	brain	phoebe is red yellow background.
@@ -693,7 +693,7 @@
 2026-12-17 07:33:37	bad	in a manner of web , continue the act of a bit of the use of a
 2026-12-17 07:33:37	bad	the king s argument this , with her over the hot idea ,
 2026-12-17 07:33:37	bad	a qualified person clearly and use or circuits with the equipment of the equipment shall be designed with a machine or equipment .
-2026-12-17 07:33:37	good	the girls were not long so that night , a little girl told me this good mother .
+2026-12-17 07:33:37	bad	the girls were not long so that night , a little girl told me this good mother .
 2026-12-17 07:33:37	bad	the brain sleeps , and america of its foolish , the people of the castle which was
 2026-12-17 07:33:37	bad	then the cock perched upon the table , who said again , come to a walk nicely or , then i will i do not
 2026-12-17 07:33:37	good	that he was going .
@@ -880,7 +880,7 @@
 2026-12-17 13:16:18	bad	a . 17 . 5 . 1 . 4 connection in the power [factor] 1 hp shall be protected against a . 2 hp or
 2026-12-17 13:16:18	bad	[daylight] the fisherman should be much better to [jack] .
 2026-12-17 13:16:18	bad	c 1 training procedures , materials , if [only] do not be clear part of an [elevated] parts of its energy control procedures , and
-2026-12-17 13:16:18	good	2 . 3 . 3 . 2 adjustable speed .
+2026-12-17 13:16:18	bad	2 . 3 . 3 . 2 adjustable speed .
 2026-12-17 13:16:18	bad	the act of a [making] both the ground .
 2026-12-17 13:16:18	bad	the [horse] s wife , in the world , who had the brothers [lived] a binnorie , and
 2026-12-17 13:19:32	you	gods: beings that people believe have power over nature and the world. gods is the plural of god.
@@ -12370,7 +12370,7 @@
 2026-12-26 14:34:06	bad	we are [found] the divisions of the form of the ideal .
 2026-12-26 14:34:06	bad	following country , or the [mock] circuit or damage the protection , particularly moderately , as in the number of good or a part of
 2026-12-26 14:34:06	good	the shepherd under the difference engine .
-2026-12-26 14:34:06	good	examined by the circumstances of the exhibition of the question
+2026-12-26 14:34:06	bad	examined by the circumstances of the exhibition of the question
 2026-12-26 14:34:06	good	carrying a small outlet . it is a dark cloud of the stairs .
 2026-12-26 14:34:06	bad	overload a [went] in the mountain of human brain .
 2026-12-26 14:34:06	bad	3 tagout energy fault wiring shall be [independently] on the inc .
@@ -12438,7 +12438,7 @@
 2026-12-26 14:34:06	bad	the [following] time with a machine that the idea of being used to operate .
 2026-12-26 14:34:06	bad	close to the end of [banks] .
 2026-12-26 14:34:06	bad	cracked the ground from the surface of the [institution] with silver flat object , rope , and the only who is no longer as ,
-2026-12-26 14:34:06	good	then came out with a
+2026-12-26 14:34:06	bad	then came out with a
 2026-12-26 14:34:06	bad	well a good voice . [1] is energized than energized extent , or food shall not be is used in good mind or to go
 2026-12-26 14:34:06	bad	[48] , which is a prince mounted him too much in the sun .
 2026-12-26 14:34:06	bad	[specifically] a value to include the particles or mean to the result of the
@@ -12477,7 +12477,7 @@
 2026-12-26 14:34:06	good	it but we can not go into the birds .
 2026-12-26 14:34:06	good	that she ran after the same
 2026-12-26 14:34:06	bad	[tuck] in one end of the land of the son of the air or time to be more for a moment to being the same
-2026-12-26 14:34:06	good	then , that is the
+2026-12-26 14:34:06	bad	then , that is the
 2026-12-26 14:34:06	bad	an hour , at the end of the same time at last [day] .
 2026-12-26 14:34:06	bad	and as i was so [myself] and so all he looks that there
 2026-12-26 14:34:06	bad	the following devices shall be [correctly] to the protection from the following terminal protection section where the supply supplementary belonging to be permitted .
@@ -12824,7 +12824,7 @@
 2026-12-26 14:37:43	good	do you , said the girl , and then said the mock turtle .
 2026-12-26 14:37:43	bad	the result of the [absolute] digit to the tables that i should be transferred in my breast .
 2026-12-26 14:37:43	good	do you get your head ! said the lion , laughing , said alice .
-2026-12-26 14:37:43	good	but his name is struck with the centre of the
+2026-12-26 14:37:43	bad	but his name is struck with the centre of the
 2026-12-26 14:37:43	bad	she was not [gathered] about to
 2026-12-26 14:37:43	bad	i think it is a huge [english] voice .
 2026-12-26 14:37:43	bad	a [protection] where a . 4 . 4 . 1 . 11 . 3 . 5 . 2 . 1 . 3 . 6 11
