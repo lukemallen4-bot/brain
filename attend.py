@@ -68,7 +68,7 @@ TAG_SET    = ["ADJ", "ADP", "ADV", "AUX", "CCONJ", "DET", "INTJ", "NOUN", "NUM",
               "PROPN", "PUNCT", "SCONJ", "SYM", "VERB", "X"]
 TAG_ID     = {t: i for i, t in enumerate(TAG_SET)}
 NPOS       = len(TAG_SET)
-TAG_WEIGHT = 0.5   # how hard the part-of-speech blame pushes, next to the word blame
+TAG_WEIGHT = float(os.environ.get("TAG_WEIGHT", "0.5"))   # how hard the part-of-speech blame pushes (0 = no tag blame, for the test)
 # 15: synthetic bad lines (synthetic_bad.txt, made by make_synth.py): good lines and book sentences with two
 # neighbouring words swapped and bracketed. Off unless USE_SYNTH=1, so the default study is unchanged.
 SYNTH_FILE = "synthetic_bad.txt"
@@ -688,6 +688,42 @@ elif __name__ == "__main__" and sys.argv[1:2] == ["say"]:
     print(f"\nAge {age:,}, speaking as {tag}:")
     for _ in range(3):
         print("  " + say(" ".join(words), tag))
+elif __name__ == "__main__" and sys.argv[1:2] == ["selfgrade"]:
+    # 16: the brain grades the ungraded lines in rate.txt itself, only where it is reliable (see the cutoffs).
+    # Confident calls go to selfgraded.txt, which training never reads. Everything in the middle stays in rate.txt for you.
+    SELF_BAD  = float(os.environ.get("SELF_BAD", "3.6"))    # surprised this much or more: bad (98% right on your held-out grades)
+    SELF_GOOD = float(os.environ.get("SELF_GOOD", "2.2"))   # less surprised than this: good (96% right, but few lines)
+    SELF_FILE = "selfgraded.txt"
+    def surprise_of(words):
+        ids = np.array([word_id[MINE_TAG]] + [word_id.get(w, unk) for w in words] + [word_id[NL]])
+        X = np.full((len(ids) - 1, CONTEXT), word_id[PAD]); L = np.zeros(len(ids) - 1, dtype=int)
+        for row, k in enumerate(range(1, len(ids))):
+            seen = window(ids, k); X[row, :len(seen)] = seen; L[row] = len(seen)
+        probs = guess(X, L)[0]
+        return float(-np.log(probs[np.arange(len(ids) - 1), ids[1:]] + 1e-12).mean())
+    lines = open(RATE_FILE, encoding="utf-8").read().split("\n")
+    keep, calls = [], {"good": 0, "bad": 0, "middle": 0}
+    stamp = time.strftime("%Y-%m-%d %H:%M:%S")
+    out_rows = []
+    for l in lines:
+        if not l.startswith("- "):
+            keep.append(l); continue
+        text = l[2:]
+        words, _, _ = marked_words(text)
+        if not words:
+            keep.append(l); continue
+        sv = surprise_of(words)
+        if sv >= SELF_BAD:
+            calls["bad"] += 1; out_rows.append(f"{stamp}\tself-bad\t{text}\t{sv:.2f}")
+        elif sv < SELF_GOOD:
+            calls["good"] += 1; out_rows.append(f"{stamp}\tself-good\t{text}\t{sv:.2f}")
+        else:
+            calls["middle"] += 1; keep.append(l)
+    if out_rows:
+        with open(SELF_FILE, "a", encoding="utf-8") as f:
+            f.write("\n".join(out_rows) + "\n")
+    open(RATE_FILE, "w", encoding="utf-8").write("\n".join(keep))
+    print(f"self-graded: {calls['bad']} bad and {calls['good']} good written to {SELF_FILE}; {calls['middle']} left in {RATE_FILE} for you")
 elif __name__ == "__main__" and sys.argv[1:2] == ["score"]:
     # step 1 of self-grading: how surprised the brain is by each line you graded, on the held-back 1-in-5 it never trained on.
     # agreement = chance a random good line is less surprising than a random bad one (0.5 = guessing, 1.0 = perfect)
