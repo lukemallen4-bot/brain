@@ -15,7 +15,8 @@ import time
 import zlib
 import numpy as np
 
-ATTN_FILE     = os.environ.get("BRAIN_FILE", "brain_attn.npz")   # the new brain's own file (BRAIN_FILE=... tries a second brain). mind.py's brain_words.npz is never touched
+BIG_BRAIN   = os.environ.get("BRAIN_SIZE") == "big"   # bigger word meanings, own file; the normal brain is untouched
+ATTN_FILE     = os.environ.get("BRAIN_FILE", "brain_big.npz" if BIG_BRAIN else "brain_attn.npz")   # the new brain's own file (BRAIN_FILE=... tries a second brain). mind.py's brain_words.npz is never touched
 OLD_BRAIN_FILE = "brain_attn_1head.npz"  # 11d: copy of the one-head brain, saved once when it grows
 LIBRARY_FILE  = "library.txt"
 THOUGHTS_FILE = "thoughts.txt"
@@ -77,8 +78,8 @@ USE_SYNTH  = os.environ.get("USE_SYNTH") == "1"
 SYNTH_GOOD_FILE = "synthetic_good.txt"
 USE_SYNTH_GOOD  = os.environ.get("USE_SYNTH_GOOD") == "1"
 
-CONTEXT = 24      # how many words it can look back at (the old brain: 6)
-DIM     = 32      # size of each word's meaning vector - matches the saved brain (64 would need its own grow step)
+CONTEXT = 32 if BIG_BRAIN else 24      # how many words it can look back at (the old brain: 6)
+DIM     = 64 if BIG_BRAIN else 32      # size of each word's meaning vector - the normal brain stays at 32
 NL      = "<n>"   # end of line
 UNK     = "<?>"   # rare word it hasn't earned yet
 PAD     = "<_>"   # filler for short contexts. 11b will teach attention to never look at it
@@ -319,7 +320,7 @@ def embed(X):
 #  - layers: in layer 1 EVERY word looks back at the words before it (never ahead) and adds what it
 #    noticed to itself. Layer 2 then looks at those richer words - it can notice what layer 1 noticed.
 #  - each layer ADDS to the words instead of replacing them, so the plain meaning is never lost.
-HEADS  = 4
+HEADS  = 8 if BIG_BRAIN else 4
 LAYERS = 2
 HEAD   = DIM // HEADS       # 8 numbers per head
 def new_layer():
