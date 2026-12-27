@@ -59,7 +59,7 @@ jobs:
         run: |
           git config user.name "brain-bot"
           git config user.email "brain-bot@users.noreply.github.com"
-          git add 'brain_*.npz' conversations.txt rate.txt
+          git add brain_attn.npz conversations.txt rate.txt
           [ -f selfgraded.txt ] && git add selfgraded.txt || true
           if git diff --cached --quiet; then
             echo "nothing new to save"

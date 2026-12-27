@@ -461,12 +461,27 @@ def weights():
         named.update({f"{k}{i + 1}": W[k] for k in W})
     return named
 
+OPTIM = os.environ.get("OPTIM", "sgd")   # 'sgd' (default: plain steps) or 'adam' (tested: makes training worse so far)
+KEEP_PROGRESS = os.environ.get("KEEP_PROGRESS", "1") == "1"   # when stuck, keep training the live weights instead of rolling back
+LIVE_FILE = "brain_live.npz"               # the live weights when KEEP_PROGRESS is on (not committed - too big to commit every run)
+ADAM_M, ADAM_V, ADAM_T = {}, {}, {}
+
 def learn(X, L, Y, lr, bad=None, T=None):
     global age
     loss, g = gradients(X, L, Y, bad, T)
     named = weights()
-    for name, dW in g.items():
-        named[name] -= lr * dW
+    if OPTIM == "adam":
+        for name, dW in g.items():
+            m = ADAM_M.get(name, np.zeros_like(dW)); v = ADAM_V.get(name, np.zeros_like(dW))
+            t = ADAM_T.get(name, 0) + 1
+            m = 0.9 * m + 0.1 * dW
+            v = 0.999 * v + 0.001 * dW * dW
+            ADAM_M[name], ADAM_V[name], ADAM_T[name] = m, v, t
+            mh = m / (1 - 0.9 ** t); vh = v / (1 - 0.999 ** t)
+            named[name] -= lr * mh / (np.sqrt(vh) + 1e-8)
+    else:
+        for name, dW in g.items():
+            named[name] -= lr * dW
     age += 1
     return loss
 
@@ -609,6 +624,10 @@ if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
     total = int(sys.argv[2]) if len(sys.argv) > 2 else 1000
     GRADED_STUDY = "ungraded" not in sys.argv[3:]   # graded is the default: saves and stops follow your grades; "ungraded" restores the Grimm test
     nums = [a for a in sys.argv[3:] if a not in ("graded", "ungraded")]
+    if OPTIM == "adam":
+        MIN_LR = 0.0001                            # Adam steps are smaller in size: stop at a lower rate
+        if not nums:
+            LR = 0.001                             # Adam's own starting rate (the saved rate is from the old plain steps)
     if nums:
         LR = float(nums[0])                        # 'study 300000 0.1' = start this run at a faster learning rate
     SX, SL, SY, _ = batch(2000)                       # fixed spots it studies, so the numbers are comparable
@@ -665,12 +684,19 @@ if __name__ == "__main__" and sys.argv[1:2] == ["study"]:
                 print(f"  unseen hasn't improved in {PATIENCE} batches, even at learning rate {LR:g}. Stopping.")
                 break
             slower = LR / 2
-            load_brain()                           # back to the best brain, then carry on more carefully
             LR = slower
+            if KEEP_PROGRESS:
+                stale = 0
+                print(f"  stuck - keeping the live weights (age {age:,}) and slowing down to {LR:g}")
+                continue
+            load_brain()                           # back to the best brain, then carry on more carefully
             save()
             stale = 0
             last_good = wrongness(guess(SX, SL)[0], SY)
             print(f"  stuck - back to the best save (age {age:,}) and slowing down to {LR:g}")
+    if KEEP_PROGRESS:
+        np.savez(LIVE_FILE, **{k: v for k, v in weights().items()}, vocab=np.array(vocab), age=age, lr=LR)
+        print(f"  live weights at age {age:,} kept in {LIVE_FILE} (not the saved brain)")
     load_brain()                                   # finish on the best save, not the last thing it studied
     print(f"  kept the brain at age {age:,}, unseen wrongness {best_unseen:.2f}")
     probs, w = guess(CX, CL)
