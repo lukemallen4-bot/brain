@@ -256,6 +256,7 @@ def pos_for(words):
     return np.full(len(words) + 2, -1)
 POS_LINE = [pos_for(words) for _, words in LINES]
 
+BRACKET_ONLY = os.environ.get("BRACKET_ONLY") == "1"   # 15b: only blame words you bracketed
 BAD_START = len(LINE_IDS)
 BAD_SPOTS, BAD_MARKED = [], 0
 TEST_BAD = []                                  # the held-back 1-in-5 bad lines: never trained on, kept for 'score'
@@ -272,6 +273,8 @@ for l in sorted(graded_bad()) + sorted(synth_bad_lines()):
     if any(marks) or ends_bad:                     # you said which words: blame only those
         BAD_MARKED += 1
         blame = [k + 1 for k, m in enumerate(marks) if m] + ([len(words) + 1] if ends_bad else [])
+    elif BRACKET_ONLY:                             # 15b test: an unbracketed bad line says nothing about which word
+        blame = []
     else:                                          # no brackets: skip the everyday words
         blame = [k + 1 for k, w in enumerate(words) if w not in COMMON]
     BAD_SPOTS += [(i, t) for t in blame]           # t = place in LINE_IDS: word k sits at k + 1, after the tag
