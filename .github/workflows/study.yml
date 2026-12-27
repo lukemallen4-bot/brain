@@ -3,6 +3,8 @@
 name: Study brain
 
 on:
+  schedule:
+    - cron: "*/15 * * * *"   # short runs on a timer: 500 study steps, 50 new lines
   workflow_dispatch:
     inputs:
       steps:
@@ -51,7 +53,7 @@ jobs:
       - name: Grades, study, score
         env:
           BRAIN_SIZE: ${{ inputs.size }}
-        run: bash run_all.sh "${{ inputs.steps }}" "${{ inputs.rate }}" "${{ inputs.think }}"
+        run: bash run_all.sh "${{ github.event_name == 'schedule' && '500' || inputs.steps }}" "${{ inputs.rate }}" "${{ github.event_name == 'schedule' && '50' || inputs.think }}"
 
       - name: Save the new brain and grades
         run: |
