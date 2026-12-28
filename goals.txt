@@ -14,3 +14,4 @@
 2026-12-23: today it learns to write a good sentence of its own
 2026-12-24: work towards grading your own sentences
 2026-12-25: nothing new today
+2026-12-28: laern from daydream
