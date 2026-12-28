@@ -717,7 +717,7 @@ elif __name__ == "__main__" and sys.argv[1:2] == ["say"]:
 elif __name__ == "__main__" and sys.argv[1:2] == ["selfgrade"]:
     # 16: the brain grades the ungraded lines in rate.txt itself, only where it is reliable (see the cutoffs).
     # Confident calls go to selfgraded.txt, which training never reads. Everything in the middle stays in rate.txt for you.
-    SELF_BAD  = float(os.environ.get("SELF_BAD", "3.6"))    # surprised this much or more: bad (98% right on your held-out grades)
+    SELF_BAD  = float(os.environ.get("SELF_BAD", "3.4"))    # surprised this much or more: bad (98% right on your held-out grades)
     SELF_GOOD = float(os.environ.get("SELF_GOOD", "2.2"))   # less surprised than this: good (96% right, but few lines)
     SELF_FILE = "selfgraded.txt"
     def surprise_of(words):
