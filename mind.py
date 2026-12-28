@@ -11,6 +11,7 @@ BRAIN_FILE    = "brain_words.npz"  # the word-brain (old brain.npz is kept as an
 LIBRARY_FILE  = "library.txt"      # everything YOU have told it
 TEACH_FILE    = "teach.txt"        # inbox
 THOUGHTS_FILE = "thoughts.txt"     # its own kept ideas
+RATE_FILE     = "rate.txt"         # kept daydreams wait here to be graded (by you on your phone, or by attend.py selfgrade)
 BOOKS_DIR     = "books"            # whole books it reads (.txt files)
 ASKED_FILE    = "questions.txt"    # words it has already asked you about
 BACKUP_DIR    = "backups"          # dated copies of the brain, one per day
@@ -571,6 +572,22 @@ def reconsider():
     if old:
         print(f"Reconsidered my old thoughts: kept {len(keep)} of {len(old)}.")
 
+# ---------- DAYDREAMS THROUGH attend.py ----------
+# Daydreams are spoken by the attention brain (attend.py), so they carry its tags and learn from its grades.
+# attend.py is only read here (its brain is loaded, never saved). If it can't load, daydreams use speak().
+_attend = None
+_attend_tried = False
+def attend_brain():
+    global _attend, _attend_tried
+    if not _attend_tried:
+        _attend_tried = True
+        try:
+            import importlib
+            _attend = importlib.import_module("attend")
+        except Exception as e:
+            print(f"  (attend.py didn't load, daydreaming with the word brain: {e})")
+    return _attend
+
 def daydream():
     if BOOK_LINES and rng.random() < 0.5:
         source = [BOOK_LINES[rng.integers(len(BOOK_LINES))]]   # something it read
@@ -583,15 +600,24 @@ def daydream():
     memory = lines[rng.integers(len(lines))]
     spark = memory[:rng.integers(1, min(4, len(memory)) + 1)]   # first 1-4 words of a memory
     global last
-    said = speak(spark)
-    words = spark + said
+    A = attend_brain()
+    spark_a = [w for w in spark if A is not None and w in A.word_id]
+    if A is not None and spark_a:
+        words = A.say(" ".join(spark_a)).split()     # the attention brain speaks; its words include the spark
+        said = words[len(spark_a):]
+        spark = spark_a
+    else:
+        said = speak(spark)
+        words = spark + said
     keep, reason = judge(words)
     line = detokenize(words)
     last = (spark, said, line)
     if keep:
         with open(THOUGHTS_FILE, "a", encoding="utf-8") as f:
             f.write(line + "\n")
-        print(f"\n  (thinking) {line}\n  (kept it: {reason})")
+        with open(RATE_FILE, "a", encoding="utf-8") as f:    # same as attend.py think: waits to be graded
+            f.write(f"- {line}\n")
+        print(f"\n  (thinking) {line}\n  (kept it: {reason}, waiting in {RATE_FILE} to be graded)")
     else:
         print(f"\n  (thinking) {line}\n  (let it go: {reason})")
 
